@@ -1,0 +1,1886 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketing+ | Moroccan Digital Agency 360°</title>
+    <meta name="description" content="Marketing+ accompagne les PME, parapharmacies, opticiens, agences de location de voitures, cabinets médicaux, boucheries et autres : Réseaux sociaux, Ads, Production Vidéo & Création de Sites Web.">
+    
+    <!-- Google Fonts: Syne (Titres audacieux) & Inter (Lecture fluide) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Syne', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            black: '#070708',
+                            dark: '#101013',
+                            card: '#16161A',
+                            border: '#26262C',
+                            gold: '#C9901A',
+                            amber: '#F59E0B',
+                            goldLight: '#FDE68A',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #070708;
+            color: #FFFFFF;
+            overflow-x: hidden;
+        }
+
+        /* Fusion parfaite des fonds noirs des logos avec le thème sombre */
+        .logo-blend {
+            mix-blend-mode: lighten;
+        }
+
+        /* Effet d'explosion dorée inspiré du logo */
+        .gold-dust-glow {
+            background: radial-gradient(circle at 50% 50%, rgba(201, 144, 26, 0.25) 0%, rgba(245, 158, 11, 0.08) 40%, rgba(7, 7, 8, 0) 72%);
+        }
+
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #FFFFFF 15%, #FDE68A 50%, #C9901A 90%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gold-btn {
+            background: linear-gradient(135deg, #D49B27 0%, #B88014 100%);
+            box-shadow: 0 10px 25px -5px rgba(201, 144, 26, 0.4);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .gold-btn:hover {
+            background: linear-gradient(135deg, #E5AC34 0%, #D49B27 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px -5px rgba(212, 155, 39, 0.55);
+        }
+
+        .glass-card {
+            background: rgba(22, 22, 26, 0.78);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.35s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(212, 155, 39, 0.45);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7), 0 0 20px rgba(212, 155, 39, 0.08);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070708;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #26262C;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D49B27;
+        }
+
+        /* Animations au défilement */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: all 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Checkbox pour le simulateur */
+        .service-checkbox:checked + div {
+            border-color: #D49B27;
+            background: rgba(212, 155, 39, 0.12);
+        }
+        .service-checkbox:checked + div .check-indicator {
+            background-color: #D49B27;
+            border-color: #D49B27;
+            color: #070708;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-gold selection:text-black">
+
+    <!-- ==================== NAVIGATION FIXE ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 sm:h-24 gap-4">
+                <!-- Logo Principal Typographique Marketing+ Moroccan Digital Agency -->
+                <a href="#" class="flex flex-col justify-center shrink-0 group focus:outline-none">
+                    <span class="font-display font-extrabold text-2xl sm:text-[26px] tracking-tight text-white leading-none whitespace-nowrap">
+                        Marketing<span class="text-brand-gold">+</span>
+                    </span>
+                    <span class="text-[9px] sm:text-[10px] font-bold tracking-[0.22em] text-brand-goldLight/95 uppercase mt-1.5 leading-none whitespace-nowrap">
+                        Moroccan Digital Agency
+                    </span>
+                </a>
+
+                <!-- Liens Navigation Desktop (Bien aérés sur une seule ligne) -->
+                <nav class="hidden lg:flex items-center justify-center gap-8 xl:gap-10">
+                    <a href="#services" class="text-sm font-medium text-gray-300 hover:text-brand-gold transition-colors whitespace-nowrap">Nos Services</a>
+                    <a href="#secteurs" class="text-sm font-medium text-gray-300 hover:text-brand-gold transition-colors whitespace-nowrap">Vos Secteurs</a>
+                    <a href="#simulateur" class="text-sm font-medium text-gray-300 hover:text-brand-gold transition-colors whitespace-nowrap">Estimer un Pack</a>
+                    <a href="#contact" class="text-sm font-medium text-gray-300 hover:text-brand-gold transition-colors whitespace-nowrap">Contact</a>
+                </nav>
+
+                <!-- Bouton CTA Header -->
+                <div class="hidden sm:flex items-center shrink-0">
+                    <a href="#contact" class="px-5 py-2.5 rounded-xl text-sm font-bold text-black gold-btn flex items-center gap-2 whitespace-nowrap">
+                        <span>Lancer mon projet</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Bouton Menu Mobile & Tablette -->
+                <button id="mobile-menu-btn" aria-label="Menu" class="lg:hidden p-2.5 rounded-xl bg-brand-card border border-brand-border text-white hover:text-brand-gold focus:outline-none shrink-0">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Déroulant -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-brand-dark/95 backdrop-blur-xl border-b border-brand-border px-4 pt-3 pb-6 space-y-3">
+            <a href="#services" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-brand-card hover:text-brand-gold">Nos Services (Sans Engagement)</a>
+            <a href="#secteurs" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-brand-card hover:text-brand-gold">Vos Secteurs</a>
+            <a href="#simulateur" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-brand-card hover:text-brand-gold">Estimer un Pack</a>
+            <a href="#contact" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-brand-card hover:text-brand-gold">Contact</a>
+            <div class="pt-2">
+                <a href="#contact" class="mobile-link w-full py-3.5 rounded-xl text-center font-bold text-black gold-btn block">
+                    Demander mon Audit Gratuit
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="relative min-h-screen flex items-center pt-28 pb-20 overflow-hidden">
+        <!-- Canvas Particules Dorées (Rappel explosion de poudre du logo) -->
+        <canvas id="gold-particles" class="absolute inset-0 w-full h-full pointer-events-none opacity-65"></canvas>
+        
+        <!-- Halos lumineux -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[650px] gold-dust-glow pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Colonne Texte & Conversion -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <!-- Badges Avantage Clé : Équipe jeune 7j/7 + SANS ENGAGEMENT -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 mb-6">
+                        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-card/90 border border-white/15 shadow-lg">
+                            <span class="w-2 h-2 rounded-full bg-brand-gold animate-ping"></span>
+                            <span class="text-xs sm:text-sm font-medium text-gray-200">
+                                Équipe Jeune & Créative • Dispo 7j/7
+                            </span>
+                        </div>
+                        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-gold/15 border border-brand-gold/60 shadow-lg">
+                            <i class="fa-solid fa-lock-open text-brand-gold text-xs"></i>
+                            <span class="text-xs sm:text-sm font-extrabold text-brand-goldLight tracking-wide uppercase">
+                                Offres 100% Sans Engagement
+                            </span>
+                        </div>
+                    </div>
+
+                    <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl leading-[1.12] tracking-tight mb-6">
+                        Développez votre <span class="gold-gradient-text">image de marque</span> et votre présence digitale.
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-gray-300 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+                        Parapharmacies, opticiens, agences de location de voitures, cabinets médicaux, boucheries, boutiques en ligne et autres : <strong class="text-white">Marketing+</strong> et ses équipes jeunes disponibles <strong class="text-white">7j/7</strong> déploient vos réseaux sociaux, vidéos, publicités ciblées et votre site web — <span class="text-brand-gold font-semibold">en toute liberté, sans contrat bloquant</span>.
+                    </p>
+
+                    <!-- Double CTA Haute Conversion -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-12">
+                        <a href="#services" class="w-full sm:w-auto px-8 py-4 rounded-2xl font-bold text-black gold-btn text-base flex items-center justify-center gap-3">
+                            <span>Découvrir nos services sans engagement</span>
+                            <i class="fa-solid fa-arrow-down"></i>
+                        </a>
+                        <button onclick="openWhatsAppQuick('Bonjour Marketing+ ! Je souhaite développer ma présence digitale et découvrir vos offres sans engagement.')" class="w-full sm:w-auto px-7 py-4 rounded-2xl font-semibold text-white bg-brand-card hover:bg-brand-border border border-white/15 transition-all flex items-center justify-center gap-3">
+                            <i class="fa-brands fa-whatsapp text-emerald-400 text-xl"></i>
+                            <span>Discuter sur WhatsApp</span>
+                        </button>
+                    </div>
+
+                    <!-- Indicateurs de confiance -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-white/10">
+                        <div>
+                            <div class="font-display font-extrabold text-2xl sm:text-3xl text-white">0 Mois</div>
+                            <div class="text-xs text-brand-gold font-medium mt-1">Sans engagement de durée</div>
+                        </div>
+                        <div>
+                            <div class="font-display font-extrabold text-2xl sm:text-3xl text-brand-gold">7j/7</div>
+                            <div class="text-xs text-gray-400 mt-1">Disponibles même le week-end</div>
+                        </div>
+                        <div>
+                            <div class="font-display font-extrabold text-2xl sm:text-3xl text-white">100%</div>
+                            <div class="text-xs text-gray-400 mt-1">Équipe jeune, agile & réactive</div>
+                        </div>
+                        <div>
+                            <div class="font-display font-extrabold text-2xl sm:text-3xl text-brand-gold">360°</div>
+                            <div class="text-xs text-gray-400 mt-1">Web, Vidéo, Ads & RS</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Colonne Visuelle : Carte Écosystème -->
+                <div class="lg:col-span-5">
+                    <div class="relative mx-auto max-w-md">
+                        <!-- Carte Centrale avec le Logo Principal Marketing+ Moroccan Digital Agency -->
+                        <div class="rounded-3xl bg-black border border-brand-gold/35 p-5 sm:p-6 relative overflow-hidden shadow-2xl shadow-amber-500/10">
+                            <!-- Visuel Logo Principal Typographique -->
+                            <div class="relative w-full py-12 sm:py-16 px-4 mx-auto flex flex-col items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-b from-brand-dark/90 to-black border border-white/5">
+                                <div class="absolute inset-0 gold-dust-glow pointer-events-none"></div>
+                                <div class="relative z-10 text-center">
+                                    <div class="font-display font-extrabold text-4xl sm:text-5xl tracking-tight text-white leading-none">
+                                        Marketing<span class="text-brand-gold">+</span>
+                                    </div>
+                                    <div class="mt-3 flex items-center justify-center gap-2">
+                                        <span class="h-[1px] w-5 bg-brand-gold/60"></span>
+                                        <span class="text-xs sm:text-sm font-bold tracking-[0.26em] text-brand-goldLight uppercase">
+                                            Moroccan Digital Agency
+                                        </span>
+                                        <span class="h-[1px] w-5 bg-brand-gold/60"></span>
+                                    </div>
+                                    <div class="mt-3.5 text-[11px] font-medium text-brand-gold/90 tracking-wide">
+                                        Fièrement conçue au Maroc • Au service de votre réussite 🇲🇦
+                                    </div>
+                                    <div class="mt-3 inline-block px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] text-gray-400">
+                                        Web • Ads • Vidéo • Réseaux Sociaux
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Résumé Écosystème sous le logo -->
+                            <div class="mt-4 pt-4 border-t border-white/10 space-y-2.5">
+                                <div class="flex items-center justify-between text-xs">
+                                    <span class="text-gray-400 flex items-center gap-2"><i class="fa-solid fa-video text-brand-gold"></i> Vidéo, Shooting & Réseaux Sociaux</span>
+                                    <span class="text-white font-semibold">Inclus</span>
+                                </div>
+                                <div class="flex items-center justify-between text-xs">
+                                    <span class="text-gray-400 flex items-center gap-2"><i class="fa-solid fa-bullseye text-brand-gold"></i> Publicité Meta, TikTok & Google Ads</span>
+                                    <span class="text-white font-semibold">Inclus</span>
+                                </div>
+                                <div class="flex items-center justify-between text-xs">
+                                    <span class="text-gray-400 flex items-center gap-2"><i class="fa-solid fa-globe text-brand-gold"></i> Création Sites Web & E-commerce</span>
+                                    <span class="text-white font-semibold">Inclus</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Badge flottant inférieur -->
+                        <div class="hidden sm:flex items-center gap-3 glass-card px-4 py-3 rounded-2xl absolute -bottom-5 -right-4 z-20">
+                            <div class="w-9 h-9 rounded-xl bg-brand-gold/20 text-brand-gold flex items-center justify-center">
+                                <i class="fa-solid fa-bolt"></i>
+                            </div>
+                            <div class="text-xs">
+                                <div class="font-bold text-white">Équipe jeune & réactive</div>
+                                <div class="text-gray-400">Accompagnement 7j/7</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== BANDEAU AVANTAGES & SECTEURS ==================== -->
+    <div class="border-y border-brand-gold/30 bg-gradient-to-r from-black via-brand-dark to-black py-4 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 flex flex-wrap items-center justify-center gap-x-7 gap-y-3 text-xs sm:text-sm font-medium text-gray-300">
+            <span class="px-3 py-1 rounded-full bg-brand-gold text-black font-extrabold uppercase tracking-wider text-xs">
+                <i class="fa-solid fa-check-circle mr-1"></i> Sans Engagement • 7j/7
+            </span>
+            <span class="flex items-center gap-2"><i class="fa-solid fa-prescription-bottle-medical text-brand-gold"></i> Parapharmacies</span>
+            <span class="flex items-center gap-2"><i class="fa-solid fa-glasses text-brand-gold"></i> Opticiens</span>
+            <span class="flex items-center gap-2"><i class="fa-solid fa-car-side text-brand-gold"></i> Location de Voitures</span>
+            <span class="flex items-center gap-2"><i class="fa-solid fa-user-doctor text-brand-gold"></i> Pédiatres & Cabinets</span>
+            <span class="flex items-center gap-2"><i class="fa-solid fa-drumstick-bite text-brand-gold"></i> Boucheries</span>
+            <span class="flex items-center gap-2"><i class="fa-solid fa-bag-shopping text-brand-gold"></i> E-commerce & autres</span>
+        </div>
+    </div>
+
+    <!-- ==================== SECTION SERVICES 360° (MISE EN AVANT AVANT LES SECTEURS AVEC "SANS ENGAGEMENT") ==================== -->
+    <section id="services" class="py-24 bg-brand-dark/60 border-b border-white/5 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- En-tête inspiré directement de votre visuel : "Nos services" + "Toutes nos offres sont SANS ENGAGEMENT !" -->
+            <div class="text-center max-w-4xl mx-auto mb-16 reveal">
+                <h2 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-white tracking-tight">
+                    Nos services
+                </h2>
+                
+                <!-- Mise en avant majeure SANS ENGAGEMENT -->
+                <div class="mt-4 mb-6 inline-block">
+                    <p class="font-display font-extrabold text-xl sm:text-3xl lg:text-4xl text-brand-gold tracking-wide">
+                        Toutes nos offres sont <span class="underline decoration-white/40 decoration-2 underline-offset-8 text-brand-goldLight">SANS ENGAGEMENT !</span>
+                    </p>
+                </div>
+
+                <!-- Encadré de réassurance commerciale -->
+                <div class="max-w-3xl mx-auto p-4 sm:p-5 rounded-2xl bg-black/80 border border-brand-gold/40 shadow-lg shadow-amber-500/5">
+                    <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm text-gray-200 font-medium">
+                        <span class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-gold"></i> Zéro contrat bloquant sur 6 ou 12 mois</span>
+                        <span class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-gold"></i> Équipe jeune disponible 7j/7 (week-end inclus)</span>
+                        <span class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-gold"></i> Arrêt ou évolution libre à tout moment</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grille Services -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Service 1 : Création de Sites Web & E-commerce -->
+                <div class="glass-card rounded-3xl p-7 flex flex-col justify-between reveal group">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-brand-gold/15 border border-brand-gold/30 text-brand-gold flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-globe"></i>
+                        </div>
+                        <div class="inline-block px-3 py-1 rounded-full bg-brand-gold/10 text-brand-gold text-[11px] font-bold uppercase tracking-wider mb-3">
+                            Présence Web Professionnelle
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3">Sites Web & Boutiques en Ligne</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            Sortez de la dépendance aux seuls réseaux sociaux. Nous créons des sites vitrines modernes, landing pages structurées et boutiques en ligne reliées à WhatsApp et aux solutions de paiement.
+                        </p>
+                    </div>
+                    <ul class="space-y-2 text-xs text-gray-300 border-t border-white/10 pt-4">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-gold"></i> Site vitrine pro & visibilité sur Google</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-gold"></i> Catalogue en ligne (Parapharmacie, Optique, Retail...)</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-gold"></i> Module de réservation & prise de RDV</li>
+                    </ul>
+                </div>
+
+                <!-- Service 2 : Advertising / Publicité Digitale -->
+                <div class="glass-card rounded-3xl p-7 flex flex-col justify-between reveal group">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-brand-gold/15 border border-brand-gold/30 text-brand-gold flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-rocket"></i>
+                        </div>
+                        <div class="inline-block px-3 py-1 rounded-full bg-brand-gold/10 text-brand-gold text-[11px] font-bold uppercase tracking-wider mb-3">
+                            Visibilité & Contacts Qualifiés
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3">Publicité & Campagnes Ads</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            Touchez précisément votre audience locale ou nationale grâce à des campagnes sponsorisées bien ciblées sur Facebook, Instagram, TikTok et Google Ads.
+                        </p>
+                    </div>
+                    <ul class="space-y-2 text-xs text-gray-300 border-t border-white/10 pt-4">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-gold"></i> Campagnes Messages WhatsApp & Appels directs</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-gold"></i> Ciblage géographique autour de votre établissement</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-gold"></i> Suivi transparent et ajustements continus</li>
+                    </ul>
+                </div>
+
+                <!-- Service 3 : Production Vidéo & Shooting -->
+                <div class="glass-card rounded-3xl p-7 flex flex-col justify-between reveal group">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-brand-gold/15 border border-brand-gold/30 text-brand-gold flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-clapperboard"></i>
+                        </div>
+                        <div class="inline-block px-3 py-1 rounded-full bg-brand-gold/10 text-brand-gold text-[11px] font-bold uppercase tracking-wider mb-3">
+                            Impact Visuel & Créativité
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3">Production Vidéo & Shooting</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            Notre équipe jeune se déplace dans vos locaux — y compris le week-end selon vos disponibilités — pour tourner et monter des vidéos modernes qui valorisent votre savoir-faire.
+                        </p>
+                    </div>
+                    <ul class="space-y-2 text-xs text-gray-300 border-t border-white/10 pt-4">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-gold"></i> Vidéos Reels & TikTok dynamiques et actuelles</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-gold"></i> Shooting photo montures, produits, plats, véhicules & équipe</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-gold"></i> Écriture de scripts & montage soigné</li>
+                    </ul>
+                </div>
+
+                <!-- Service 4 : Gestion des Pages Réseaux Sociaux -->
+                <div class="glass-card rounded-3xl p-7 flex flex-col justify-between reveal group">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-brand-gold/15 border border-brand-gold/30 text-brand-gold flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-hashtag"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3">Gestion des Réseaux Sociaux</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            Confiez-nous vos comptes Instagram, Facebook, TikTok et LinkedIn. Nous animons votre communauté avec régularité pour bâtir une image de marque crédible et rassurante.
+                        </p>
+                    </div>
+                    <ul class="space-y-2 text-xs text-gray-300 border-t border-white/10 pt-4">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-gold"></i> Calendrier éditorial mensuel structuré</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-gold"></i> Publication régulière (Posts, Carrousels, Stories)</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-gold"></i> Reporting mensuel clair des performances</li>
+                    </ul>
+                </div>
+
+                <!-- Service 5 : Design Graphique & Identité Visuelle -->
+                <div class="glass-card rounded-3xl p-7 flex flex-col justify-between reveal group">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-brand-gold/15 border border-brand-gold/30 text-brand-gold flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-pen-nib"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3">Création Visuelle & Branding</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            Une identité visuelle forte inspire immédiatement confiance aux clients. Nous concevons des visuels publicitaires percutants et des chartes graphiques mémorables.
+                        </p>
+                    </div>
+                    <ul class="space-y-2 text-xs text-gray-300 border-t border-white/10 pt-4">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-gold"></i> Création / Refonte de Logo & Charte Graphique</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-gold"></i> Visuels promotionnels, flyers, cartes de visite & catalogues</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-gold"></i> Créatives publicitaires sur-mesure</li>
+                    </ul>
+                </div>
+
+                <!-- Carte CTA Spéciale "Équipe jeune 7j/7 & Sans Engagement" -->
+                <div class="rounded-3xl p-7 bg-gradient-to-br from-brand-gold/25 via-brand-card to-black border border-brand-gold/50 flex flex-col justify-between reveal">
+                    <div>
+                        <span class="px-3 py-1 rounded-full bg-brand-gold text-black text-xs font-extrabold uppercase">Disponibilité 7j/7</span>
+                        <h3 class="font-display font-bold text-2xl text-white mt-4 mb-3">
+                            Une équipe jeune à vos côtés, même le week-end !
+                        </h3>
+                        <p class="text-gray-300 text-sm leading-relaxed">
+                            Contrairement aux agences classiques fermées le week-end, <strong>Marketing+</strong> reste disponible <strong>7j/7</strong> pour suivre vos campagnes, vos tournages et vos besoins urgents — <strong>le tout 100% sans engagement</strong>.
+                        </p>
+                    </div>
+                    <div class="mt-6">
+                        <a href="#contact" class="w-full py-3.5 px-5 rounded-2xl bg-white text-black hover:bg-brand-gold font-bold text-sm transition-colors flex items-center justify-center gap-2">
+                            <span>Démarrer sans engagement</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION SECTEURS D'EXPERTISE (ONGLETS INTERACTIFS) ==================== -->
+    <section id="secteurs" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+                <span class="text-brand-gold font-semibold text-xs uppercase tracking-[0.2em]">Approche Sur-Mesure</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl mt-3 mb-4">
+                    Nous adaptons notre créativité à <span class="text-brand-gold">votre métier</span>
+                </h2>
+                <p class="text-gray-400 text-base sm:text-lg">
+                    On ne communique pas pour un cabinet de pédiatrie ou un opticien comme pour une agence de location de voitures. Sélectionnez votre secteur pour découvrir notre approche.
+                </p>
+            </div>
+
+            <!-- Boutons Onglets Secteurs -->
+            <div class="flex flex-wrap items-center justify-center gap-3 mb-10 reveal">
+                <button type="button" data-sector="parapharmacie" class="sector-tab active px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold bg-brand-gold text-black border border-brand-gold transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-prescription-bottle-medical"></i>
+                    <span>Parapharmacies</span>
+                </button>
+                <button type="button" data-sector="opticien" class="sector-tab px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold bg-brand-card text-gray-300 border border-white/10 hover:border-brand-gold/50 transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-glasses"></i>
+                    <span>Opticiens</span>
+                </button>
+                <button type="button" data-sector="location" class="sector-tab px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold bg-brand-card text-gray-300 border border-white/10 hover:border-brand-gold/50 transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-car-side"></i>
+                    <span>Location de Voitures</span>
+                </button>
+                <button type="button" data-sector="medical" class="sector-tab px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold bg-brand-card text-gray-300 border border-white/10 hover:border-brand-gold/50 transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-user-doctor"></i>
+                    <span>Pédiatres & Médical</span>
+                </button>
+                <button type="button" data-sector="boucherie" class="sector-tab px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold bg-brand-card text-gray-300 border border-white/10 hover:border-brand-gold/50 transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-drumstick-bite"></i>
+                    <span>Boucheries & Traiteurs</span>
+                </button>
+                <button type="button" data-sector="ecommerce" class="sector-tab px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold bg-brand-card text-gray-300 border border-white/10 hover:border-brand-gold/50 transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span>E-commerce & autres</span>
+                </button>
+            </div>
+
+            <!-- Contenu dynamique des Secteurs -->
+            <div id="sector-content" class="glass-card rounded-3xl p-6 sm:p-10 border-brand-gold/30 mb-20 reveal">
+                <!-- Rempli dynamiquement via renderSector() -->
+            </div>
+
+            <!-- Simulateur de Pack Sans Engagement -->
+            <div id="simulateur" class="text-center max-w-3xl mx-auto mb-10 reveal">
+                <span class="text-brand-gold font-semibold text-xs uppercase tracking-[0.2em]">Configurateur Express</span>
+                <h3 class="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl mt-2">
+                    Estimez votre pack <span class="text-brand-gold">sans engagement</span>
+                </h3>
+            </div>
+
+            <div class="glass-card rounded-3xl p-6 sm:p-10 border-brand-gold/30 reveal">
+                <div class="grid lg:grid-cols-12 gap-8 items-start">
+                    
+                    <!-- Sélection des services -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div>
+                            <label class="block text-sm font-bold text-white mb-3">1. Quel est votre secteur d'activité ?</label>
+                            <select id="sim-sector" class="w-full px-4 py-3.5 rounded-xl bg-black border border-white/15 text-white text-sm focus:border-brand-gold focus:outline-none">
+                                <option value="Parapharmacie / Cosmétique">Parapharmacie / Cosmétique</option>
+                                <option value="Opticien / Lunetterie">Opticien / Lunetterie</option>
+                                <option value="Agence de Location de Voitures">Agence de Location de Voitures</option>
+                                <option value="Cabinet Médical / Pédiatre / Clinique">Cabinet Médical / Pédiatre / Clinique</option>
+                                <option value="Boucherie / Restaurant / Alimentaire">Boucherie / Restaurant / Alimentaire</option>
+                                <option value="Boutique E-commerce / Commerce Local">Boutique E-commerce / Commerce Local</option>
+                                <option value="Autres secteurs & activités">Autres secteurs & activités</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-bold text-white mb-3">2. Sélectionnez vos besoins :</label>
+                            <div class="grid sm:grid-cols-2 gap-3">
+                                <label class="cursor-pointer">
+                                    <input type="checkbox" value="Création Site Web / Boutique en ligne" class="service-checkbox sr-only" checked>
+                                    <div class="p-3.5 rounded-xl bg-black/70 border border-white/10 transition-all flex items-center gap-3">
+                                        <span class="check-indicator w-5 h-5 rounded-md border border-gray-500 flex items-center justify-center text-xs transition-colors"><i class="fa-solid fa-check"></i></span>
+                                        <span class="text-xs sm:text-sm font-medium text-gray-200">Site Web / Boutique</span>
+                                    </div>
+                                </label>
+
+                                <label class="cursor-pointer">
+                                    <input type="checkbox" value="Création de Landing Page haute conversion" class="service-checkbox sr-only">
+                                    <div class="p-3.5 rounded-xl bg-black/70 border border-white/10 transition-all flex items-center gap-3">
+                                        <span class="check-indicator w-5 h-5 rounded-md border border-gray-500 flex items-center justify-center text-xs transition-colors"><i class="fa-solid fa-check"></i></span>
+                                        <span class="text-xs sm:text-sm font-medium text-gray-200">Landing Page</span>
+                                    </div>
+                                </label>
+
+                                <label class="cursor-pointer">
+                                    <input type="checkbox" value="Campagnes Publicitaires (Meta / TikTok / Google Ads)" class="service-checkbox sr-only" checked>
+                                    <div class="p-3.5 rounded-xl bg-black/70 border border-white/10 transition-all flex items-center gap-3">
+                                        <span class="check-indicator w-5 h-5 rounded-md border border-gray-500 flex items-center justify-center text-xs transition-colors"><i class="fa-solid fa-check"></i></span>
+                                        <span class="text-xs sm:text-sm font-medium text-gray-200">Publicité & Ads</span>
+                                    </div>
+                                </label>
+
+                                <label class="cursor-pointer">
+                                    <input type="checkbox" value="Production Vidéo & Shooting sur place" class="service-checkbox sr-only">
+                                    <div class="p-3.5 rounded-xl bg-black/70 border border-white/10 transition-all flex items-center gap-3">
+                                        <span class="check-indicator w-5 h-5 rounded-md border border-gray-500 flex items-center justify-center text-xs transition-colors"><i class="fa-solid fa-check"></i></span>
+                                        <span class="text-xs sm:text-sm font-medium text-gray-200">Vidéo & Shooting</span>
+                                    </div>
+                                </label>
+
+                                <label class="cursor-pointer">
+                                    <input type="checkbox" value="Gestion des Réseaux Sociaux" class="service-checkbox sr-only">
+                                    <div class="p-3.5 rounded-xl bg-black/70 border border-white/10 transition-all flex items-center gap-3">
+                                        <span class="check-indicator w-5 h-5 rounded-md border border-gray-500 flex items-center justify-center text-xs transition-colors"><i class="fa-solid fa-check"></i></span>
+                                        <span class="text-xs sm:text-sm font-medium text-gray-200">Gestion Réseaux Sociaux</span>
+                                    </div>
+                                </label>
+
+                                <label class="cursor-pointer">
+                                    <input type="checkbox" value="Identité Visuelle & Logo" class="service-checkbox sr-only">
+                                    <div class="p-3.5 rounded-xl bg-black/70 border border-white/10 transition-all flex items-center gap-3">
+                                        <span class="check-indicator w-5 h-5 rounded-md border border-gray-500 flex items-center justify-center text-xs transition-colors"><i class="fa-solid fa-check"></i></span>
+                                        <span class="text-xs sm:text-sm font-medium text-gray-200">Identité Visuelle & Logo</span>
+                                    </div>
+                                </label>
+
+                                <label class="cursor-pointer">
+                                    <input type="checkbox" value="Création de Flyers, Catalogues & Cartes de visite" class="service-checkbox sr-only">
+                                    <div class="p-3.5 rounded-xl bg-black/70 border border-white/10 transition-all flex items-center gap-3">
+                                        <span class="check-indicator w-5 h-5 rounded-md border border-gray-500 flex items-center justify-center text-xs transition-colors"><i class="fa-solid fa-check"></i></span>
+                                        <span class="text-xs sm:text-sm font-medium text-gray-200">Flyers, Catalogues & Cartes de visite</span>
+                                    </div>
+                                </label>
+
+                                <label class="cursor-pointer">
+                                    <input type="checkbox" id="sim-other-checkbox" value="Autre" class="service-checkbox sr-only">
+                                    <div class="p-3.5 rounded-xl bg-black/70 border border-white/10 transition-all flex items-center gap-3">
+                                        <span class="check-indicator w-5 h-5 rounded-md border border-gray-500 flex items-center justify-center text-xs transition-colors"><i class="fa-solid fa-check"></i></span>
+                                        <span class="text-xs sm:text-sm font-medium text-gray-200">Autre besoin...</span>
+                                    </div>
+                                </label>
+                            </div>
+
+                            <!-- Champ de saisie libre affiché lorsque "Autre besoin..." est coché -->
+                            <div id="sim-other-container" class="hidden mt-3">
+                                <input type="text" id="sim-other-input" placeholder="Précisez votre besoin (ex: Menu QR code, Habillage vitrine, Référencement Google...)" class="w-full px-4 py-3 rounded-xl bg-black/90 border border-brand-gold/50 text-white text-xs sm:text-sm placeholder-gray-500 focus:border-brand-gold focus:outline-none">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Résumé & Envoi Direct -->
+                    <div class="lg:col-span-5 bg-black/90 rounded-2xl p-6 border border-brand-gold/30 flex flex-col justify-between h-full">
+                        <div>
+                            <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
+                                <span class="text-xs font-bold uppercase tracking-wider text-brand-gold">Votre Pack Sans Engagement</span>
+                                <span id="sim-badge" class="px-2.5 py-0.5 rounded-md bg-brand-gold/20 text-brand-gold text-xs font-bold">Pack Croissance</span>
+                            </div>
+
+                            <div class="text-xs text-gray-400 mb-1">Secteur ciblé :</div>
+                            <div id="sim-sector-display" class="text-sm font-bold text-white mb-4">Parapharmacie / Cosmétique</div>
+
+                            <div class="text-xs text-gray-400 mb-2">Services inclus (<span id="sim-count">2</span>) :</div>
+                            <ul id="sim-list" class="space-y-1.5 text-xs text-gray-200 mb-6 min-h-[75px]">
+                                <!-- Rempli via JS -->
+                            </ul>
+                        </div>
+
+                        <div class="space-y-3 pt-4 border-t border-white/10">
+                            <button id="sim-whatsapp-btn" class="w-full py-3.5 px-4 rounded-xl font-bold text-black gold-btn text-sm flex items-center justify-center gap-2">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                                <span>Recevoir mon devis sur WhatsApp</span>
+                            </button>
+                            <p class="text-[11px] text-center text-brand-goldLight/90 font-medium">✓ 100% Sans engagement • Audit initial offert</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION CONTACT & CONVERSION ==================== -->
+    <section id="contact" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Infos & Arguments -->
+                <div class="lg:col-span-5 space-y-6 reveal">
+                    <span class="text-brand-gold font-semibold text-xs uppercase tracking-[0.2em]">Passons à l'action • Sans Engagement</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl leading-tight">
+                        Prêt à donner un nouvel élan à votre <span class="text-brand-gold">présence digitale</span> ?
+                    </h2>
+                    <p class="text-gray-400 text-base leading-relaxed">
+                        <strong>Marketing+</strong> met l'énergie d'une équipe jeune et créative au service de votre visibilité — <strong>disponible 7j/7 et avec des offres 100% sans engagement</strong>.
+                    </p>
+
+                    <div class="space-y-4 pt-2">
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-brand-card border border-brand-gold/30 text-brand-gold flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-magnifying-glass-chart"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Diagnostic gratuit de votre présence</h4>
+                                <p class="text-xs text-gray-400 mt-1">Analyse de vos pages actuelles, de votre image de marque et des opportunités digitales.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-brand-card border border-brand-gold/30 text-brand-gold flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-calendar-check"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Équipe jeune disponible 7j/7</h4>
+                                <p class="text-xs text-gray-400 mt-1">Réactivité constante même le week-end, tournages sur place et interlocuteur dédié.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Coordonnées directes -->
+                    <div class="p-5 rounded-2xl bg-brand-card border border-white/10 space-y-3">
+                        <div class="flex items-center gap-3 text-sm text-gray-200">
+                            <i class="fa-brands fa-whatsapp text-emerald-400 text-lg w-5"></i>
+                            <span>WhatsApp Direct : <strong id="contact-phone-display" class="text-white">+212 6 00 00 00 00</strong></span>
+                        </div>
+                        <div class="flex items-center gap-3 text-sm text-gray-200">
+                            <i class="fa-solid fa-envelope text-brand-gold text-base w-5"></i>
+                            <span id="contact-email-display">contact@marketingplus.ma</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-sm text-gray-200">
+                            <i class="fa-solid fa-clock text-brand-gold text-base w-5"></i>
+                            <span id="contact-hours-display">Disponibles 7j/7 (Week-end inclus) : 09h00 – 20h00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulaire de Contact Haute Conversion -->
+                <div class="lg:col-span-7 reveal">
+                    <form id="lead-form" class="glass-card rounded-3xl p-6 sm:p-10 border-brand-gold/30 space-y-5">
+                        <div class="border-b border-white/10 pb-4 mb-2 flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <h3 class="font-display font-bold text-2xl text-white">Demandez votre Audit & Devis</h3>
+                                <p class="text-xs text-gray-400 mt-1">Remplissez ce formulaire en 30 secondes, nous vous recontactons sous 2h.</p>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-brand-gold/15 border border-brand-gold/40 text-brand-gold text-xs font-bold">
+                                Sans engagement
+                            </span>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="name" class="block text-xs font-semibold text-gray-300 mb-2">Votre Nom complet *</label>
+                                <input type="text" id="name" required placeholder="Ex: Dr. Youssef / Karim..." class="w-full px-4 py-3.5 rounded-xl bg-black/80 border border-white/15 text-white text-sm focus:border-brand-gold focus:outline-none">
+                            </div>
+                            <div>
+                                <label for="phone" class="block text-xs font-semibold text-gray-300 mb-2">Numéro WhatsApp / Téléphone *</label>
+                                <input type="tel" id="phone" required placeholder="Ex: 06 XX XX XX XX" class="w-full px-4 py-3.5 rounded-xl bg-black/80 border border-white/15 text-white text-sm focus:border-brand-gold focus:outline-none">
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="business" class="block text-xs font-semibold text-gray-300 mb-2">Nom de votre entreprise *</label>
+                                <input type="text" id="business" required placeholder="Ex: Parapharmacie Atlas, CarRent..." class="w-full px-4 py-3.5 rounded-xl bg-black/80 border border-white/15 text-white text-sm focus:border-brand-gold focus:outline-none">
+                            </div>
+                            <div>
+                                <label for="goal" class="block text-xs font-semibold text-gray-300 mb-2">Objectif principal</label>
+                                <select id="goal" class="w-full px-4 py-3.5 rounded-xl bg-black/80 border border-white/15 text-white text-sm focus:border-brand-gold focus:outline-none">
+                                    <option value="Créer un site web / boutique en ligne">Créer un site web / boutique en ligne</option>
+                                    <option value="Lancer des campagnes publicitaires (Ads)">Lancer des campagnes publicitaires (Ads)</option>
+                                    <option value="Gérer mes réseaux sociaux & vidéos">Gérer mes réseaux sociaux & vidéos</option>
+                                    <option value="Pack complet 360° (Web + Vidéo + Ads)">Pack complet 360° (Web + Vidéo + Ads)</option>
+                                    <option value="Autre projet digital">Autre projet digital</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="message" class="block text-xs font-semibold text-gray-300 mb-2">Parlez-nous brièvement de votre projet</label>
+                            <textarea id="message" rows="3" placeholder="Votre ville, vos objectifs, ou les services qui vous intéressent..." class="w-full px-4 py-3 rounded-xl bg-black/80 border border-white/15 text-white text-sm focus:border-brand-gold focus:outline-none"></textarea>
+                        </div>
+
+                        <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                            <button type="submit" class="flex-1 py-4 px-6 rounded-2xl font-bold text-black gold-btn text-sm sm:text-base flex items-center justify-center gap-2">
+                                <span>Envoyer ma demande gratuite</span>
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </div>
+
+                        <!-- Message de confirmation dynamique -->
+                        <div id="form-feedback" class="hidden p-4 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-sm">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-xl text-emerald-400"></i>
+                                <div>
+                                    <strong class="block text-white">Demande enregistrée avec succès !</strong>
+                                    <span class="text-xs">Redirection vers WhatsApp pour un traitement immédiat par l'équipe Marketing+.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-black border-t border-white/10 pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+                <div class="md:col-span-2 space-y-4">
+                    <div class="inline-flex flex-col justify-center">
+                        <span class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight text-white leading-none">
+                            Marketing<span class="text-brand-gold">+</span>
+                        </span>
+                        <span class="text-[10px] font-bold tracking-[0.24em] text-brand-goldLight/90 uppercase mt-1.5 leading-none">
+                            Moroccan Digital Agency
+                        </span>
+                    </div>
+                    <p class="text-gray-400 text-sm max-w-md leading-relaxed">
+                        Agence de marketing digital 360° portée par une équipe jeune et créative disponible 7j/7. Toutes nos offres sont sans engagement : nous accompagnons les PME, parapharmacies, opticiens, cabinets médicaux, agences de location, boucheries et autres dans leur présence digitale.
+                    </p>
+                    <div class="flex items-center gap-3 pt-2">
+                        <a id="social-instagram" href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 rounded-xl bg-brand-card border border-white/10 flex items-center justify-center text-gray-300 hover:text-brand-gold hover:border-brand-gold transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                        <a id="social-facebook" href="#" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-10 h-10 rounded-xl bg-brand-card border border-white/10 flex items-center justify-center text-gray-300 hover:text-brand-gold hover:border-brand-gold transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a id="social-tiktok" href="#" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="w-10 h-10 rounded-xl bg-brand-card border border-white/10 flex items-center justify-center text-gray-300 hover:text-brand-gold hover:border-brand-gold transition-colors"><i class="fa-brands fa-tiktok"></i></a>
+                        <a id="social-linkedin" href="#" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-10 h-10 rounded-xl bg-brand-card border border-white/10 flex items-center justify-center text-gray-300 hover:text-brand-gold hover:border-brand-gold transition-colors"><i class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Services</h4>
+                    <ul class="space-y-2.5 text-sm text-gray-400">
+                        <li><a href="#services" class="hover:text-brand-gold transition-colors">Création Sites Web & E-commerce</a></li>
+                        <li><a href="#services" class="hover:text-brand-gold transition-colors">Campagnes Meta & TikTok Ads</a></li>
+                        <li><a href="#services" class="hover:text-brand-gold transition-colors">Production Vidéo & Shooting</a></li>
+                        <li><a href="#services" class="hover:text-brand-gold transition-colors">Gestion Réseaux Sociaux</a></li>
+                        <li><a href="#services" class="hover:text-brand-gold transition-colors">Design & Identité Visuelle</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Secteurs Cibles</h4>
+                    <ul class="space-y-2.5 text-sm text-gray-400">
+                        <li><a href="#secteurs" class="hover:text-brand-gold transition-colors">Parapharmacies & Beauté</a></li>
+                        <li><a href="#secteurs" class="hover:text-brand-gold transition-colors">Opticiens & Lunetterie</a></li>
+                        <li><a href="#secteurs" class="hover:text-brand-gold transition-colors">Location de Voitures</a></li>
+                        <li><a href="#secteurs" class="hover:text-brand-gold transition-colors">Cabinets Pédiatriques & Santé</a></li>
+                        <li><a href="#secteurs" class="hover:text-brand-gold transition-colors">Boucheries, E-commerce & autres</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+                <p>© <span id="year"></span> Marketing+ — Moroccan Digital Agency. Tous droits réservés.</p>
+                <div class="flex items-center gap-4">
+                    <p>Équipe jeune & réactive • Disponible 7j/7 • Offres sans engagement.</p>
+                    <button id="cms-open-trigger" type="button" class="text-gray-500 hover:text-brand-gold transition-colors flex items-center gap-1.5" title="Ouvrir le studio d'édition Marketing+">
+                        <i class="fa-solid fa-sliders"></i>
+                        <span>Admin CMS</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bouton Flottant CMS Studio Intelligent (à gauche) -->
+    <button id="cms-floating-btn" type="button" aria-label="Ouvrir le Mini-CMS" class="fixed bottom-6 left-6 z-50 px-4 py-3 rounded-full bg-brand-card/95 hover:bg-brand-border text-white border border-brand-gold/50 shadow-2xl flex items-center gap-2.5 text-xs font-bold transition-all hover:scale-105 backdrop-blur-md">
+        <span class="w-2.5 h-2.5 rounded-full bg-brand-gold animate-pulse"></span>
+        <i class="fa-solid fa-wand-magic-sparkles text-brand-gold"></i>
+        <span class="hidden sm:inline">Éditer le site (CMS)</span>
+    </button>
+
+    <!-- Bouton Flottant WhatsApp -->
+    <button onclick="openWhatsAppQuick('Bonjour Marketing+ ! Je visite votre site web et je souhaite discuter de mon projet.')" aria-label="Contacter sur WhatsApp" class="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white shadow-2xl shadow-emerald-500/40 flex items-center justify-center text-2xl transition-transform hover:scale-110">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-brand-gold border-2 border-black animate-ping"></span>
+    </button>
+
+    <!-- ==================== MINI-CMS STUDIO INTÉGRÉ INTELLIGENT ==================== -->
+    <aside id="cms-drawer" class="fixed inset-y-0 left-0 z-[70] w-full max-w-md bg-[#0C0C0F]/98 backdrop-blur-2xl border-r border-brand-gold/40 shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Header CMS -->
+        <div class="p-4 sm:p-5 border-b border-white/10 flex items-center justify-between bg-black/60">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-brand-gold/20 border border-brand-gold/40 text-brand-gold flex items-center justify-center">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </div>
+                <div>
+                    <h3 class="font-display font-bold text-sm sm:text-base text-white flex items-center gap-2">
+                        <span>Marketing+ CMS Studio</span>
+                        <span class="px-2 py-0.5 rounded bg-brand-gold text-black text-[10px] font-extrabold uppercase">Live</span>
+                    </h3>
+                    <p class="text-[11px] text-gray-400">Modifiez tout en direct & exportez le site</p>
+                </div>
+            </div>
+            <button id="cms-close-btn" type="button" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 text-gray-300 hover:text-white flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Barre d'outils rapide (Édition directe sur la page + Assistant texte) -->
+        <div class="px-4 py-3 bg-brand-gold/10 border-b border-brand-gold/25 flex flex-wrap items-center justify-between gap-2">
+            <label class="flex items-center gap-2 cursor-pointer text-xs font-semibold text-white">
+                <input type="checkbox" id="cms-inline-toggle" class="accent-[#D49B27] w-4 h-4 rounded">
+                <span>Mode Clic & Édition directe sur la page</span>
+            </label>
+            <span id="cms-status-badge" class="text-[10px] font-medium text-emerald-400">● Synchronisé</span>
+        </div>
+
+        <!-- Onglets de navigation CMS -->
+        <div class="grid grid-cols-4 border-b border-white/10 bg-black/40 text-[11px] font-bold">
+            <button type="button" data-cms-tab="identite" class="cms-tab-btn py-3 text-brand-gold border-b-2 border-brand-gold transition-colors">
+                <i class="fa-solid fa-crown block mb-1"></i>Identité
+            </button>
+            <button type="button" data-cms-tab="services" class="cms-tab-btn py-3 text-gray-400 hover:text-white border-b-2 border-transparent transition-colors">
+                <i class="fa-solid fa-layer-group block mb-1"></i>Services
+            </button>
+            <button type="button" data-cms-tab="secteurs" class="cms-tab-btn py-3 text-gray-400 hover:text-white border-b-2 border-transparent transition-colors">
+                <i class="fa-solid fa-briefcase block mb-1"></i>Secteurs
+            </button>
+            <button type="button" data-cms-tab="contact" class="cms-tab-btn py-3 text-gray-400 hover:text-white border-b-2 border-transparent transition-colors">
+                <i class="fa-brands fa-whatsapp block mb-1"></i>Contact
+            </button>
+        </div>
+
+        <!-- Contenu scrollable des formulaires CMS -->
+        <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-5 text-xs">
+            
+            <!-- ONGLET 1 : IDENTITÉ, ACCUEIL & COULEUR -->
+            <div id="cms-panel-identite" class="cms-panel space-y-4">
+                <div class="p-3 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between">
+                    <div>
+                        <div class="font-bold text-white">Couleur Signature (Or / Accent)</div>
+                        <div class="text-[11px] text-gray-400">Adapte instantanément les boutons & accents</div>
+                    </div>
+                    <input type="color" id="cms-accent-color" value="#C9901A" class="w-10 h-10 rounded-lg bg-transparent border border-white/20 cursor-pointer">
+                </div>
+
+                <div>
+                    <label class="block font-semibold text-gray-300 mb-1.5">Nom de l'agence</label>
+                    <input type="text" data-cms-field="brandName" class="cms-input w-full px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-white focus:border-brand-gold focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block font-semibold text-gray-300 mb-1.5">Signature sous le logo</label>
+                    <input type="text" data-cms-field="brandTagline" class="cms-input w-full px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-white focus:border-brand-gold focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block font-semibold text-gray-300 mb-1.5">Badge Équipe & Disponibilité</label>
+                    <input type="text" data-cms-field="heroBadgeTeam" class="cms-input w-full px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-white focus:border-brand-gold focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block font-semibold text-gray-300 mb-1.5">Badge Avantage Principal</label>
+                    <input type="text" data-cms-field="heroBadgeOffer" class="cms-input w-full px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-white focus:border-brand-gold focus:outline-none">
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label class="font-semibold text-gray-300">Grand Titre d'Accueil (H1)</label>
+                        <button type="button" onclick="applySmartSuggestion('heroTitle')" class="text-[10px] text-brand-gold hover:underline">
+                            <i class="fa-solid fa-sparkles"></i> Variante créative
+                        </button>
+                    </div>
+                    <textarea rows="2" data-cms-field="heroTitle" class="cms-input w-full px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-white focus:border-brand-gold focus:outline-none"></textarea>
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label class="font-semibold text-gray-300">Description d'Accueil</label>
+                        <button type="button" onclick="applySmartSuggestion('heroSubtitle')" class="text-[10px] text-brand-gold hover:underline">
+                            <i class="fa-solid fa-sparkles"></i> Variante créative
+                        </button>
+                    </div>
+                    <textarea rows="3" data-cms-field="heroSubtitle" class="cms-input w-full px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-white focus:border-brand-gold focus:outline-none"></textarea>
+                </div>
+
+                <div>
+                    <label class="block font-semibold text-gray-300 mb-1.5">Slogan Section Services</label>
+                    <input type="text" data-cms-field="servicesBanner" class="cms-input w-full px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-white focus:border-brand-gold focus:outline-none">
+                </div>
+            </div>
+
+            <!-- ONGLET 2 : GESTION DES SERVICES -->
+            <div id="cms-panel-services" class="cms-panel hidden space-y-4">
+                <div class="flex items-center justify-between">
+                    <span class="text-gray-300 font-semibold">Cartes Services affichées</span>
+                    <button type="button" id="cms-add-service-btn" class="px-3 py-1.5 rounded-lg bg-brand-gold text-black font-bold text-[11px] hover:opacity-90">
+                        + Ajouter un service
+                    </button>
+                </div>
+                <div id="cms-services-list" class="space-y-3">
+                    <!-- Généré dynamiquement -->
+                </div>
+            </div>
+
+            <!-- ONGLET 3 : GESTION DES SECTEURS -->
+            <div id="cms-panel-secteurs" class="cms-panel hidden space-y-4">
+                <div>
+                    <label class="block font-semibold text-gray-300 mb-1.5">Choisir un secteur à modifier :</label>
+                    <select id="cms-sector-select" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-white focus:border-brand-gold focus:outline-none">
+                        <option value="parapharmacie">Parapharmacies</option>
+                        <option value="opticien">Opticiens</option>
+                        <option value="location">Location de Voitures</option>
+                        <option value="medical">Pédiatres & Médical</option>
+                        <option value="boucherie">Boucheries & Traiteurs</option>
+                        <option value="ecommerce">E-commerce & autres</option>
+                    </select>
+                </div>
+
+                <div id="cms-sector-editor" class="space-y-3 p-3.5 rounded-2xl bg-white/5 border border-white/10">
+                    <div>
+                        <label class="block text-gray-400 mb-1">Nom de l'onglet / Badge</label>
+                        <input type="text" id="cms-sec-badge" class="w-full px-3 py-2 rounded-lg bg-black border border-white/15 text-white">
+                    </div>
+                    <div>
+                        <label class="block text-gray-400 mb-1">Titre de l'approche</label>
+                        <input type="text" id="cms-sec-title" class="w-full px-3 py-2 rounded-lg bg-black border border-white/15 text-white">
+                    </div>
+                    <div>
+                        <label class="block text-gray-400 mb-1">Enjeu du secteur</label>
+                        <textarea rows="2" id="cms-sec-challenge" class="w-full px-3 py-2 rounded-lg bg-black border border-white/15 text-white"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-gray-400 mb-1">3 Points d'accompagnement (1 par ligne)</label>
+                        <textarea rows="4" id="cms-sec-solutions" class="w-full px-3 py-2 rounded-lg bg-black border border-white/15 text-white"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-gray-400 mb-1">Valeur ajoutée (Encadré noir)</label>
+                        <input type="text" id="cms-sec-focus" class="w-full px-3 py-2 rounded-lg bg-black border border-white/15 text-white">
+                    </div>
+                </div>
+            </div>
+
+            <!-- ONGLET 4 : COORDONNÉES, WHATSAPP & RÉSEAUX -->
+            <div id="cms-panel-contact" class="cms-panel hidden space-y-4">
+                <div>
+                    <label class="block font-semibold text-gray-300 mb-1.5">Numéro WhatsApp (Format international sans +)</label>
+                    <input type="text" data-cms-field="whatsappNumber" placeholder="Ex: 212612345678" class="cms-input w-full px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-white focus:border-brand-gold focus:outline-none">
+                    <p class="text-[10px] text-gray-500 mt-1">Utilisé automatiquement par tous les boutons WhatsApp et le simulateur.</p>
+                </div>
+
+                <div>
+                    <label class="block font-semibold text-gray-300 mb-1.5">Numéro affiché sur le site</label>
+                    <input type="text" data-cms-field="phoneDisplay" class="cms-input w-full px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-white focus:border-brand-gold focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block font-semibold text-gray-300 mb-1.5">Email professionnel</label>
+                    <input type="email" data-cms-field="emailDisplay" class="cms-input w-full px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-white focus:border-brand-gold focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block font-semibold text-gray-300 mb-1.5">Horaires & Disponibilité</label>
+                    <input type="text" data-cms-field="hoursDisplay" class="cms-input w-full px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-white focus:border-brand-gold focus:outline-none">
+                </div>
+
+                <div class="pt-2 border-t border-white/10 space-y-3">
+                    <div class="font-bold text-white">Liens Réseaux Sociaux</div>
+                    <input type="url" data-cms-field="instagramUrl" placeholder="Lien Instagram (https://...)" class="cms-input w-full px-3 py-2 rounded-xl bg-black border border-white/15 text-white">
+                    <input type="url" data-cms-field="facebookUrl" placeholder="Lien Facebook (https://...)" class="cms-input w-full px-3 py-2 rounded-xl bg-black border border-white/15 text-white">
+                    <input type="url" data-cms-field="tiktokUrl" placeholder="Lien TikTok (https://...)" class="cms-input w-full px-3 py-2 rounded-xl bg-black border border-white/15 text-white">
+                    <input type="url" data-cms-field="linkedinUrl" placeholder="Lien LinkedIn (https://...)" class="cms-input w-full px-3 py-2 rounded-xl bg-black border border-white/15 text-white">
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer d'Actions CMS : Sauvegarder, Exporter HTML, Réinitialiser -->
+        <div class="p-4 border-t border-white/10 bg-black/90 space-y-2.5">
+            <button type="button" id="cms-export-btn" class="w-full py-3 px-4 rounded-xl font-bold text-black gold-btn text-xs flex items-center justify-center gap-2">
+                <i class="fa-solid fa-download"></i>
+                <span>Télécharger le site mis à jour (.html)</span>
+            </button>
+            <div class="grid grid-cols-2 gap-2">
+                <button type="button" id="cms-save-btn" class="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-[11px] flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-floppy-disk text-brand-gold"></i>
+                    <span>Sauvegarder local</span>
+                </button>
+                <button type="button" id="cms-reset-btn" class="py-2.5 px-3 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-300 border border-red-500/20 font-semibold text-[11px] flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    <span>Réinitialiser</span>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Notification Toast CMS -->
+    <div id="cms-toast" class="fixed top-24 right-6 z-[80] hidden px-4 py-3 rounded-xl bg-black/95 border border-brand-gold text-white text-xs font-semibold shadow-2xl items-center gap-2.5">
+        <i class="fa-solid fa-circle-check text-brand-gold"></i>
+        <span id="cms-toast-text">Modifications enregistrées !</span>
+    </div>
+
+    <!-- ==================== SCRIPTS INTERACTIFS + MINI-CMS ==================== -->
+    <script>
+        // Configuration Numéro WhatsApp Agence (pilotée dynamiquement par le Mini-CMS)
+        let AGENCY_WHATSAPP = "212600000000";
+
+        function openWhatsAppQuick(message) {
+            const url = `https://wa.me/${AGENCY_WHATSAPP}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+
+        // 1. Année dynamique footer & Navbar scroll
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 30) {
+                navbar.classList.add('bg-black/90', 'backdrop-blur-xl', 'border-white/10', 'shadow-xl');
+            } else {
+                navbar.classList.remove('bg-black/90', 'backdrop-blur-xl', 'border-white/10', 'shadow-xl');
+            }
+        });
+
+        // 2. Menu Mobile
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // 3. Particules d'or flottantes (Rappel de l'explosion dorée du logo M+)
+        const canvas = document.getElementById('gold-particles');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class GoldDust {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2.5 + 0.6;
+                this.speedX = (Math.random() - 0.5) * 0.45;
+                this.speedY = (Math.random() - 0.5) * 0.45 - 0.15;
+                this.alpha = Math.random() * 0.65 + 0.15;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) {
+                    this.reset();
+                }
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(212, 155, 39, ${this.alpha})`;
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < 65; i++) {
+            particles.push(new GoldDust());
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        // 4. Données & Onglets Secteurs d'Expertise
+        const sectorsData = {
+            parapharmacie: {
+                badge: "Parapharmacie & Beauté",
+                title: "Présentez vos gammes cosmétiques et soins en boutique et sur le web",
+                challenge: "Forte concurrence locale et difficulté à valoriser l'ensemble de votre catalogue uniquement via des publications classiques.",
+                solutions: [
+                    "Création d'un site catalogue ou boutique en ligne claire avec prise de contact directe via WhatsApp",
+                    "Tournage de Reels conseils beauté & routines skincare par notre équipe jeune pour valoriser votre expertise",
+                    "Campagnes Meta Ads ciblées localement pour faire connaître vos nouveautés et offres saisonnières"
+                ],
+                focus: "Une image moderne, rassurante et professionnelle qui met en valeur vos produits et votre conseil."
+            },
+            opticien: {
+                badge: "Opticiens & Lunetterie",
+                title: "Sublimez vos collections optiques et solaires auprès de votre clientèle locale",
+                challenge: "Les clients comparent les styles en ligne avant de se déplacer en magasin et recherchent un opticien moderne et accessible.",
+                solutions: [
+                    "Shooting photo et vidéo esthétique de vos nouvelles montures, verres et collections solaires en magasin",
+                    "Site vitrine élégant avec présentation de vos marques, services (examen de vue) et prise de RDV en ligne",
+                    "Publicités ciblées dans votre ville pour attirer une clientèle qualifiée en boutique"
+                ],
+                focus: "Un positionnement visuel haut de gamme qui donne envie de venir essayer vos montures en magasin."
+            },
+            location: {
+                badge: "Agences de Location de Voitures",
+                title: "Mettez en avant votre parc automobile et simplifiez les demandes de réservation",
+                challenge: "Difficulté à présenter clairement les modèles disponibles et à capter des demandes qualifiées en direct.",
+                solutions: [
+                    "Site vitrine avec catalogue de véhicules, conditions claires et demande de réservation rapide via WhatsApp",
+                    "Tournage vidéo dynamique de vos véhicules (SUV, citadines, berlines) pour TikTok et Instagram Reels",
+                    "Publicité géociblée aéroports, gares et clientèle locale à la recherche d'un véhicule"
+                ],
+                focus: "Une vitrine digitale disponible 24h/24 qui inspire confiance dès le premier clic."
+            },
+            medical: {
+                badge: "Cabinets Médicaux & Pédiatres",
+                title: "Renforcez votre visibilité locale et facilitez l'accès aux informations du cabinet",
+                challenge: "Les parents et patients cherchent désormais leur praticien sur Google et les réseaux sociaux avant de prendre contact.",
+                solutions: [
+                    "Site web médical sobre et rassurant avec horaires, accès GPS et prise de rendez-vous simplifiée",
+                    "Capsules vidéo pédagogiques (conseils pédiatriques, prévention) dans le respect total de l'éthique médicale",
+                    "Optimisation de votre fiche Google Business Profile pour une visibilité claire dans votre quartier"
+                ],
+                focus: "Une communication humaine, claire et rassurante adaptée aux attentes des familles."
+            },
+            boucherie: {
+                badge: "Boucheries & Métiers de Bouche",
+                title: "Valorisez la fraîcheur de vos produits et le savoir-faire de votre maison",
+                challenge: "Difficile de montrer la qualité de vos pièces, préparations maison et spécialités au-delà des passants de votre rue.",
+                solutions: [
+                    "Vidéos appétissantes (préparations, grillades, découpes) filmées sur place avec soin",
+                    "Campagnes publicitaires locales dans un rayon ciblé autour de votre établissement",
+                    "Création d'une carte digitale ou flyer élégant pour présenter vos spécialités et commandes événements"
+                ],
+                focus: "Des visuels gourmands et authentiques qui donnent envie de pousser la porte de votre boutique."
+            },
+            ecommerce: {
+                badge: "E-commerce, Commerces & Autres Activités",
+                title: "Construisez un écosystème digital complet adapté à votre projet",
+                challenge: "Manque de temps pour gérer à la fois le site web, la création de contenu régulière et la diffusion de publicités.",
+                solutions: [
+                    "Création de site web, landing page ou boutique en ligne rapide et adaptée au mobile",
+                    "Production de vidéos créatives et visuels publicitaires conçus par notre équipe jeune",
+                    "Accompagnement flexible 7j/7 (week-end inclus) sans aucun engagement de durée"
+                ],
+                focus: "Une présence professionnelle sur-mesure, quel que soit votre domaine d'activité."
+            }
+        };
+
+        const sectorContentEl = document.getElementById('sector-content');
+        const sectorTabs = document.querySelectorAll('.sector-tab');
+
+        function renderSector(key) {
+            if (!sectorContentEl) return;
+            const data = sectorsData[key];
+            if (!data) return;
+            sectorContentEl.innerHTML = `
+                <div class="grid lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-5">
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-brand-gold/15 border border-brand-gold/30 text-brand-gold text-xs font-bold uppercase tracking-wider">
+                            ${data.badge}
+                        </span>
+                        <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-white leading-snug">
+                            ${data.title}
+                        </h3>
+                        <div class="p-4 rounded-2xl bg-white/5 border border-white/10 text-sm text-gray-300">
+                            <strong class="text-brand-goldLight block text-xs uppercase tracking-wider mb-1">Enjeu du secteur :</strong>
+                            ${data.challenge}
+                        </div>
+                        <div class="space-y-2.5 pt-1">
+                            <div class="text-xs font-bold uppercase tracking-wider text-brand-gold">L'accompagnement Marketing+ :</div>
+                            ${data.solutions.map(item => `
+                                <div class="flex items-start gap-3 text-sm text-gray-200">
+                                    <i class="fa-solid fa-circle-check text-brand-gold mt-1"></i>
+                                    <span>${item}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5">
+                        <div class="p-6 sm:p-8 rounded-2xl bg-black border border-brand-gold/40 space-y-6">
+                            <div>
+                                <div class="text-xs text-brand-gold uppercase tracking-wider font-semibold mb-2">Notre valeur ajoutée • 7j/7</div>
+                                <div class="font-display font-bold text-lg sm:text-xl text-white leading-relaxed">
+                                    "${data.focus}"
+                                </div>
+                            </div>
+                            <div class="pt-4 border-t border-white/10">
+                                <button onclick="openWhatsAppQuick('Bonjour Marketing+ ! Je gère une activité dans le secteur : ${data.badge}. Je souhaite découvrir votre accompagnement sans engagement.')" class="w-full py-3.5 px-5 rounded-xl font-bold text-black gold-btn text-sm flex items-center justify-center gap-2">
+                                    <span>Discuter de mon projet ${data.badge}</span>
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        sectorTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                sectorTabs.forEach(t => {
+                    t.classList.remove('active', 'bg-brand-gold', 'text-black', 'border-brand-gold');
+                    t.classList.add('bg-brand-card', 'text-gray-300', 'border-white/10');
+                });
+                tab.classList.add('active', 'bg-brand-gold', 'text-black', 'border-brand-gold');
+                tab.classList.remove('bg-brand-card', 'text-gray-300', 'border-white/10');
+                renderSector(tab.dataset.sector);
+            });
+        });
+
+        // Initialisation premier onglet
+        renderSector('parapharmacie');
+
+        // 5. Filtres Portfolio
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('active', 'bg-brand-gold', 'text-black');
+                    b.classList.add('bg-brand-card', 'text-gray-300');
+                });
+                btn.classList.add('active', 'bg-brand-gold', 'text-black');
+                btn.classList.remove('bg-brand-card', 'text-gray-300');
+
+                const filter = btn.dataset.filter;
+                portfolioItems.forEach(item => {
+                    if (filter === 'all' || item.dataset.category === filter) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // 6. Simulateur Interactif de Pack
+        const simSector = document.getElementById('sim-sector');
+        const simSectorDisplay = document.getElementById('sim-sector-display');
+        const simCheckboxes = document.querySelectorAll('.service-checkbox');
+        const simOtherCheckbox = document.getElementById('sim-other-checkbox');
+        const simOtherContainer = document.getElementById('sim-other-container');
+        const simOtherInput = document.getElementById('sim-other-input');
+        const simList = document.getElementById('sim-list');
+        const simCount = document.getElementById('sim-count');
+        const simBadge = document.getElementById('sim-badge');
+        const simWhatsappBtn = document.getElementById('sim-whatsapp-btn');
+
+        function getSelectedServices() {
+            const selected = [];
+            simCheckboxes.forEach(cb => {
+                if (cb.checked) {
+                    if (cb.id === 'sim-other-checkbox') {
+                        const customVal = simOtherInput.value.trim();
+                        selected.push(customVal ? `Autre : ${customVal}` : 'Autre besoin personnalisé');
+                    } else {
+                        selected.push(cb.value);
+                    }
+                }
+            });
+            return selected;
+        }
+
+        function updateSimulator() {
+            simSectorDisplay.textContent = simSector.value;
+
+            // Affichage/masquage du champ de saisie libre "Autre"
+            if (simOtherCheckbox.checked) {
+                simOtherContainer.classList.remove('hidden');
+            } else {
+                simOtherContainer.classList.add('hidden');
+            }
+
+            const selected = getSelectedServices();
+            simCount.textContent = selected.length;
+
+            if (selected.length === 0) {
+                simList.innerHTML = `<li class="text-gray-500 italic">Cochez au moins un service à gauche...</li>`;
+                simBadge.textContent = "À configurer";
+            } else {
+                simList.innerHTML = selected.map(s => `<li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-gold"></i><span>${s}</span></li>`).join('');
+                if (selected.length >= 4) {
+                    simBadge.textContent = "Pack Domination 360°";
+                } else if (selected.length >= 2) {
+                    simBadge.textContent = "Pack Croissance";
+                } else {
+                    simBadge.textContent = "Pack Lancement";
+                }
+            }
+        }
+
+        simSector.addEventListener('change', updateSimulator);
+        simCheckboxes.forEach(cb => cb.addEventListener('change', () => {
+            updateSimulator();
+            if (cb.id === 'sim-other-checkbox' && cb.checked) {
+                simOtherInput.focus();
+            }
+        }));
+        simOtherInput.addEventListener('input', updateSimulator);
+        updateSimulator();
+
+        simWhatsappBtn.addEventListener('click', () => {
+            const selected = getSelectedServices();
+            const servicesText = selected.length > 0 ? selected.join(', ') : 'Accompagnement global';
+            const msg = `Bonjour Marketing+ ! Je souhaite obtenir un devis personnalisé (sans engagement).\n• Secteur : ${simSector.value}\n• Services souhaités : ${servicesText}`;
+            openWhatsAppQuick(msg);
+        });
+
+        // 7. Formulaire de Contact avec redirection WhatsApp
+        const leadForm = document.getElementById('lead-form');
+        const formFeedback = document.getElementById('form-feedback');
+
+        leadForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const business = document.getElementById('business').value.trim();
+            const goal = document.getElementById('goal').value;
+            const message = document.getElementById('message').value.trim();
+
+            formFeedback.classList.remove('hidden');
+
+            const whatsappMsg = `Bonjour Marketing+ ! Nouvelle demande d'audit via le site :\n• Nom : ${name}\n• Entreprise : ${business}\n• Téléphone : ${phone}\n• Objectif : ${goal}${message ? `\n• Détails : ${message}` : ''}`;
+            
+            setTimeout(() => {
+                openWhatsAppQuick(whatsappMsg);
+            }, 700);
+        });
+
+        // 8. Animation fluide au défilement (Intersection Observer)
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // ==================== 9. MOTEUR DU MINI-CMS INTELLIGENT ====================
+        const CMS_STORAGE_KEY = 'marketingplus_cms_v1';
+
+        // État initial extrait directement de la page
+        const defaultCMSState = {
+            accentColor: '#C9901A',
+            brandName: 'Marketing',
+            brandTagline: 'Moroccan Digital Agency',
+            heroBadgeTeam: 'Équipe Jeune & Créative • Dispo 7j/7',
+            heroBadgeOffer: 'Offres 100% Sans Engagement',
+            heroTitle: 'Développez votre image de marque et votre présence digitale.',
+            heroSubtitle: 'Parapharmacies, opticiens, agences de location de voitures, cabinets médicaux, boucheries, boutiques en ligne et autres : Marketing+ et ses équipes jeunes disponibles 7j/7 déploient vos réseaux sociaux, vidéos, publicités ciblées et votre site web — en toute liberté, sans contrat bloquant.',
+            servicesBanner: 'Toutes nos offres sont SANS ENGAGEMENT !',
+            whatsappNumber: '212600000000',
+            phoneDisplay: '+212 6 00 00 00 00',
+            emailDisplay: 'contact@marketingplus.ma',
+            hoursDisplay: 'Disponibles 7j/7 (Week-end inclus) : 09h00 – 20h00',
+            instagramUrl: '#',
+            facebookUrl: '#',
+            tiktokUrl: '#',
+            linkedinUrl: '#',
+            services: [
+                {
+                    icon: 'fa-globe',
+                    tag: 'Présence Web Professionnelle',
+                    title: 'Sites Web & Boutiques en Ligne',
+                    desc: 'Sortez de la dépendance aux seuls réseaux sociaux. Nous créons des sites vitrines modernes, landing pages structurées et boutiques en ligne reliées à WhatsApp et aux solutions de paiement.',
+                    bullets: [
+                        'Site vitrine pro & visibilité sur Google',
+                        'Catalogue en ligne (Parapharmacie, Optique, Retail...)',
+                        'Module de réservation & prise de RDV'
+                    ]
+                },
+                {
+                    icon: 'fa-rocket',
+                    tag: 'Visibilité & Contacts Qualifiés',
+                    title: 'Publicité & Campagnes Ads',
+                    desc: 'Touchez précisément votre audience locale ou nationale grâce à des campagnes sponsorisées bien ciblées sur Facebook, Instagram, TikTok et Google Ads.',
+                    bullets: [
+                        'Campagnes Messages WhatsApp & Appels directs',
+                        'Ciblage géographique autour de votre établissement',
+                        'Suivi transparent et ajustements continus'
+                    ]
+                },
+                {
+                    icon: 'fa-clapperboard',
+                    tag: 'Impact Visuel & Créativité',
+                    title: 'Production Vidéo & Shooting',
+                    desc: 'Notre équipe jeune se déplace dans vos locaux — y compris le week-end selon vos disponibilités — pour tourner et monter des vidéos modernes qui valorisent votre savoir-faire.',
+                    bullets: [
+                        'Vidéos Reels & TikTok dynamiques et actuelles',
+                        'Shooting photo montures, produits, plats, véhicules & équipe',
+                        'Écriture de scripts & montage soigné'
+                    ]
+                },
+                {
+                    icon: 'fa-hashtag',
+                    tag: '',
+                    title: 'Gestion des Réseaux Sociaux',
+                    desc: 'Confiez-nous vos comptes Instagram, Facebook, TikTok et LinkedIn. Nous animons votre communauté avec régularité pour bâtir une image de marque crédible et rassurante.',
+                    bullets: [
+                        'Calendrier éditorial mensuel structuré',
+                        'Publication régulière (Posts, Carrousels, Stories)',
+                        'Reporting mensuel clair des performances'
+                    ]
+                },
+                {
+                    icon: 'fa-pen-nib',
+                    tag: '',
+                    title: 'Création Visuelle & Branding',
+                    desc: 'Une identité visuelle forte inspire immédiatement confiance aux clients. Nous concevons des visuels publicitaires percutants et des chartes graphiques mémorables.',
+                    bullets: [
+                        'Création / Refonte de Logo & Charte Graphique',
+                        'Visuels promotionnels, flyers, cartes de visite & catalogues',
+                        'Créatives publicitaires sur-mesure'
+                    ]
+                }
+            ]
+        };
+
+        let cmsState = JSON.parse(JSON.stringify(defaultCMSState));
+
+        function showCMSToast(msg) {
+            const toast = document.getElementById('cms-toast');
+            const toastText = document.getElementById('cms-toast-text');
+            if (!toast || !toastText) return;
+            toastText.textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(window._cmsToastTimer);
+            window._cmsToastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3000);
+        }
+
+        // Suggestions intelligentes pré-rédigées pour Marketing+
+        const smartSuggestions = {
+            heroTitle: [
+                "Développez votre image de marque et votre présence digitale.",
+                "Votre visibilité digitale sur-mesure, portée par une équipe jeune 7j/7.",
+                "Donnez à votre entreprise la présence digitale qu'elle mérite, sans engagement."
+            ],
+            heroSubtitle: [
+                "Parapharmacies, opticiens, agences de location de voitures, cabinets médicaux, boucheries, boutiques en ligne et autres : Marketing+ et ses équipes jeunes disponibles 7j/7 déploient vos réseaux sociaux, vidéos, publicités ciblées et votre site web — en toute liberté, sans contrat bloquant.",
+                "Avec Marketing+, profitez de la réactivité d'une équipe jeune disponible même le week-end (7j/7). Création de sites web, vidéos Reels, shooting photo et publicités ciblées pour tous les professionnels — 100% sans engagement."
+            ]
+        };
+        let suggestionIndex = { heroTitle: 0, heroSubtitle: 0 };
+
+        window.applySmartSuggestion = function(field) {
+            const list = smartSuggestions[field];
+            if (!list) return;
+            suggestionIndex[field] = (suggestionIndex[field] + 1) % list.length;
+            cmsState[field] = list[suggestionIndex[field]];
+            const inputEl = document.querySelector(`[data-cms-field="${field}"]`);
+            if (inputEl) inputEl.value = cmsState[field];
+            applyCMSToDOM();
+            saveCMSLocal(false);
+            showCMSToast("Variante créative appliquée !");
+        };
+
+        // Application de l'état CMS vers le DOM de la page
+        function applyCMSToDOM() {
+            AGENCY_WHATSAPP = cmsState.whatsappNumber || "212600000000";
+
+            // Couleur d'accent dynamique
+            if (cmsState.accentColor) {
+                document.documentElement.style.setProperty('--cms-gold', cmsState.accentColor);
+                document.querySelectorAll('.text-brand-gold').forEach(el => {
+                    el.style.color = cmsState.accentColor;
+                });
+            }
+
+            // Mise à jour des logos typographiques
+            document.querySelectorAll('header a span:first-child, footer .font-display').forEach(el => {
+                if (el.textContent.includes('Marketing')) {
+                    el.innerHTML = `${cmsState.brandName}<span class="text-brand-gold" style="color:${cmsState.accentColor}">+</span>`;
+                }
+            });
+            document.querySelectorAll('header a span:last-child, footer .uppercase').forEach(el => {
+                if (el.textContent.toLowerCase().includes('agency')) {
+                    el.textContent = cmsState.brandTagline;
+                }
+            });
+
+            // Hero badges & titres
+            const heroBadges = document.querySelectorAll('section:first-of-type .rounded-full span:last-child');
+            if (heroBadges[0]) heroBadges[0].textContent = cmsState.heroBadgeTeam;
+            if (heroBadges[1]) heroBadges[1].textContent = cmsState.heroBadgeOffer;
+
+            const h1 = document.querySelector('h1');
+            if (h1) h1.textContent = cmsState.heroTitle;
+
+            const heroP = document.querySelector('section:first-of-type p');
+            if (heroP) heroP.textContent = cmsState.heroSubtitle;
+
+            const servicesBannerEl = document.querySelector('#services p.font-display');
+            if (servicesBannerEl) servicesBannerEl.textContent = cmsState.servicesBanner;
+
+            // Coordonnées & Réseaux
+            const phoneEl = document.getElementById('contact-phone-display');
+            const emailEl = document.getElementById('contact-email-display');
+            const hoursEl = document.getElementById('contact-hours-display');
+            if (phoneEl) phoneEl.textContent = cmsState.phoneDisplay;
+            if (emailEl) emailEl.textContent = cmsState.emailDisplay;
+            if (hoursEl) hoursEl.textContent = cmsState.hoursDisplay;
+
+            const ig = document.getElementById('social-instagram');
+            const fb = document.getElementById('social-facebook');
+            const tt = document.getElementById('social-tiktok');
+            const li = document.getElementById('social-linkedin');
+            if (ig) ig.href = cmsState.instagramUrl || '#';
+            if (fb) fb.href = cmsState.facebookUrl || '#';
+            if (tt) tt.href = cmsState.tiktokUrl || '#';
+            if (li) li.href = cmsState.linkedinUrl || '#';
+
+            // Rendu dynamique des cartes services
+            renderServicesGrid();
+        }
+
+        function renderServicesGrid() {
+            const grid = document.querySelector('#services .grid');
+            if (!grid) return;
+
+            const serviceCardsHTML = cmsState.services.map(srv => `
+                <div class="glass-card rounded-3xl p-7 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-brand-gold/15 border border-brand-gold/30 text-brand-gold flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid ${srv.icon || 'fa-star'}"></i>
+                        </div>
+                        ${srv.tag ? `<div class="inline-block px-3 py-1 rounded-full bg-brand-gold/10 text-brand-gold text-[11px] font-bold uppercase tracking-wider mb-3">${srv.tag}</div>` : ''}
+                        <h3 class="font-display font-bold text-xl text-white mb-3">${srv.title}</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">${srv.desc}</p>
+                    </div>
+                    <ul class="space-y-2 text-xs text-gray-300 border-t border-white/10 pt-4">
+                        ${(srv.bullets || []).map(b => `<li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-gold"></i> ${b}</li>`).join('')}
+                    </ul>
+                </div>
+            `).join('');
+
+            const ctaCardHTML = `
+                <div class="rounded-3xl p-7 bg-gradient-to-br from-brand-gold/25 via-brand-card to-black border border-brand-gold/50 flex flex-col justify-between">
+                    <div>
+                        <span class="px-3 py-1 rounded-full bg-brand-gold text-black text-xs font-extrabold uppercase">Disponibilité 7j/7</span>
+                        <h3 class="font-display font-bold text-2xl text-white mt-4 mb-3">
+                            Une équipe jeune à vos côtés, même le week-end !
+                        </h3>
+                        <p class="text-gray-300 text-sm leading-relaxed">
+                            Contrairement aux agences classiques fermées le week-end, <strong>${cmsState.brandName}+</strong> reste disponible <strong>7j/7</strong> pour suivre vos campagnes, vos tournages et vos besoins urgents — <strong>le tout 100% sans engagement</strong>.
+                        </p>
+                    </div>
+                    <div class="mt-6">
+                        <a href="#contact" class="w-full py-3.5 px-5 rounded-2xl bg-white text-black hover:bg-brand-gold font-bold text-sm transition-colors flex items-center justify-center gap-2">
+                            <span>Démarrer sans engagement</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            `;
+
+            grid.innerHTML = serviceCardsHTML + ctaCardHTML;
+        }
+
+        // Rendu des éditeurs de services dans le panneau CMS
+        function renderCMSServicesEditor() {
+            const container = document.getElementById('cms-services-list');
+            if (!container) return;
+            container.innerHTML = cmsState.services.map((srv, idx) => `
+                <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-bold text-brand-gold">Service #${idx + 1}</span>
+                        <button type="button" onclick="removeCMSService(${idx})" class="text-red-400 hover:text-red-300 text-[11px]">
+                            <i class="fa-solid fa-trash"></i> Supprimer
+                        </button>
+                    </div>
+                    <input type="text" value="${srv.title.replace(/"/g, '&quot;')}" oninput="updateCMSService(${idx}, 'title', this.value)" placeholder="Titre du service" class="w-full px-3 py-2 rounded-lg bg-black border border-white/15 text-white font-semibold">
+                    <input type="text" value="${(srv.tag || '').replace(/"/g, '&quot;')}" oninput="updateCMSService(${idx}, 'tag', this.value)" placeholder="Badge (optionnel)" class="w-full px-3 py-1.5 rounded-lg bg-black border border-white/15 text-gray-300">
+                    <textarea rows="2" oninput="updateCMSService(${idx}, 'desc', this.value)" placeholder="Description" class="w-full px-3 py-2 rounded-lg bg-black border border-white/15 text-gray-300">${srv.desc}</textarea>
+                    <textarea rows="3" oninput="updateCMSServiceBullets(${idx}, this.value)" placeholder="Points clés (1 par ligne)" class="w-full px-3 py-2 rounded-lg bg-black border border-white/15 text-gray-300">${(srv.bullets || []).join('\n')}</textarea>
+                </div>
+            `).join('');
+        }
+
+        window.updateCMSService = function(idx, key, val) {
+            cmsState.services[idx][key] = val;
+            renderServicesGrid();
+            saveCMSLocal(false);
+        };
+
+        window.updateCMSServiceBullets = function(idx, val) {
+            cmsState.services[idx].bullets = val.split('\n').map(s => s.trim()).filter(Boolean);
+            renderServicesGrid();
+            saveCMSLocal(false);
+        };
+
+        window.removeCMSService = function(idx) {
+            cmsState.services.splice(idx, 1);
+            renderCMSServicesEditor();
+            renderServicesGrid();
+            saveCMSLocal(false);
+            showCMSToast("Service supprimé");
+        };
+
+        document.getElementById('cms-add-service-btn').addEventListener('click', () => {
+            cmsState.services.push({
+                icon: 'fa-sparkles',
+                tag: 'Nouveau Service',
+                title: 'Nouvelle Prestation Sur-Mesure',
+                desc: 'Décrivez ici votre nouvelle offre pour vos clients.',
+                bullets: ['Accompagnement personnalisé', 'Équipe disponible 7j/7', 'Offre sans engagement']
+            });
+            renderCMSServicesEditor();
+            renderServicesGrid();
+            saveCMSLocal(false);
+            showCMSToast("Nouveau service ajouté !");
+        });
+
+        // Éditeur des Secteurs dans le panneau CMS
+        const cmsSectorSelect = document.getElementById('cms-sector-select');
+        const cmsSecBadge = document.getElementById('cms-sec-badge');
+        const cmsSecTitle = document.getElementById('cms-sec-title');
+        const cmsSecChallenge = document.getElementById('cms-sec-challenge');
+        const cmsSecSolutions = document.getElementById('cms-sec-solutions');
+        const cmsSecFocus = document.getElementById('cms-sec-focus');
+
+        function loadSectorIntoCMS(key) {
+            const s = sectorsData[key];
+            if (!s) return;
+            cmsSecBadge.value = s.badge;
+            cmsSecTitle.value = s.title;
+            cmsSecChallenge.value = s.challenge;
+            cmsSecSolutions.value = s.solutions.join('\n');
+            cmsSecFocus.value = s.focus;
+        }
+
+        function syncSectorFromCMS() {
+            const key = cmsSectorSelect.value;
+            if (!sectorsData[key]) return;
+            sectorsData[key].badge = cmsSecBadge.value;
+            sectorsData[key].title = cmsSecTitle.value;
+            sectorsData[key].challenge = cmsSecChallenge.value;
+            sectorsData[key].solutions = cmsSecSolutions.value.split('\n').map(l => l.trim()).filter(Boolean);
+            sectorsData[key].focus = cmsSecFocus.value;
+
+            // Met à jour l'onglet actif si c'est celui affiché
+            const activeTab = document.querySelector('.sector-tab.active');
+            if (activeTab && activeTab.dataset.sector === key) {
+                renderSector(key);
+            }
+            saveCMSLocal(false);
+        }
+
+        cmsSectorSelect.addEventListener('change', () => loadSectorIntoCMS(cmsSectorSelect.value));
+        [cmsSecBadge, cmsSecTitle, cmsSecChallenge, cmsSecSolutions, cmsSecFocus].forEach(el => {
+            el.addEventListener('input', syncSectorFromCMS);
+        });
+
+        // Synchronisation des champs simples du CMS
+        function populateCMSInputs() {
+            document.querySelectorAll('.cms-input').forEach(input => {
+                const field = input.dataset.cmsField;
+                if (field && cmsState[field] !== undefined) {
+                    input.value = cmsState[field];
+                }
+            });
+            const colorInput = document.getElementById('cms-accent-color');
+            if (colorInput) colorInput.value = cmsState.accentColor;
+            renderCMSServicesEditor();
+            loadSectorIntoCMS(cmsSectorSelect.value);
+        }
+
+        document.querySelectorAll('.cms-input').forEach(input => {
+            input.addEventListener('input', () => {
+                const field = input.dataset.cmsField;
+                cmsState[field] = input.value;
+                applyCMSToDOM();
+                saveCMSLocal(false);
+            });
+        });
+
+        document.getElementById('cms-accent-color').addEventListener('input', (e) => {
+            cmsState.accentColor = e.target.value;
+            applyCMSToDOM();
+            saveCMSLocal(false);
+        });
+
+        // Mode Édition directe au clic sur la page (contentEditable)
+        const inlineToggle = document.getElementById('cms-inline-toggle');
+        inlineToggle.addEventListener('change', () => {
+            const editableTargets = document.querySelectorAll('h1, h2, h3, p, li span, a span');
+            editableTargets.forEach(el => {
+                if (el.closest('#cms-drawer')) return;
+                if (inlineToggle.checked) {
+                    el.setAttribute('contenteditable', 'true');
+                    el.classList.add('outline-dashed', 'outline-1', 'outline-brand-gold/50', 'rounded');
+                } else {
+                    el.removeAttribute('contenteditable');
+                    el.classList.remove('outline-dashed', 'outline-1', 'outline-brand-gold/50', 'rounded');
+                }
+            });
+            showCMSToast(inlineToggle.checked ? "Mode édition directe activé : cliquez sur n'importe quel texte !" : "Mode édition directe désactivé");
+        });
+
+        // Ouverture / Fermeture du tiroir CMS & Onglets
+        const cmsDrawer = document.getElementById('cms-drawer');
+        const openCMS = () => cmsDrawer.classList.remove('-translate-x-full');
+        const closeCMS = () => cmsDrawer.classList.add('-translate-x-full');
+
+        document.getElementById('cms-floating-btn').addEventListener('click', openCMS);
+        document.getElementById('cms-open-trigger').addEventListener('click', openCMS);
+        document.getElementById('cms-close-btn').addEventListener('click', closeCMS);
+
+        document.querySelectorAll('.cms-tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.cms-tab-btn').forEach(b => {
+                    b.classList.remove('text-brand-gold', 'border-brand-gold');
+                    b.classList.add('text-gray-400', 'border-transparent');
+                });
+                btn.classList.add('text-brand-gold', 'border-brand-gold');
+                btn.classList.remove('text-gray-400', 'border-transparent');
+
+                document.querySelectorAll('.cms-panel').forEach(p => p.classList.add('hidden'));
+                document.getElementById(`cms-panel-${btn.dataset.cmsTab}`).classList.remove('hidden');
+            });
+        });
+
+        // Sauvegarde LocalStorage, Réinitialisation et Export HTML autonome
+        function saveCMSLocal(notify = true) {
+            try {
+                localStorage.setItem(CMS_STORAGE_KEY, JSON.stringify({
+                    cmsState,
+                    sectorsData
+                }));
+                if (notify) showCMSToast("Modifications sauvegardées dans votre navigateur !");
+            } catch (e) {
+                console.warn("Sauvegarde locale indisponible", e);
+            }
+        }
+
+        function loadCMSLocal() {
+            try {
+                const raw = localStorage.getItem(CMS_STORAGE_KEY);
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+                if (parsed.cmsState) {
+                    cmsState = { ...defaultCMSState, ...parsed.cmsState };
+                }
+                if (parsed.sectorsData) {
+                    Object.assign(sectorsData, parsed.sectorsData);
+                }
+            } catch (e) {
+                console.warn("Chargement local impossible", e);
+            }
+        }
+
+        document.getElementById('cms-save-btn').addEventListener('click', () => saveCMSLocal(true));
+
+        document.getElementById('cms-reset-btn').addEventListener('click', () => {
+            localStorage.removeItem(CMS_STORAGE_KEY);
+            cmsState = JSON.parse(JSON.stringify(defaultCMSState));
+            populateCMSInputs();
+            applyCMSToDOM();
+            renderSector('parapharmacie');
+            showCMSToast("Site réinitialisé aux valeurs par défaut.");
+        });
+
+        // Exportation du fichier HTML complet avec vos modifications intégrées
+        document.getElementById('cms-export-btn').addEventListener('click', () => {
+            // Désactive temporairement les contours d'édition avant export
+            if (inlineToggle.checked) {
+                inlineToggle.checked = false;
+                inlineToggle.dispatchEvent(new Event('change'));
+            }
+            const clone = document.documentElement.cloneNode(true);
+            const drawerInClone = clone.querySelector('#cms-drawer');
+            if (drawerInClone) drawerInClone.classList.add('-translate-x-full');
+
+            const htmlContent = "<!DOCTYPE html>\n" + clone.outerHTML;
+            const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = "marketing-plus-site.html";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showCMSToast("Fichier marketing-plus-site.html téléchargé !");
+        });
+
+        // Initialisation au démarrage
+        loadCMSLocal();
+        populateCMSInputs();
+        applyCMSToDOM();
+        renderSector('parapharmacie');
+    </script>
+</body>
+</html>
