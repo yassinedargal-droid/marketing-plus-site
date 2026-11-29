@@ -2394,6 +2394,25 @@
                 un.classList.toggle('hidden', ok);
                 lg.classList.toggle('hidden', !ok || !!session);
                 app.classList.toggle('hidden', !ok || !session);
+                // Diagnostic visible : indique quelle valeur manque, ou le projet Supabase auquel cette copie du site est reliée
+                const note = (box, cls, text, before) => {
+                    let d = box.querySelector('.' + cls);
+                    if (!d) {
+                        d = document.createElement('div');
+                        d.className = cls;
+                        d.style.cssText = 'margin-top:8px;font-weight:700;font-size:11px;color:#fde68a;';
+                        if (before) box.insertBefore(d, before); else box.appendChild(d);
+                    }
+                    d.textContent = text;
+                };
+                if (!ok) {
+                    const miss = [];
+                    if (!SUPABASE_URL) miss.push('SUPABASE_URL');
+                    if (!SUPABASE_ANON_KEY) miss.push('SUPABASE_ANON_KEY');
+                    note(un, 'leads-missing', 'Valeur(s) vide(s) dans cette copie du site : ' + miss.join(', '));
+                } else {
+                    note(lg, 'leads-project', 'Projet relié : ' + SUPABASE_URL.replace(/^https?:\/\//, ''), lg.children[1] || null);
+                }
             }
 
             function fmtDate(iso) {
