@@ -1366,7 +1366,7 @@
         // Renseignez ces deux valeurs (Supabase > Project Settings > API). La clé "anon" est publique par conception :
         // la sécurité repose sur les règles RLS créées par le fichier supabase-leads.sql (insertion seule, aucune lecture publique).
         const SUPABASE_URL = 'https://cnovkkilcvobthwjjkvr.supabase.co';
-        const SUPABASE_ANON_KEY = '';  // clé publique "anon"
+        const SUPABASE_ANON_KEY = 'sb_publishable_FmH6WZl2WnBiC3KFizbfxw_5V2_yka1';  // clé publique (publishable)
         const SUPABASE_TABLE = 'leads';
 
         async function saveLead(lead) {
