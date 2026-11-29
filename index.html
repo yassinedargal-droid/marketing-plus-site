@@ -1365,7 +1365,7 @@
         // ==================== SUPABASE : enregistrement des demandes ====================
         // Renseignez ces deux valeurs (Supabase > Project Settings > API). La clé "anon" est publique par conception :
         // la sécurité repose sur les règles RLS créées par le fichier supabase-leads.sql (insertion seule, aucune lecture publique).
-        const SUPABASE_URL = '';       // ex : https://xxxxxxxxxxxx.supabase.co
+        const SUPABASE_URL = 'https://cnovkkilcvobthwjjkvr.supabase.co';
         const SUPABASE_ANON_KEY = '';  // clé publique "anon"
         const SUPABASE_TABLE = 'leads';
 
@@ -1374,12 +1374,12 @@
             try {
                 const res = await fetch(SUPABASE_URL.replace(/\/+$/, '') + '/rest/v1/' + SUPABASE_TABLE, {
                     method: 'POST',
-                    headers: {
+                    // Clé "anon" (JWT eyJ…) : envoyée aussi en Authorization ; clé "publishable" (sb_publishable_…) : seulement dans apikey
+                    headers: Object.assign({
                         'Content-Type': 'application/json',
                         'apikey': SUPABASE_ANON_KEY,
-                        'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
                         'Prefer': 'return=minimal'
-                    },
+                    }, /^eyJ/.test(SUPABASE_ANON_KEY) ? { 'Authorization': 'Bearer ' + SUPABASE_ANON_KEY } : {}),
                     body: JSON.stringify(Object.assign({}, lead, {
                         page_url: String(location.href).slice(0, 300),
                         user_agent: String(navigator.userAgent).slice(0, 200)
