@@ -40,7 +40,7 @@ Tu écris un article ORIGINAL en français, à partir d'un simple sujet d'actual
 
   // Rédaction via Google Gemini (offre gratuite, clé sans carte bancaire : aistudio.google.com)
   const key = String(process.env.GEMINI_API_KEY).trim();
-  const models = process.env.GEMINI_MODEL ? [process.env.GEMINI_MODEL] : ['gemini-flash-latest', 'gemini-2.5-flash', 'gemini-2.0-flash'];
+  const models = process.env.GEMINI_MODEL ? process.env.GEMINI_MODEL.split(',').map(s => s.trim()).filter(Boolean) : ['gemini-3.8-flash', 'gemini-flash-latest', 'gemini-2.5-flash'];
   const t0 = Date.now();
   const deadline = t0 + 56000;
   // Réglages de « réflexion » à essayer (du plus rapide au plus compatible) : une erreur 400 = réglage refusé, on passe au suivant.
@@ -59,17 +59,22 @@ Tu écris un article ORIGINAL en français, à partir d'un simple sujet d'actual
     return { status: r.status, data: await r.json().catch(() => ({})) };
   };
   let text = '', lastErr = '';
-  for (const model of models) {
-    try {
-      let out;
-      for (const th of thinkingModes) { out = await call(model, th); if (out.status !== 400) break; lastErr = model + ' : ' + String((out.data.error && out.data.error.message) || 400).slice(0, 160); }
-      if (out.status === 429) { lastErr = 'Limite gratuite atteinte : réessayez dans une minute.'; continue; }
-      if (out.status !== 200) { lastErr = model + ' : ' + String((out.data.error && out.data.error.message) || out.status).slice(0, 200); continue; }
-      const parts = (out.data.candidates && out.data.candidates[0] && out.data.candidates[0].content && out.data.candidates[0].content.parts) || [];
-      text = parts.filter(p => !p.thought).map(p => p.text || '').join('');
-      if (text) break;
-      lastErr = model + ' : réponse vide.';
-    } catch (e) { lastErr = 'Service injoignable (' + model + ' : ' + String((e && (e.cause && e.cause.message || e.message)) || e).slice(0, 120) + ', après ' + Math.round((Date.now() - t0) / 1000) + ' s).'; }
+  // Jusqu'à 2 tours sur la liste des modèles : un modèle surchargé (503) ou limité (429) est simplement remplacé par le suivant.
+  for (let round = 0; round < 2 && !text; round++) {
+    if (round === 1) { if (deadline - Date.now() < 12000) break; await new Promise(r => setTimeout(r, 2500)); }
+    for (const model of models) {
+      try {
+        let out;
+        for (const th of thinkingModes) { out = await call(model, th); if (out.status !== 400) break; lastErr = model + ' : ' + String((out.data.error && out.data.error.message) || 400).slice(0, 160); }
+        if (out.status === 429) { lastErr = 'Limite gratuite atteinte : réessayez dans une minute.'; continue; }
+        if (out.status === 503 || out.status === 500) { lastErr = model + ' : modèle surchargé, réessayez dans un instant.'; continue; }
+        if (out.status !== 200) { lastErr = model + ' : ' + String((out.data.error && out.data.error.message) || out.status).slice(0, 200); continue; }
+        const parts = (out.data.candidates && out.data.candidates[0] && out.data.candidates[0].content && out.data.candidates[0].content.parts) || [];
+        text = parts.filter(p => !p.thought).map(p => p.text || '').join('');
+        if (text) break;
+        lastErr = model + ' : réponse vide.';
+      } catch (e) { lastErr = 'Service injoignable (' + model + ' : ' + String((e && (e.cause && e.cause.message || e.message)) || e).slice(0, 120) + ', après ' + Math.round((Date.now() - t0) / 1000) + ' s).'; }
+    }
   }
   if (!text) return res.status(502).json({ error: 'Erreur du service de rédaction : ' + lastErr });
   let art;
