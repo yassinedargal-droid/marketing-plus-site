@@ -3121,19 +3121,20 @@
                         card.appendChild(el('div', 'lead-meta', [it.source, it.date ? fmt(it.date) : ''].filter(Boolean).join(' \u2022 ')));
                         const row = el('div'); row.style.cssText = 'display:flex;gap:6px;margin-top:6px';
                         const go = el('button', 'lead-btn wa', 'Rédiger'); go.type = 'button';
+                        const cardMsg = el('div'); cardMsg.style.cssText = 'margin-top:6px;font-size:11px;line-height:1.4;color:#fcd34d';
                         const see = el('a', 'lead-btn', 'Voir la source'); see.href = it.link; see.target = '_blank'; see.rel = 'noopener noreferrer';
                         go.addEventListener('click', async () => {
-                            go.disabled = true; go.textContent = 'Rédaction…'; msg.textContent = 'Claude rédige l\u2019article (10 à 30 secondes)…';
+                            go.disabled = true; go.textContent = 'Rédaction…'; cardMsg.style.color = '#fcd34d'; cardMsg.textContent = 'Rédaction en cours (10 à 40 secondes)…'; msg.textContent = cardMsg.textContent;
                             try {
                                 const a = await callApi('/api/generer', { title: it.title, summary: it.summary, link: it.link, source: it.source, angle: $('actu-veille-angle').value.trim() });
                                 editingId = null;
                                 fillEditor({ title: a.title, slug: a.slug, excerpt: a.excerpt, category: a.category, content: a.content, status: 'brouillon' });
                                 $('actu-editor-error').textContent = a.warnings && a.warnings.length ? '\u26a0 ' + a.warnings.join(' ') : '';
-                                msg.textContent = 'Brouillon prêt : relisez-le ci-dessous, puis enregistrez.';
-                            } catch (e) { msg.textContent = e.message; }
+                                msg.textContent = 'Brouillon prêt : relisez-le ci-dessous, puis enregistrez.'; cardMsg.style.color = '#6ee7b7'; cardMsg.textContent = '\u2713 Brouillon prêt : descendez en bas du panneau (éditeur « Nouvel article »).'; showCMSToast('Brouillon prêt : voir l\u2019éditeur en bas du panneau');
+                            } catch (e) { msg.textContent = e.message; cardMsg.style.color = '#fca5a5'; cardMsg.textContent = '\u26a0 ' + e.message; }
                             go.disabled = false; go.textContent = 'Rédiger';
                         });
-                        row.appendChild(go); row.appendChild(see); card.appendChild(row); list.appendChild(card);
+                        row.appendChild(go); row.appendChild(see); card.appendChild(row); card.appendChild(cardMsg); list.appendChild(card);
                     });
                 } catch (e) { msg.textContent = e.message; }
             }
