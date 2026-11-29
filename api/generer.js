@@ -40,7 +40,7 @@ Tu écris un article ORIGINAL en français, à partir d'un simple sujet d'actual
 
   // Rédaction via Google Gemini (offre gratuite, clé sans carte bancaire : aistudio.google.com)
   const key = String(process.env.GEMINI_API_KEY).trim();
-  const models = process.env.GEMINI_MODEL ? process.env.GEMINI_MODEL.split(',').map(s => s.trim()).filter(Boolean) : ['gemini-3.8-flash', 'gemini-flash-latest', 'gemini-2.5-flash'];
+  const models = process.env.GEMINI_MODEL ? process.env.GEMINI_MODEL.split(',').map(s => s.trim()).filter(Boolean) : ['gemini-3.8-flash', 'gemini-flash-latest'];
   const t0 = Date.now();
   const deadline = t0 + 56000;
   // Réglages de « réflexion » à essayer (du plus rapide au plus compatible) : une erreur 400 = réglage refusé, on passe au suivant.
@@ -60,15 +60,16 @@ Tu écris un article ORIGINAL en français, à partir d'un simple sujet d'actual
   };
   let text = '', lastErr = '';
   // Jusqu'à 2 tours sur la liste des modèles : un modèle surchargé (503) ou limité (429) est simplement remplacé par le suivant.
-  for (let round = 0; round < 2 && !text; round++) {
-    if (round === 1) { if (deadline - Date.now() < 12000) break; await new Promise(r => setTimeout(r, 2500)); }
+  const errs = {};
+  for (let round = 0; round < 4 && !text; round++) {
+    if (round > 0) { if (deadline - Date.now() < 10000) break; await new Promise(r => setTimeout(r, 3000)); }
     for (const model of models) {
       try {
         let out;
         for (const th of thinkingModes) { out = await call(model, th); if (out.status !== 400) break; lastErr = model + ' : ' + String((out.data.error && out.data.error.message) || 400).slice(0, 160); }
-        if (out.status === 429) { lastErr = 'Limite gratuite atteinte : réessayez dans une minute.'; continue; }
-        if (out.status === 503 || out.status === 500) { lastErr = model + ' : modèle surchargé, réessayez dans un instant.'; continue; }
-        if (out.status !== 200) { lastErr = model + ' : ' + String((out.data.error && out.data.error.message) || out.status).slice(0, 200); continue; }
+        if (out.status === 429) { errs[model] = 'limite gratuite'; lastErr = 'Limite gratuite atteinte : réessayez dans une minute.'; continue; }
+        if (out.status === 503 || out.status === 500) { errs[model] = 'surchargé'; lastErr = model + ' : modèle surchargé.'; continue; }
+        if (out.status !== 200) { errs[model] = String((out.data.error && out.data.error.message) || out.status).slice(0, 80); lastErr = model + ' : ' + errs[model]; continue; }
         const parts = (out.data.candidates && out.data.candidates[0] && out.data.candidates[0].content && out.data.candidates[0].content.parts) || [];
         text = parts.filter(p => !p.thought).map(p => p.text || '').join('');
         if (text) break;
@@ -76,7 +77,7 @@ Tu écris un article ORIGINAL en français, à partir d'un simple sujet d'actual
       } catch (e) { lastErr = 'Service injoignable (' + model + ' : ' + String((e && (e.cause && e.cause.message || e.message)) || e).slice(0, 120) + ', après ' + Math.round((Date.now() - t0) / 1000) + ' s).'; }
     }
   }
-  if (!text) return res.status(502).json({ error: 'Erreur du service de rédaction : ' + lastErr });
+  if (!text) { const sum = Object.keys(errs).map(m => m + ' → ' + errs[m]).join(' ; '); return res.status(502).json({ error: 'Erreur du service de rédaction : ' + (sum || lastErr) + (Object.values(errs).every(v => v === 'surchargé') ? ' Google est surchargé : réessayez dans quelques minutes.' : '') }); }
   let art;
   try { art = JSON.parse(text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1)); } catch (e) { return res.status(502).json({ error: 'Réponse illisible, réessayez.' }); }
 
