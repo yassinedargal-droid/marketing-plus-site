@@ -1348,6 +1348,7 @@
             </div>
             <input type="password" id="cms-gate-input" placeholder="Mot de passe" autocomplete="new-password" style="width:100%;padding:13px 14px;border-radius:12px;background:#000;border:1px solid rgba(255,255,255,.18);color:#fff;font-size:15px;outline:none;font-family:inherit">
             <div id="cms-gate-error" style="min-height:20px;margin-top:8px;font-size:12.5px;color:#fca5a5"></div>
+            <button type="button" id="cms-gate-forgot" style="background:none;border:0;padding:0;margin:0 0 10px;color:#D49B27;font-size:12.5px;font-weight:600;font-family:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px">Mot de passe oublié ?</button>
             <div style="display:flex;gap:10px;margin-top:6px">
                 <button type="button" id="cms-gate-cancel" style="flex:1;padding:12px;border-radius:12px;background:rgba(255,255,255,.08);color:#fff;font-weight:600;font-size:14px;font-family:inherit;cursor:pointer;border:0">Annuler</button>
                 <button type="submit" style="flex:1;padding:12px;border-radius:12px;background:linear-gradient(135deg,#D49B27,#B88014);color:#000;font-weight:800;font-size:14px;font-family:inherit;cursor:pointer;border:0">Ouvrir</button>
@@ -2585,6 +2586,25 @@
             window.mpAuth = {
                 enabled: () => configured() && !!CMS_ADMIN_EMAIL,
                 hasSession: () => !!session,
+                setSession: (r) => storeSession({ access_token: r.access_token, refresh_token: r.refresh_token, expires_at: Date.now() + ((Number(r.expires_in) || 3600) * 1000) - 30000 }),
+                signOut: () => { storeSession(null); leads = []; try { render(); } catch (e) {} showView(); },
+                // Mot de passe oublié : l'email est TOUJOURS envoyé à CMS_ADMIN_EMAIL (jamais à une adresse saisie par le visiteur)
+                recover: async () => {
+                    const redirect = /^https?:$/.test(location.protocol) ? '?redirect_to=' + encodeURIComponent(location.origin + location.pathname) : '';
+                    let res;
+                    try {
+                        res = await fetch(base() + '/auth/v1/recover' + redirect, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_ANON_KEY },
+                            body: JSON.stringify({ email: CMS_ADMIN_EMAIL })
+                        });
+                    } catch (e) { throw new Error('Supabase est injoignable.'); }
+                    const data = await res.json().catch(() => ({}));
+                    const m = String((data && (data.msg || data.message || data.error_description)) || '');
+                    if (res.status === 429 || /rate limit|seconds/i.test(m)) throw new Error('Trop de demandes. Patientez quelques minutes avant de réessayer.');
+                    if (!res.ok) throw new Error(m || 'Envoi impossible.');
+                    return true;
+                },
                 signIn: async (password) => {
                     try {
                         storeSession(await authRequest('password', { email: CMS_ADMIN_EMAIL, password: password }));
@@ -2714,15 +2734,27 @@
             }
         });
 
-        // ==================== CHANGEMENT DU MOT DE PASSE DU CMS (synchronisé via Supabase) ====================
+        // ==================== CHANGEMENT / RÉINITIALISATION DU MOT DE PASSE DU CMS (synchronisé via Supabase) ====================
         (function () {
             const modal = document.getElementById('cms-pw'), form = document.getElementById('cms-pw-form');
             const nw = document.getElementById('cms-pw-new'), cf = document.getElementById('cms-pw-confirm');
             const err = document.getElementById('cms-pw-error'), openBtn = document.getElementById('cms-pw-btn');
+            const title = document.getElementById('cms-pw-title');
             if (!modal || !form || !openBtn) return;
-            const open = () => { nw.value = ''; cf.value = ''; err.textContent = ''; modal.classList.add('open'); setTimeout(() => nw.focus(), 50); };
-            const close = () => { modal.classList.remove('open'); nw.value = ''; cf.value = ''; };
-            openBtn.addEventListener('click', open);
+            let recovery = false;
+            const open = (rec) => {
+                recovery = !!rec;
+                title.textContent = recovery ? 'Nouveau mot de passe' : 'Changer le mot de passe';
+                nw.value = ''; cf.value = ''; err.textContent = '';
+                modal.classList.add('open');
+                setTimeout(() => nw.focus(), 50);
+            };
+            const close = () => {
+                modal.classList.remove('open'); nw.value = ''; cf.value = '';
+                if (recovery) { recovery = false; if (window.mpAuth) window.mpAuth.signOut(); }
+            };
+            window.mpOpenPwModal = open;
+            openBtn.addEventListener('click', () => open(false));
             document.getElementById('cms-pw-cancel').addEventListener('click', close);
             modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
             document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.classList.contains('open')) close(); });
@@ -2738,8 +2770,16 @@
                 btn.disabled = true;
                 try {
                     await window.mpAuth.changePassword(a);
-                    close();
-                    showCMSToast('Mot de passe modifié et synchronisé sur tous vos appareils.');
+                    if (recovery) {
+                        recovery = false;
+                        window.mpAuth.signOut();
+                        modal.classList.remove('open'); nw.value = ''; cf.value = '';
+                        showCMSToast('Mot de passe modifié. Connectez-vous avec le nouveau mot de passe.');
+                        if (typeof openCMSGate === 'function') openCMSGate();
+                    } else {
+                        close();
+                        showCMSToast('Mot de passe modifié et synchronisé sur tous vos appareils.');
+                    }
                 } catch (ex) {
                     err.textContent = ex.message;
                 }
@@ -2800,6 +2840,7 @@
 
         cmsGateForm.addEventListener('submit', async (e) => {
             e.preventDefault();
+            cmsGateError.style.color = '#fca5a5';
             const now = Date.now();
             if (now < cmsLockUntil) {
                 cmsGateError.textContent = 'Trop de tentatives. Réessayez dans ' + Math.ceil((cmsLockUntil - now) / 1000) + ' s.';
@@ -2841,6 +2882,24 @@
             }
         });
         document.getElementById('cms-gate-cancel').addEventListener('click', closeCMSGate);
+
+        // Mot de passe oublié : lien de réinitialisation envoyé uniquement à l'adresse administrateur
+        let cmsForgotUntil = 0;
+        document.getElementById('cms-gate-forgot').addEventListener('click', async () => {
+            const say = (t, good) => { cmsGateError.style.color = good ? '#86efac' : '#fca5a5'; cmsGateError.textContent = t; };
+            if (!(window.mpAuth && window.mpAuth.enabled())) { say('Disponible uniquement quand Supabase est relié.', false); return; }
+            if (Date.now() < cmsForgotUntil) { say('Un email vient d\u2019être envoyé. Patientez une minute avant de réessayer.', false); return; }
+            const parts = CMS_ADMIN_EMAIL.split('@');
+            const masked = parts[0].charAt(0) + '*'.repeat(Math.max(parts[0].length - 2, 2)) + parts[0].slice(-1) + '@' + parts[1];
+            say('Envoi en cours…', true);
+            try {
+                await window.mpAuth.recover();
+                cmsForgotUntil = Date.now() + 60000;
+                say('Un lien de réinitialisation a été envoyé à ' + masked + '. Ouvrez-le pour choisir un nouveau mot de passe.', true);
+            } catch (ex) {
+                say(ex.message, false);
+            }
+        });
         cmsGate.addEventListener('click', (e) => { if (e.target === cmsGate) closeCMSGate(); });
         document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && cmsGate.classList.contains('open')) closeCMSGate(); });
 
@@ -2856,6 +2915,25 @@
                 if (taps.length >= 3) { taps = []; openCMSGate(); }
             });
         });
+
+        // Retour depuis le lien « Mot de passe oublié » reçu par email (le jeton est dans le # de l'adresse)
+        (function () {
+            const raw = String(location.hash || '').replace(/^#/, '');
+            if (raw.indexOf('=') === -1) return;
+            const p = new URLSearchParams(raw);
+            const clean = () => { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} };
+            if (p.get('error') || p.get('error_code')) {
+                clean();
+                openCMSGate();
+                cmsGateError.textContent = 'Lien invalide ou expiré. Cliquez sur « Mot de passe oublié ? » pour en recevoir un nouveau.';
+                return;
+            }
+            if (p.get('type') === 'recovery' && p.get('access_token') && window.mpAuth) {
+                window.mpAuth.setSession({ access_token: p.get('access_token'), refresh_token: p.get('refresh_token'), expires_in: p.get('expires_in') });
+                clean();
+                window.mpOpenPwModal(true);
+            }
+        })();
 
         // Initialisation au démarrage
         loadCMSLocal();
