@@ -261,6 +261,27 @@
         #cms-pw { display: none; position: fixed; inset: 0; z-index: 125; align-items: center; justify-content: center; padding: 16px; background: rgba(0,0,0,.78); backdrop-filter: blur(6px); }
         #cms-pw.open { display: flex; }
 
+        /* ===== Bande ACTU+ (façon « news ») ===== */
+        .news-dot { position: relative; display: inline-block; width: 10px; height: 10px; border-radius: 9999px; background: #EF4444; flex-shrink: 0; animation: news-blink 1.1s ease-in-out infinite; }
+        .news-dot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: #EF4444; animation: news-ping 1.6s ease-out infinite; }
+        @keyframes news-blink { 0%, 100% { opacity: 1; } 50% { opacity: .2; } }
+        @keyframes news-ping { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(3); opacity: 0; } }
+        .news-band { display: flex; align-items: stretch; height: 46px; margin-top: 80px; overflow: hidden; background: linear-gradient(90deg, #1c1507, #0d0d10 45%); border-top: 1px solid rgba(201,144,26,.35); border-bottom: 1px solid rgba(201,144,26,.35); position: relative; z-index: 5; }
+        @media (min-width: 640px) { .news-band { margin-top: 96px; } }
+        .news-label { display: flex; align-items: center; gap: 9px; padding: 0 16px; background: linear-gradient(135deg, #D49B27, #B88014); color: #000; font-weight: 800; font-size: 13px; letter-spacing: .06em; white-space: nowrap; text-decoration: none; flex-shrink: 0; }
+        .news-label .news-dot { box-shadow: 0 0 0 2px rgba(255,255,255,.85); }
+        .news-viewport { flex: 1; overflow: hidden; min-width: 0; }
+        .news-track { display: flex; align-items: center; height: 100%; width: max-content; animation: news-scroll var(--dur, 40s) linear infinite; }
+        .news-viewport:hover .news-track { animation-play-state: paused; }
+        .news-item { display: inline-flex; align-items: center; gap: 12px; padding: 0 30px 0 0; margin-left: 30px; font-size: 13.5px; font-weight: 600; color: #E5E5EA; white-space: nowrap; text-decoration: none; transition: color .2s; }
+        .news-item::before { content: ""; width: 6px; height: 6px; border-radius: 9999px; background: #D49B27; flex-shrink: 0; }
+        .news-item:hover { color: #FDE68A; }
+        @keyframes news-scroll { to { transform: translateX(-50%); } }
+        .news-all { display: none; align-items: center; padding: 0 16px; font-size: 12.5px; font-weight: 800; color: #FDE68A; white-space: nowrap; text-decoration: none; border-left: 1px solid rgba(201,144,26,.35); flex-shrink: 0; }
+        .news-all:hover { color: #fff; }
+        @media (min-width: 560px) { .news-all { display: inline-flex; } }
+        @media (prefers-reduced-motion: reduce) { .news-dot, .news-dot::after, .news-track { animation: none !important; } .news-dot::after { display: none; } }
+
         /* Custom Scrollbar */
         ::-webkit-scrollbar {
             width: 8px;
@@ -324,6 +345,7 @@
                     <a href="#services" class="text-sm font-medium text-gray-300 hover:text-brand-gold transition-colors whitespace-nowrap"><i class="fa-solid fa-layer-group mr-1.5 text-brand-gold text-xs"></i>Nos Services</a>
                     <a href="#secteurs" class="text-sm font-medium text-gray-300 hover:text-brand-gold transition-colors whitespace-nowrap"><i class="fa-solid fa-briefcase mr-1.5 text-brand-gold text-xs"></i>Vos Secteurs</a>
                     <a href="#simulateur" class="text-sm font-medium text-gray-300 hover:text-brand-gold transition-colors whitespace-nowrap"><i class="fa-solid fa-calculator mr-1.5 text-brand-gold text-xs"></i>Estimer un Pack</a>
+                    <a href="actu.html" class="text-sm font-medium text-gray-300 hover:text-brand-gold transition-colors whitespace-nowrap"><i class="fa-solid fa-newspaper mr-1.5 text-brand-gold text-xs"></i>ACTU+<span class="news-dot ml-2" aria-hidden="true"></span></a>
                     <a href="#contact" class="text-sm font-medium text-gray-300 hover:text-brand-gold transition-colors whitespace-nowrap"><i class="fa-solid fa-envelope mr-1.5 text-brand-gold text-xs"></i>Contact</a>
                 </nav>
 
@@ -347,6 +369,7 @@
             <a href="#services" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-brand-card hover:text-brand-gold"><i class="fa-solid fa-layer-group mr-2.5 text-brand-gold"></i>Nos Services (Sans Engagement)</a>
             <a href="#secteurs" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-brand-card hover:text-brand-gold"><i class="fa-solid fa-briefcase mr-1.5 text-brand-gold text-xs"></i>Vos Secteurs</a>
             <a href="#simulateur" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-brand-card hover:text-brand-gold"><i class="fa-solid fa-calculator mr-1.5 text-brand-gold text-xs"></i>Estimer un Pack</a>
+            <a href="actu.html" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-brand-card hover:text-brand-gold"><i class="fa-solid fa-newspaper mr-1.5 text-brand-gold text-xs"></i>ACTU+<span class="news-dot ml-2" aria-hidden="true"></span></a>
             <a href="#contact" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-brand-card hover:text-brand-gold"><i class="fa-solid fa-envelope mr-1.5 text-brand-gold text-xs"></i>Contact</a>
             <div class="pt-2">
                 <a href="#contact" class="mobile-link w-full py-3.5 rounded-xl text-center font-bold text-black gold-btn block">
@@ -357,7 +380,19 @@
     </header>
 
     <!-- ==================== HERO SECTION ==================== -->
-    <section class="relative lg:min-h-screen flex items-center pt-24 pb-14 sm:pt-28 sm:pb-20 overflow-hidden">
+    <!-- ==================== BANDE ACTU+ : dernières actualités ==================== -->
+    <aside id="news-band" class="news-band" aria-label="Dernières actualités ACTU+">
+        <a class="news-label" href="actu.html"><span class="news-dot" aria-hidden="true"></span>ACTU+</a>
+        <div class="news-viewport">
+            <div class="news-track" id="news-track">
+                <a class="news-item" href="actu.html">Conseils, tendances et bonnes pratiques du marketing digital au Maroc</a>
+                <a class="news-item" href="actu.html" aria-hidden="true" tabindex="-1">Conseils, tendances et bonnes pratiques du marketing digital au Maroc</a>
+            </div>
+        </div>
+        <a class="news-all" href="actu.html">Tout voir →</a>
+    </aside>
+
+    <section class="relative lg:min-h-screen flex items-center pt-10 pb-14 sm:pt-12 sm:pb-20 overflow-hidden">
         <!-- Canvas Particules Dorées (Rappel explosion de poudre du logo) -->
         <canvas id="gold-particles" class="absolute inset-0 w-full h-full pointer-events-none opacity-65"></canvas>
         
@@ -1073,7 +1108,7 @@
         </div>
 
         <!-- Onglets de navigation CMS -->
-        <div class="grid grid-cols-5 border-b border-white/10 bg-black/40 text-[11px] font-bold">
+        <div class="grid grid-cols-6 border-b border-white/10 bg-black/40 text-[11px] font-bold">
             <button type="button" data-cms-tab="identite" class="cms-tab-btn py-3 text-brand-gold border-b-2 border-brand-gold transition-colors">
                 <i class="fa-solid fa-crown block mb-1"></i>Identité
             </button>
@@ -1089,6 +1124,9 @@
             <button type="button" data-cms-tab="leads" class="cms-tab-btn py-3 text-gray-400 hover:text-white border-b-2 border-transparent transition-colors relative">
                 <i class="fa-solid fa-inbox block mb-1"></i>Leads
                 <span id="leads-tab-badge" class="hidden absolute top-1.5 right-2 min-w-[16px] h-4 px-1 rounded-full bg-brand-gold text-black text-[9px] font-extrabold leading-4 text-center">0</span>
+            </button>
+            <button type="button" data-cms-tab="actu" class="cms-tab-btn py-3 text-gray-400 hover:text-white border-b-2 border-transparent transition-colors">
+                <i class="fa-solid fa-newspaper block mb-1"></i>Actu+
             </button>
         </div>
 
@@ -1239,6 +1277,65 @@
                     <div id="leads-empty" class="hidden p-4 text-center text-gray-400 rounded-2xl bg-white/5 border border-white/10 leading-relaxed">
                         <i class="fa-solid fa-inbox block text-xl mb-2 text-brand-gold"></i>
                         Aucune demande à afficher. Si vous en attendez, vérifiez que votre email figure dans la table <code>admin_emails</code>.
+                    </div>
+                </div>
+            </div>
+
+            <div id="cms-panel-actu" class="cms-panel hidden space-y-4">
+                <div id="actu-gate" class="hidden p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-200 leading-relaxed">
+                    <strong class="block text-white mb-1"><i class="fa-solid fa-lock mr-1.5"></i>Connexion requise</strong>
+                    <span id="actu-gate-msg"></span>
+                    <button type="button" id="actu-reconnect" class="mt-3 w-full py-2.5 px-4 rounded-xl font-bold text-black gold-btn text-xs">Se reconnecter</button>
+                </div>
+
+                <div id="actu-app" class="hidden space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <span id="actu-stats" class="font-bold text-white"></span>
+                        <div class="flex gap-1.5">
+                            <button type="button" id="actu-new" class="lead-btn wa"><i class="fa-solid fa-plus"></i> Nouvel article</button>
+                            <button type="button" id="actu-refresh" class="lead-btn" title="Actualiser"><i class="fa-solid fa-rotate"></i></button>
+                            <button type="button" id="actu-sitemap" class="lead-btn" title="Télécharger sitemap.xml"><i class="fa-solid fa-sitemap"></i></button>
+                        </div>
+                    </div>
+                    <div id="actu-error" class="min-h-[14px] text-red-300 text-[11px]"></div>
+                    <div id="actu-list" class="space-y-2"></div>
+                    <div id="actu-empty" class="hidden p-4 text-center text-gray-400 rounded-2xl bg-white/5 border border-white/10 leading-relaxed">
+                        <i class="fa-solid fa-newspaper block text-xl mb-2 text-brand-gold"></i>
+                        Aucun article. Exécutez <code>supabase-actu.sql</code> pour ajouter les articles de départ, ou cliquez sur « Nouvel article ».
+                    </div>
+
+                    <div id="actu-editor" class="hidden space-y-3 p-3.5 rounded-2xl bg-white/5 border border-white/10">
+                        <div id="actu-editor-title" class="font-bold text-white text-sm">Nouvel article</div>
+                        <div><label class="block text-[11px] font-bold text-gray-300 mb-1" for="actu-title">Titre (devient le titre H1)</label><input type="text" id="actu-title" maxlength="160" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-white focus:border-brand-gold focus:outline-none"></div>
+                        <div><label class="block text-[11px] font-bold text-gray-300 mb-1" for="actu-slug">Lien de l'article (slug)</label><input type="text" id="actu-slug" maxlength="120" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-white focus:border-brand-gold focus:outline-none" placeholder="genere-automatiquement"></div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div><label class="block text-[11px] font-bold text-gray-300 mb-1" for="actu-category">Catégorie</label><input type="text" id="actu-category" maxlength="60" list="actu-cats" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-white focus:border-brand-gold focus:outline-none" placeholder="Réseaux sociaux"></div>
+                            <div><label class="block text-[11px] font-bold text-gray-300 mb-1" for="actu-status">Statut</label><select id="actu-status" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-white focus:border-brand-gold focus:outline-none"><option value="brouillon">Brouillon</option><option value="publié">Publié</option></select></div>
+                        </div>
+                        <datalist id="actu-cats"><option value="Référencement local"><option value="Publicité en ligne"><option value="Réseaux sociaux"><option value="Sites web"><option value="Vidéo"><option value="Actualités"></datalist>
+                        <div><label class="block text-[11px] font-bold text-gray-300 mb-1" for="actu-excerpt">Résumé (description pour Google)</label><textarea id="actu-excerpt" rows="2" maxlength="300" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-white focus:border-brand-gold focus:outline-none"></textarea><div id="actu-excerpt-count" class="text-[11px] mt-1"></div></div>
+                        <div><label class="block text-[11px] font-bold text-gray-300 mb-1" for="actu-cover">Image de couverture (adresse https://, optionnel)</label><input type="url" id="actu-cover" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-white focus:border-brand-gold focus:outline-none" placeholder="https://..."></div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-gray-300 mb-1" for="actu-content">Contenu</label>
+                            <div class="flex flex-wrap gap-1.5 mb-1.5">
+                                <button type="button" data-md="h2" class="lead-btn">Titre</button>
+                                <button type="button" data-md="bold" class="lead-btn"><strong>G</strong></button>
+                                <button type="button" data-md="link" class="lead-btn">Lien</button>
+                                <button type="button" data-md="list" class="lead-btn">Liste</button>
+                                <button type="button" data-md="img" class="lead-btn">Image</button>
+                                <button type="button" data-md="quote" class="lead-btn">Citation</button>
+                            </div>
+                            <textarea id="actu-content" rows="14" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-white focus:border-brand-gold focus:outline-none" style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-height:1.55"></textarea>
+                            <p class="text-[10px] text-gray-400 mt-1">Écrivez avec <code>## Titre</code>, <code>**gras**</code>, <code>- liste</code>, <code>[texte](adresse)</code>. Les liens vers le site s'écrivent <code>./#contact</code>.</p>
+                        </div>
+                        <div><label class="block text-[11px] font-bold text-gray-300 mb-1" for="actu-date">Date de publication (vide = maintenant)</label><input type="datetime-local" id="actu-date" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-white focus:border-brand-gold focus:outline-none"></div>
+                        <div id="actu-editor-error" class="min-h-[14px] text-red-300 text-[11px]"></div>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" id="actu-save" class="flex-1 py-2.5 px-4 rounded-xl font-bold text-black gold-btn text-xs">Enregistrer</button>
+                            <button type="button" id="actu-cancel" class="lead-btn">Annuler</button>
+                            <a id="actu-view" href="#" target="_blank" rel="noopener" class="hidden lead-btn"><i class="fa-solid fa-eye"></i> Voir</a>
+                            <button type="button" id="actu-delete" class="hidden lead-btn del"><i class="fa-solid fa-trash"></i></button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -2422,7 +2519,13 @@
                     headers: Object.assign({ 'apikey': SUPABASE_ANON_KEY, 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' }, o.headers || {})
                 }));
                 if (res.status === 401) { storeSession(null); showView(); throw new Error('Session expirée, reconnectez-vous.'); }
-                if (!res.ok) throw new Error('Erreur Supabase (' + res.status + ').');
+                if (!res.ok) {
+                    let detail = '';
+                    try { const d = await res.json(); detail = String(d.message || ''); } catch (e) {}
+                    if (res.status === 409 || /duplicate/i.test(detail)) throw new Error('Ce lien (slug) existe déjà : choisissez-en un autre.');
+                    if (res.status === 404 || /does not exist|schema cache/i.test(detail)) throw new Error('Table introuvable : exécutez le fichier SQL correspondant dans Supabase.');
+                    throw new Error('Erreur Supabase (' + res.status + ').');
+                }
                 return res;
             }
 
@@ -2569,6 +2672,9 @@
 
             // Nettoie le panneau Leads dans la copie exportée du site (aucune donnée personnelle dans le fichier téléchargé)
             window.cleanLeadsForExport = function (root) {
+                const al = root.querySelector('#actu-list'); if (al) al.innerHTML = '';
+                const ae = root.querySelector('#actu-editor'); if (ae) ae.classList.add('hidden');
+                const aa = root.querySelector('#actu-app'); if (aa) aa.classList.add('hidden');
                 const list = root.querySelector('#cms-leads-list'); if (list) list.innerHTML = '';
                 const app = root.querySelector('#leads-app'); if (app) app.classList.add('hidden');
                 const st = root.querySelector('#leads-stats'); if (st) st.textContent = '';
@@ -2586,6 +2692,7 @@
             window.mpAuth = {
                 enabled: () => configured() && !!CMS_ADMIN_EMAIL,
                 hasSession: () => !!session,
+                api: (path, opts) => api(path, opts),
                 setSession: (r) => storeSession({ access_token: r.access_token, refresh_token: r.refresh_token, expires_at: Date.now() + ((Number(r.expires_in) || 3600) * 1000) - 30000 }),
                 signOut: () => { storeSession(null); leads = []; try { render(); } catch (e) {} showView(); },
                 // Mot de passe oublié : l'email est TOUJOURS envoyé à CMS_ADMIN_EMAIL (jamais à une adresse saisie par le visiteur)
@@ -2785,6 +2892,242 @@
                 }
                 btn.disabled = false;
             });
+        })();
+
+        // ==================== ACTU+ DANS LE CMS (rédaction des articles, stockés dans Supabase) ====================
+        (function () {
+            const $ = (id) => document.getElementById(id);
+            const TABLE = 'actu_articles';
+            const tab = document.querySelector('[data-cms-tab="actu"]');
+            if (!tab || !$('actu-list')) return;
+            let items = [];
+            let editingId = null;
+            const A = () => window.mpAuth;
+            const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+            const slugify = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 100);
+            const pad = (n) => String(n).padStart(2, '0');
+            const toLocalInput = (iso) => {
+                if (!iso) return '';
+                const d = new Date(iso);
+                return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+            };
+            const fmt = (iso) => { try { return new Date(iso).toLocaleDateString('fr-FR', { day: '2-digit', month: 'short', year: 'numeric' }); } catch (e) { return ''; } };
+            const pageUrl = (slug) => new URL('actu.html' + (slug ? '?a=' + encodeURIComponent(slug) : ''), location.href).href;
+
+            function view() {
+                const ok = !!(A() && A().enabled());
+                const sess = ok && A().hasSession();
+                $('actu-gate').classList.toggle('hidden', sess);
+                $('actu-app').classList.toggle('hidden', !sess);
+                $('actu-gate-msg').textContent = !ok
+                    ? 'Reliez Supabase (SUPABASE_URL et clé) puis exécutez supabase-actu.sql pour gérer vos articles ici.'
+                    : 'Votre session a expiré, ou vous êtes entré avec le mot de passe de secours. Reconnectez-vous pour gérer vos articles.';
+                $('actu-reconnect').classList.toggle('hidden', !ok);
+            }
+
+            function renderList() {
+                const list = $('actu-list');
+                list.textContent = '';
+                items.forEach(a => {
+                    const row = el('button', 'lead-card');
+                    row.type = 'button';
+                    row.style.cssText = 'width:100%;text-align:left;cursor:pointer;display:block';
+                    const top = el('div');
+                    top.style.cssText = 'display:flex;justify-content:space-between;gap:8px;align-items:flex-start';
+                    top.appendChild(el('div', 'lead-name', a.title));
+                    const st = el('span', 'lead-source', a.status);
+                    if (a.status !== 'publié') st.style.cssText = 'background:rgba(255,255,255,.08);color:#D8D8E0;border-color:rgba(255,255,255,.2)';
+                    top.appendChild(st);
+                    row.appendChild(top);
+                    row.appendChild(el('div', 'lead-meta', [a.category, a.published_at ? fmt(a.published_at) : 'Non daté'].filter(Boolean).join(' • ')));
+                    row.addEventListener('click', () => openEditor(a.id));
+                    list.appendChild(row);
+                });
+                const n = items.filter(a => a.status === 'publié').length;
+                $('actu-stats').textContent = items.length + ' article' + (items.length > 1 ? 's' : '') + ' • ' + n + ' publié' + (n > 1 ? 's' : '');
+                $('actu-empty').classList.toggle('hidden', items.length > 0);
+            }
+
+            async function load() {
+                $('actu-error').textContent = '';
+                try {
+                    const res = await A().api(TABLE + '?select=id,slug,title,status,published_at,category&order=created_at.desc&limit=200');
+                    items = await res.json();
+                    renderList();
+                } catch (e) { $('actu-error').textContent = e.message; }
+            }
+
+            function fillEditor(a) {
+                $('actu-editor-title').textContent = a.id ? 'Modifier l\u2019article' : 'Nouvel article';
+                $('actu-title').value = a.title || '';
+                $('actu-slug').value = a.slug || '';
+                $('actu-slug').dataset.touched = a.slug ? '1' : '';
+                $('actu-category').value = a.category || '';
+                $('actu-excerpt').value = a.excerpt || '';
+                $('actu-cover').value = a.cover_url || '';
+                $('actu-content').value = a.content || '';
+                $('actu-status').value = a.status || 'brouillon';
+                $('actu-date').value = toLocalInput(a.published_at);
+                $('actu-delete').classList.toggle('hidden', !a.id);
+                const v = $('actu-view');
+                v.classList.toggle('hidden', !a.id || a.status !== 'publié');
+                if (a.slug) v.href = pageUrl(a.slug);
+                countExcerpt();
+                $('actu-editor-error').textContent = '';
+                $('actu-editor').classList.remove('hidden');
+                $('actu-editor').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            async function openEditor(id) {
+                editingId = id;
+                if (!id) { fillEditor({}); return; }
+                try {
+                    const res = await A().api(TABLE + '?select=*&id=eq.' + encodeURIComponent(id) + '&limit=1');
+                    const rows = await res.json();
+                    if (rows[0]) fillEditor(rows[0]);
+                } catch (e) { $('actu-error').textContent = e.message; }
+            }
+            function closeEditor() { editingId = null; $('actu-editor').classList.add('hidden'); }
+
+            function countExcerpt() {
+                const n = $('actu-excerpt').value.length;
+                const c = $('actu-excerpt-count');
+                c.textContent = n + ' / 160 (idéal pour Google)';
+                c.style.color = n > 160 ? '#fca5a5' : '#A0A0AC';
+            }
+
+            async function save() {
+                const err = $('actu-editor-error');
+                err.textContent = '';
+                const title = $('actu-title').value.trim();
+                const slug = slugify($('actu-slug').value || title);
+                const content = $('actu-content').value.trim();
+                const cover = $('actu-cover').value.trim();
+                const status = $('actu-status').value;
+                if (title.length < 5) { err.textContent = 'Le titre doit contenir au moins 5 caractères.'; return; }
+                if (!slug) { err.textContent = 'Le lien (slug) est vide.'; return; }
+                if (!content) { err.textContent = 'Le contenu est vide.'; return; }
+                if (cover && !/^https:\/\//.test(cover)) { err.textContent = 'L\u2019image de couverture doit être une adresse https://.'; return; }
+                let pub = $('actu-date').value ? new Date($('actu-date').value).toISOString() : null;
+                if (status === 'publié' && !pub) pub = new Date().toISOString();
+                const body = {
+                    title: title, slug: slug, content: content, status: status, published_at: pub,
+                    excerpt: $('actu-excerpt').value.trim() || null,
+                    category: $('actu-category').value.trim() || null,
+                    cover_url: cover || null
+                };
+                const btn = $('actu-save');
+                btn.disabled = true;
+                try {
+                    if (editingId) await A().api(TABLE + '?id=eq.' + encodeURIComponent(editingId), { method: 'PATCH', headers: { 'Prefer': 'return=minimal' }, body: JSON.stringify(body) });
+                    else await A().api(TABLE, { method: 'POST', headers: { 'Prefer': 'return=minimal' }, body: JSON.stringify(body) });
+                    showCMSToast(status === 'publié' ? 'Article enregistré et publié' : 'Brouillon enregistré');
+                    closeEditor();
+                    await load();
+                } catch (e) { err.textContent = e.message; }
+                btn.disabled = false;
+            }
+
+            async function remove() {
+                if (!editingId || !confirm('Supprimer définitivement cet article ?')) return;
+                try {
+                    await A().api(TABLE + '?id=eq.' + encodeURIComponent(editingId), { method: 'DELETE', headers: { 'Prefer': 'return=minimal' } });
+                    showCMSToast('Article supprimé');
+                    closeEditor();
+                    await load();
+                } catch (e) { $('actu-editor-error').textContent = e.message; }
+            }
+
+            async function sitemap() {
+                $('actu-error').textContent = '';
+                if (!/^https?:$/.test(location.protocol)) { $('actu-error').textContent = 'Le sitemap se génère depuis le site en ligne (adresse https://).'; return; }
+                try {
+                    const res = await A().api(TABLE + '?select=slug,updated_at,published_at&status=eq.' + encodeURIComponent('publié') + '&order=published_at.desc');
+                    const rows = await res.json();
+                    const x = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                    const home = new URL('./', location.href).href;
+                    const urls = [{ loc: home, pr: '1.0' }, { loc: pageUrl(''), pr: '0.8' }].concat(rows.map(r => ({ loc: pageUrl(r.slug), pr: '0.7', mod: (r.updated_at || r.published_at || '').slice(0, 10) })));
+                    const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+                        urls.map(u => '  <url><loc>' + x(u.loc) + '</loc>' + (u.mod ? '<lastmod>' + u.mod + '</lastmod>' : '') + '<priority>' + u.pr + '</priority></url>').join('\n') + '\n</urlset>\n';
+                    const blob = new Blob([xml], { type: 'application/xml;charset=utf-8' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url; a.download = 'sitemap.xml';
+                    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                    showCMSToast('sitemap.xml téléchargé : à placer à la racine du site');
+                } catch (e) { $('actu-error').textContent = e.message; }
+            }
+
+            // Barre d'outils Markdown
+            const MD = {
+                h2: ['\n## ', '\n', 'Titre de section'],
+                bold: ['**', '**', 'texte important'],
+                link: ['[', '](https://)', 'texte du lien'],
+                list: ['\n- ', '\n- \n', 'élément'],
+                img: ['![', '](https://)', 'description de l\u2019image'],
+                quote: ['\n> ', '\n', 'citation']
+            };
+            document.querySelectorAll('[data-md]').forEach(b => b.addEventListener('click', () => {
+                const m = MD[b.getAttribute('data-md')];
+                const ta = $('actu-content');
+                const s = ta.selectionStart, e = ta.selectionEnd;
+                const sel = ta.value.slice(s, e) || m[2];
+                ta.value = ta.value.slice(0, s) + m[0] + sel + m[1] + ta.value.slice(e);
+                ta.focus();
+                ta.setSelectionRange(s + m[0].length, s + m[0].length + sel.length);
+            }));
+
+            $('actu-title').addEventListener('input', () => { if (!$('actu-slug').dataset.touched) $('actu-slug').value = slugify($('actu-title').value); });
+            $('actu-slug').addEventListener('input', () => { $('actu-slug').dataset.touched = '1'; });
+            $('actu-excerpt').addEventListener('input', countExcerpt);
+            $('actu-new').addEventListener('click', () => openEditor(null));
+            $('actu-refresh').addEventListener('click', load);
+            $('actu-sitemap').addEventListener('click', sitemap);
+            $('actu-save').addEventListener('click', save);
+            $('actu-cancel').addEventListener('click', closeEditor);
+            $('actu-delete').addEventListener('click', remove);
+            $('actu-reconnect').addEventListener('click', () => { if (typeof openCMSGate === 'function') openCMSGate(); });
+            tab.addEventListener('click', () => { view(); if (A() && A().enabled() && A().hasSession()) load(); });
+            view();
+        })();
+
+        // ==================== BANDE ACTU+ : titres des derniers articles ====================
+        (function () {
+            const track = document.getElementById('news-track');
+            if (!track) return;
+            const GENERIC = [{ slug: '', title: 'Conseils, tendances et bonnes pratiques du marketing digital au Maroc' }];
+            // Affichés uniquement si Supabase est injoignable (ex. aperçu hors ligne)
+            const FALLBACK = [
+                { slug: 'google-business-profile-visibilite-locale-maroc', title: 'Google Business Profile : comment apparaître dans les recherches locales au Maroc' },
+                { slug: 'publicite-facebook-instagram-petit-budget-pme', title: 'Publicité Facebook et Instagram : comment démarrer avec un petit budget' },
+                { slug: 'idees-contenus-reseaux-sociaux-parapharmacie-opticien', title: 'Réseaux sociaux : 7 idées de contenus pour parapharmacies, opticiens et cabinets' }
+            ];
+            const href = (slug) => 'actu.html' + (slug ? '?a=' + encodeURIComponent(slug) : '');
+            function render(list) {
+                const group = [];
+                while (group.length < 6) list.forEach(a => group.push(a));
+                track.textContent = '';
+                let chars = 0;
+                for (let pass = 0; pass < 2; pass++) {
+                    group.forEach(a => {
+                        const l = document.createElement('a');
+                        l.className = 'news-item';
+                        l.href = href(a.slug);
+                        l.textContent = a.title;
+                        if (pass) { l.setAttribute('aria-hidden', 'true'); l.tabIndex = -1; } else { chars += a.title.length; }
+                        track.appendChild(l);
+                    });
+                }
+                track.style.setProperty('--dur', Math.max(30, Math.round(chars * 0.3)) + 's');
+            }
+            render(GENERIC);
+            if (!SUPABASE_URL || !SUPABASE_ANON_KEY) { render(FALLBACK); return; }
+            const headers = { 'apikey': SUPABASE_ANON_KEY };
+            if (/^eyJ/.test(SUPABASE_ANON_KEY)) headers['Authorization'] = 'Bearer ' + SUPABASE_ANON_KEY;
+            fetch(SUPABASE_URL.replace(/\/+$/, '') + '/rest/v1/actu_articles?select=slug,title&status=eq.' + encodeURIComponent('publié') + '&order=published_at.desc&limit=6', { headers: headers })
+                .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+                .then(rows => { render(rows && rows.length ? rows : GENERIC); })
+                .catch(() => { render(FALLBACK); });
         })();
 
         // ==================== ACCÈS SÉCURISÉ AU CMS : 3 clics sur le logo + mot de passe ====================
