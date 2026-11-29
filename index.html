@@ -244,6 +244,20 @@
         @keyframes reassure-sweep { 0% { left: -50%; } 40%, 100% { left: 150%; } }
         @media (prefers-reduced-motion: reduce) { .reassure-box::after { display: none; } .reassure-box, .reassure-box > div > span, .reassure-box > div > span > i { animation: none !important; } .reassure-box > div > span { opacity: 1 !important; } }
 
+        /* ===== Leads dans le CMS ===== */
+        .lead-card { padding: 12px 13px; border-radius: 16px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); }
+        .lead-card.is-new { border-color: rgba(212,155,39,.6); box-shadow: inset 3px 0 0 #D49B27; }
+        .lead-name { font-weight: 800; color: #fff; font-size: 13.5px; }
+        .lead-meta { color: #BDBDC7; font-size: 11px; }
+        .lead-msg { margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: rgba(0,0,0,.45); color: #E5E5EA; font-size: 12px; white-space: pre-wrap; word-break: break-word; }
+        .lead-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; align-items: center; }
+        .lead-btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px; border-radius: 10px; font-size: 11.5px; font-weight: 700; background: rgba(255,255,255,.08); color: #fff; border: 0; cursor: pointer; text-decoration: none; }
+        .lead-btn:hover { background: rgba(255,255,255,.14); }
+        .lead-btn.wa { background: #10B981; color: #04130d; }
+        .lead-btn.del { background: rgba(239,68,68,.12); color: #fca5a5; margin-left: auto; }
+        .lead-status { padding: 6px 8px; border-radius: 10px; background: #000; color: #fff; border: 1px solid rgba(255,255,255,.18); font-size: 11.5px; font-weight: 700; }
+        .lead-source { display: inline-block; padding: 2px 8px; border-radius: 9999px; font-size: 10px; font-weight: 700; background: rgba(201,144,26,.15); color: #FDE68A; border: 1px solid rgba(201,144,26,.35); white-space: nowrap; }
+
         /* Custom Scrollbar */
         ::-webkit-scrollbar {
             width: 8px;
@@ -1056,7 +1070,7 @@
         </div>
 
         <!-- Onglets de navigation CMS -->
-        <div class="grid grid-cols-4 border-b border-white/10 bg-black/40 text-[11px] font-bold">
+        <div class="grid grid-cols-5 border-b border-white/10 bg-black/40 text-[11px] font-bold">
             <button type="button" data-cms-tab="identite" class="cms-tab-btn py-3 text-brand-gold border-b-2 border-brand-gold transition-colors">
                 <i class="fa-solid fa-crown block mb-1"></i>Identité
             </button>
@@ -1068,6 +1082,10 @@
             </button>
             <button type="button" data-cms-tab="contact" class="cms-tab-btn py-3 text-gray-400 hover:text-white border-b-2 border-transparent transition-colors">
                 <i class="fa-brands fa-whatsapp block mb-1"></i>Contact
+            </button>
+            <button type="button" data-cms-tab="leads" class="cms-tab-btn py-3 text-gray-400 hover:text-white border-b-2 border-transparent transition-colors relative">
+                <i class="fa-solid fa-inbox block mb-1"></i>Leads
+                <span id="leads-tab-badge" class="hidden absolute top-1.5 right-2 min-w-[16px] h-4 px-1 rounded-full bg-brand-gold text-black text-[9px] font-extrabold leading-4 text-center">0</span>
             </button>
         </div>
 
@@ -1182,6 +1200,49 @@
             </div>
 
             <!-- ONGLET 4 : COORDONNÉES, WHATSAPP & RÉSEAUX -->
+            <div id="cms-panel-leads" class="cms-panel hidden space-y-4">
+                <div id="leads-unconfigured" class="hidden p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-200 leading-relaxed">
+                    <strong class="block text-white mb-1"><i class="fa-solid fa-plug mr-1.5"></i>Supabase n'est pas encore relié</strong>
+                    Renseignez <code>SUPABASE_URL</code> et <code>SUPABASE_ANON_KEY</code> au début du script du site, puis exécutez <code>supabase-leads.sql</code> dans Supabase. Les demandes apparaîtront ici.
+                </div>
+
+                <form id="leads-login" class="hidden space-y-3 p-3.5 rounded-2xl bg-white/5 border border-white/10">
+                    <div class="font-bold text-white text-sm"><i class="fa-solid fa-lock text-brand-gold mr-1.5"></i>Connexion administrateur</div>
+                    <p class="text-[10px] text-gray-400">Compte créé dans Supabase &gt; Authentication &gt; Users. Il est distinct du mot de passe d'accès au CMS.</p>
+                    <input type="email" id="leads-email" required autocomplete="username" placeholder="Email administrateur" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-white focus:border-brand-gold focus:outline-none">
+                    <input type="password" id="leads-password" required autocomplete="current-password" placeholder="Mot de passe" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-white focus:border-brand-gold focus:outline-none">
+                    <div id="leads-login-error" class="min-h-[16px] text-red-300 text-[11px]"></div>
+                    <button type="submit" class="w-full py-2.5 px-4 rounded-xl font-bold text-black gold-btn text-xs">Se connecter</button>
+                </form>
+
+                <div id="leads-app" class="hidden space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <span id="leads-stats" class="font-bold text-white"></span>
+                        <div class="flex gap-1.5">
+                            <button type="button" id="leads-refresh" class="lead-btn" title="Actualiser"><i class="fa-solid fa-rotate"></i></button>
+                            <button type="button" id="leads-csv" class="lead-btn" title="Exporter en CSV"><i class="fa-solid fa-file-csv"></i></button>
+                            <button type="button" id="leads-logout" class="lead-btn" title="Se déconnecter"><i class="fa-solid fa-right-from-bracket"></i></button>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <input type="search" id="leads-search" placeholder="Rechercher…" class="px-3 py-2 rounded-xl bg-black border border-white/15 text-white focus:border-brand-gold focus:outline-none">
+                        <select id="leads-filter" class="px-3 py-2 rounded-xl bg-black border border-white/15 text-white focus:border-brand-gold focus:outline-none">
+                            <option value="all">Tous les statuts</option>
+                            <option value="nouveau">Nouveau</option>
+                            <option value="contacté">Contacté</option>
+                            <option value="gagné">Gagné</option>
+                            <option value="perdu">Perdu</option>
+                        </select>
+                    </div>
+                    <div id="leads-error" class="min-h-[14px] text-red-300 text-[11px]"></div>
+                    <div id="cms-leads-list" class="space-y-2.5"></div>
+                    <div id="leads-empty" class="hidden p-4 text-center text-gray-400 rounded-2xl bg-white/5 border border-white/10 leading-relaxed">
+                        <i class="fa-solid fa-inbox block text-xl mb-2 text-brand-gold"></i>
+                        Aucune demande à afficher. Si vous en attendez, vérifiez que votre email figure dans la table <code>admin_emails</code>.
+                    </div>
+                </div>
+            </div>
+
             <div id="cms-panel-contact" class="cms-panel hidden space-y-4">
                 <div>
                     <label class="block font-semibold text-gray-300 mb-1.5">Numéro WhatsApp (Format international sans +)</label>
@@ -1333,7 +1394,7 @@
 
         // Champ piège anti-spam (invisible pour les humains)
         function addHoneypot(form) {
-            if (!form) return;
+            if (!form || form.querySelector('input[name="website"]')) return;
             const h = document.createElement('input');
             h.type = 'text'; h.name = 'website'; h.tabIndex = -1; h.autocomplete = 'off';
             h.setAttribute('aria-hidden', 'true');
@@ -2251,6 +2312,7 @@
             const clone = document.documentElement.cloneNode(true);
             const drawerInClone = clone.querySelector('#cms-drawer');
             if (drawerInClone) drawerInClone.classList.add('-translate-x-full');
+            if (window.cleanLeadsForExport) window.cleanLeadsForExport(clone);
 
             const htmlContent = "<!DOCTYPE html>\n" + clone.outerHTML;
             const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
@@ -2264,6 +2326,228 @@
             URL.revokeObjectURL(url);
             showCMSToast("Fichier marketing-plus-site.html téléchargé !");
         });
+
+        // ==================== LEADS DANS LE CMS (Supabase Auth + REST) ====================
+        (function () {
+            const SESSION_KEY = 'mp_leads_session';
+            const STATUSES = ['nouveau', 'contacté', 'gagné', 'perdu'];
+            const SOURCES = { contact_form: 'Formulaire contact', quick_modal: 'Devis rapide', simulator: 'Simulateur' };
+            let session = null;
+            let leads = [];
+            const $ = (id) => document.getElementById(id);
+            const configured = () => !!(SUPABASE_URL && SUPABASE_ANON_KEY);
+            const base = () => SUPABASE_URL.replace(/\/+$/, '');
+            const el = (tag, cls, text) => {
+                const e = document.createElement(tag);
+                if (cls) e.className = cls;
+                if (text != null) e.textContent = text;
+                return e;
+            };
+            const icon = (cls) => { const i = document.createElement('i'); i.className = cls; return i; };
+
+            function loadSession() {
+                try { const r = sessionStorage.getItem(SESSION_KEY); session = r ? JSON.parse(r) : null; } catch (e) { session = null; }
+            }
+            function storeSession(s) {
+                session = s;
+                try { if (s) sessionStorage.setItem(SESSION_KEY, JSON.stringify(s)); else sessionStorage.removeItem(SESSION_KEY); } catch (e) {}
+            }
+
+            async function authRequest(grant, payload) {
+                const res = await fetch(base() + '/auth/v1/token?grant_type=' + grant, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_ANON_KEY },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok) {
+                    const m = String(data.error_description || data.msg || data.message || '');
+                    throw new Error(/invalid/i.test(m) ? 'Email ou mot de passe incorrect.' : (m || 'Connexion refusée.'));
+                }
+                return { access_token: data.access_token, refresh_token: data.refresh_token, expires_at: Date.now() + (data.expires_in || 3600) * 1000 - 30000 };
+            }
+
+            async function ensureToken() {
+                if (!session) throw new Error('Non connecté.');
+                if (Date.now() >= session.expires_at) {
+                    try { storeSession(await authRequest('refresh_token', { refresh_token: session.refresh_token })); }
+                    catch (e) { storeSession(null); showView(); throw new Error('Session expirée, reconnectez-vous.'); }
+                }
+                return session.access_token;
+            }
+
+            async function api(path, opts) {
+                const token = await ensureToken();
+                const o = opts || {};
+                const res = await fetch(base() + '/rest/v1/' + path, Object.assign({}, o, {
+                    headers: Object.assign({ 'apikey': SUPABASE_ANON_KEY, 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' }, o.headers || {})
+                }));
+                if (res.status === 401) { storeSession(null); showView(); throw new Error('Session expirée, reconnectez-vous.'); }
+                if (!res.ok) throw new Error('Erreur Supabase (' + res.status + ').');
+                return res;
+            }
+
+            function showView() {
+                const ok = configured();
+                const un = $('leads-unconfigured'), lg = $('leads-login'), app = $('leads-app');
+                if (!un || !lg || !app) return;
+                un.classList.toggle('hidden', ok);
+                lg.classList.toggle('hidden', !ok || !!session);
+                app.classList.toggle('hidden', !ok || !session);
+            }
+
+            function fmtDate(iso) {
+                try { return new Date(iso).toLocaleString('fr-FR', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }); }
+                catch (e) { return String(iso || ''); }
+            }
+            function waNumber(phone) {
+                let d = String(phone || '').replace(/\D/g, '');
+                if (d.indexOf('00') === 0) d = d.slice(2);
+                if (d.indexOf('0') === 0) d = '212' + d.slice(1);
+                return d;
+            }
+
+            function card(l) {
+                const c = el('div', 'lead-card' + (l.status === 'nouveau' ? ' is-new' : ''));
+                const top = el('div');
+                top.style.cssText = 'display:flex;justify-content:space-between;gap:8px;align-items:flex-start';
+                const left = el('div');
+                left.appendChild(el('div', 'lead-name', l.name || '—'));
+                left.appendChild(el('div', 'lead-meta', [l.business, fmtDate(l.created_at)].filter(Boolean).join(' • ')));
+                top.appendChild(left);
+                top.appendChild(el('span', 'lead-source', SOURCES[l.source] || l.source || ''));
+                c.appendChild(top);
+                if (l.goal) { const g = el('div', 'lead-meta', 'Besoin : ' + l.goal); g.style.marginTop = '6px'; c.appendChild(g); }
+                if (l.message) c.appendChild(el('div', 'lead-msg', l.message));
+
+                const act = el('div', 'lead-actions');
+                const call = el('a', 'lead-btn');
+                call.href = 'tel:' + String(l.phone || '').replace(/[^\d+]/g, '');
+                call.appendChild(icon('fa-solid fa-phone'));
+                call.appendChild(document.createTextNode(' ' + (l.phone || '')));
+                const wa = el('a', 'lead-btn wa');
+                wa.href = 'https://wa.me/' + waNumber(l.phone) + '?text=' + encodeURIComponent('Bonjour ' + (l.name || '') + ', ici l\u2019\u00e9quipe Marketing+ ! Nous avons bien re\u00e7u votre demande sur notre site.');
+                wa.target = '_blank'; wa.rel = 'noopener noreferrer';
+                wa.appendChild(icon('fa-brands fa-whatsapp'));
+                wa.appendChild(document.createTextNode(' WhatsApp'));
+                const sel = el('select', 'lead-status');
+                STATUSES.forEach(s => { const o = el('option', null, s); o.value = s; if (s === l.status) o.selected = true; sel.appendChild(o); });
+                sel.addEventListener('change', () => setStatus(l, sel.value));
+                const del = el('button', 'lead-btn del');
+                del.type = 'button';
+                del.title = 'Supprimer';
+                del.appendChild(icon('fa-solid fa-trash'));
+                del.addEventListener('click', () => removeLead(l));
+                act.append(call, wa, sel, del);
+                c.appendChild(act);
+                return c;
+            }
+
+            function render() {
+                const list = $('cms-leads-list');
+                if (!list) return;
+                const q = ($('leads-search').value || '').trim().toLowerCase();
+                const st = $('leads-filter').value;
+                const rows = leads.filter(l => (st === 'all' || l.status === st) &&
+                    (!q || [l.name, l.phone, l.business, l.goal, l.message].join(' ').toLowerCase().indexOf(q) !== -1));
+                list.textContent = '';
+                rows.forEach(l => list.appendChild(card(l)));
+                $('leads-empty').classList.toggle('hidden', rows.length > 0);
+                const nNew = leads.filter(l => l.status === 'nouveau').length;
+                $('leads-stats').textContent = leads.length + ' demande' + (leads.length > 1 ? 's' : '') + ' • ' + nNew + ' nouvelle' + (nNew > 1 ? 's' : '');
+                const b = $('leads-tab-badge');
+                if (b) { b.textContent = nNew; b.classList.toggle('hidden', nNew === 0); }
+            }
+
+            async function load() {
+                const err = $('leads-error');
+                if (err) err.textContent = '';
+                try {
+                    const res = await api('leads?select=*&order=created_at.desc&limit=500');
+                    leads = await res.json();
+                    render();
+                } catch (e) {
+                    if (err) err.textContent = e.message;
+                }
+            }
+
+            async function setStatus(l, status) {
+                const old = l.status;
+                l.status = status;
+                render();
+                try {
+                    await api('leads?id=eq.' + encodeURIComponent(l.id), { method: 'PATCH', headers: { 'Prefer': 'return=minimal' }, body: JSON.stringify({ status: status }) });
+                    showCMSToast('Statut mis à jour');
+                } catch (e) {
+                    l.status = old; render(); showCMSToast(e.message);
+                }
+            }
+
+            async function removeLead(l) {
+                if (!confirm('Supprimer définitivement la demande de ' + (l.name || 'ce contact') + ' ?')) return;
+                try {
+                    await api('leads?id=eq.' + encodeURIComponent(l.id), { method: 'DELETE', headers: { 'Prefer': 'return=minimal' } });
+                    leads = leads.filter(x => x.id !== l.id);
+                    render();
+                    showCMSToast('Demande supprimée');
+                } catch (e) { showCMSToast(e.message); }
+            }
+
+            function exportCSV() {
+                const cols = ['created_at', 'status', 'source', 'name', 'phone', 'business', 'goal', 'message'];
+                const cell = (v) => {
+                    let s = v == null ? '' : String(v);
+                    if (/^[=+\-@]/.test(s)) s = "'" + s;
+                    return '"' + s.replace(/"/g, '""') + '"';
+                };
+                const lines = [cols.join(',')].concat(leads.map(l => cols.map(c => cell(l[c])).join(',')));
+                const blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url; a.download = 'demandes-marketing-plus.csv';
+                document.body.appendChild(a); a.click(); document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }
+
+            // Nettoie le panneau Leads dans la copie exportée du site (aucune donnée personnelle dans le fichier téléchargé)
+            window.cleanLeadsForExport = function (root) {
+                const list = root.querySelector('#cms-leads-list'); if (list) list.innerHTML = '';
+                const app = root.querySelector('#leads-app'); if (app) app.classList.add('hidden');
+                const st = root.querySelector('#leads-stats'); if (st) st.textContent = '';
+                const b = root.querySelector('#leads-tab-badge'); if (b) { b.textContent = ''; b.classList.add('hidden'); }
+            };
+
+            // Branchements
+            const loginForm = $('leads-login');
+            if (!loginForm) return;
+            loginForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const err = $('leads-login-error'), btn = loginForm.querySelector('button[type="submit"]');
+                err.textContent = ''; btn.disabled = true;
+                try {
+                    storeSession(await authRequest('password', { email: $('leads-email').value.trim(), password: $('leads-password').value }));
+                    $('leads-password').value = '';
+                    showView();
+                    await load();
+                } catch (ex) { err.textContent = ex.message; }
+                btn.disabled = false;
+            });
+            $('leads-refresh').addEventListener('click', load);
+            $('leads-csv').addEventListener('click', exportCSV);
+            $('leads-logout').addEventListener('click', () => { storeSession(null); leads = []; render(); showView(); });
+            $('leads-search').addEventListener('input', render);
+            $('leads-filter').addEventListener('change', render);
+            const tabBtn = document.querySelector('[data-cms-tab="leads"]');
+            if (tabBtn) tabBtn.addEventListener('click', () => { loadSession(); showView(); if (session) load(); });
+
+            loadSession();
+            showView();
+            if (configured() && session) load();
+            setInterval(() => {
+                const p = $('cms-panel-leads'), d = $('cms-drawer');
+                if (session && p && d && !p.classList.contains('hidden') && !d.classList.contains('-translate-x-full') && !document.hidden) load();
+            }, 60000);
+        })();
 
         // ==================== FORMULAIRE RAPIDE ACCESSIBLE PARTOUT ====================
         const leadModal = document.getElementById('lead-modal');
