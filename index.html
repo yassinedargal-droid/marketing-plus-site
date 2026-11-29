@@ -258,6 +258,9 @@
         .lead-status { padding: 6px 8px; border-radius: 10px; background: #000; color: #fff; border: 1px solid rgba(255,255,255,.18); font-size: 11.5px; font-weight: 700; }
         .lead-source { display: inline-block; padding: 2px 8px; border-radius: 9999px; font-size: 10px; font-weight: 700; background: rgba(201,144,26,.15); color: #FDE68A; border: 1px solid rgba(201,144,26,.35); white-space: nowrap; }
 
+        #cms-pw { display: none; position: fixed; inset: 0; z-index: 125; align-items: center; justify-content: center; padding: 16px; background: rgba(0,0,0,.78); backdrop-filter: blur(6px); }
+        #cms-pw.open { display: flex; }
+
         /* Custom Scrollbar */
         ::-webkit-scrollbar {
             width: 8px;
@@ -1206,14 +1209,11 @@
                     Renseignez <code>SUPABASE_URL</code> et <code>SUPABASE_ANON_KEY</code> au début du script du site, puis exécutez <code>supabase-leads.sql</code> dans Supabase. Les demandes apparaîtront ici.
                 </div>
 
-                <form id="leads-login" class="hidden space-y-3 p-3.5 rounded-2xl bg-white/5 border border-white/10">
-                    <div class="font-bold text-white text-sm"><i class="fa-solid fa-lock text-brand-gold mr-1.5"></i>Connexion administrateur</div>
-                    <p class="text-[10px] text-gray-400">Compte créé dans Supabase &gt; Authentication &gt; Users. Il est distinct du mot de passe d'accès au CMS.</p>
-                    <input type="email" id="leads-email" required autocomplete="username" placeholder="Email administrateur" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-white focus:border-brand-gold focus:outline-none">
-                    <input type="password" id="leads-password" required autocomplete="current-password" placeholder="Mot de passe" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-white focus:border-brand-gold focus:outline-none">
-                    <div id="leads-login-error" class="min-h-[16px] text-red-300 text-[11px]"></div>
-                    <button type="submit" class="w-full py-2.5 px-4 rounded-xl font-bold text-black gold-btn text-xs">Se connecter</button>
-                </form>
+                <div id="leads-login" class="hidden space-y-3 p-3.5 rounded-2xl bg-white/5 border border-white/10">
+                    <div class="font-bold text-white text-sm"><i class="fa-solid fa-lock text-brand-gold mr-1.5"></i>Session Supabase absente</div>
+                    <p class="text-[11px] text-gray-300 leading-relaxed">Les demandes s'affichent automatiquement quand vous ouvrez le CMS avec votre mot de passe. Si vous êtes entré avec le mot de passe de secours (Supabase injoignable) ou si la session a expiré, reconnectez-vous.</p>
+                    <button type="button" id="leads-reconnect" class="w-full py-2.5 px-4 rounded-xl font-bold text-black gold-btn text-xs">Se reconnecter</button>
+                </div>
 
                 <div id="leads-app" class="hidden space-y-3">
                     <div class="flex items-center justify-between gap-2">
@@ -1280,6 +1280,10 @@
             <button type="button" id="cms-export-btn" class="w-full py-3 px-4 rounded-xl font-bold text-black gold-btn text-xs flex items-center justify-center gap-2">
                 <i class="fa-solid fa-download"></i>
                 <span>Télécharger le site mis à jour (.html)</span>
+            </button>
+            <button type="button" id="cms-pw-btn" class="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-[11px] flex items-center justify-center gap-2">
+                <i class="fa-solid fa-key text-brand-gold"></i>
+                <span>Changer le mot de passe du CMS</span>
             </button>
             <div class="grid grid-cols-2 gap-2">
                 <button type="button" id="cms-save-btn" class="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-[11px] flex items-center justify-center gap-1.5">
@@ -1352,6 +1356,26 @@
     </div>
 
     <!-- Notification Toast CMS -->
+    <div id="cms-pw" role="dialog" aria-modal="true" aria-labelledby="cms-pw-title">
+        <form id="cms-pw-form" autocomplete="off" style="width:100%;max-width:400px;background:#101013;border:1px solid rgba(201,144,26,.5);border-radius:20px;padding:26px;box-shadow:0 25px 60px rgba(0,0,0,.7);color:#fff;font-family:inherit">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+                <div style="width:40px;height:40px;border-radius:12px;background:rgba(201,144,26,.18);border:1px solid rgba(201,144,26,.4);display:flex;align-items:center;justify-content:center;color:#D49B27"><i class="fa-solid fa-key"></i></div>
+                <div>
+                    <div id="cms-pw-title" style="font-weight:800;font-size:17px">Changer le mot de passe</div>
+                    <div style="font-size:12.5px;color:#BDBDC7">Valable sur tous vos appareils</div>
+                </div>
+            </div>
+            <input type="password" id="cms-pw-new" placeholder="Nouveau mot de passe (10 caractères min.)" autocomplete="new-password" style="width:100%;padding:13px 14px;border-radius:12px;background:#000;border:1px solid rgba(255,255,255,.18);color:#fff;font-size:15px;outline:none;font-family:inherit">
+            <input type="password" id="cms-pw-confirm" placeholder="Confirmer le mot de passe" autocomplete="new-password" style="width:100%;padding:13px 14px;border-radius:12px;background:#000;border:1px solid rgba(255,255,255,.18);color:#fff;font-size:15px;outline:none;font-family:inherit;margin-top:10px">
+            <p style="font-size:11.5px;color:#BDBDC7;margin-top:10px;line-height:1.5">Ce mot de passe ouvre le CMS sur tous vos appareils. Il est enregistré dans Supabase, pas dans ce fichier.</p>
+            <div id="cms-pw-error" style="min-height:20px;margin-top:8px;font-size:12.5px;color:#fca5a5"></div>
+            <div style="display:flex;gap:10px;margin-top:6px">
+                <button type="button" id="cms-pw-cancel" style="flex:1;padding:12px;border-radius:12px;background:rgba(255,255,255,.08);color:#fff;font-weight:600;font-size:14px;font-family:inherit;cursor:pointer;border:0">Annuler</button>
+                <button type="submit" style="flex:1;padding:12px;border-radius:12px;background:linear-gradient(135deg,#D49B27,#B88014);color:#000;font-weight:800;font-size:14px;font-family:inherit;cursor:pointer;border:0">Enregistrer</button>
+            </div>
+        </form>
+    </div>
+
     <div id="cms-toast" class="fixed top-24 right-6 z-[80] hidden px-4 py-3 rounded-xl bg-black/95 border border-brand-gold text-white text-xs font-semibold shadow-2xl items-center gap-2.5">
         <i class="fa-solid fa-circle-check text-brand-gold"></i>
         <span id="cms-toast-text">Modifications enregistrées !</span>
@@ -1368,6 +1392,8 @@
         const SUPABASE_URL = 'https://cnovkkilcvobthwjjkvr.supabase.co';
         const SUPABASE_ANON_KEY = 'sb_publishable_FmH6WZl2WnBiC3KFizbfxw_5V2_yka1';  // clé publique (publishable)
         const SUPABASE_TABLE = 'leads';
+        // Compte Supabase Auth dont le mot de passe ouvre le CMS (même mot de passe sur tous les appareils, modifiable depuis le CMS)
+        const CMS_ADMIN_EMAIL = 'yassinedargal@gmail.com';
 
         async function saveLead(lead) {
             if (!SUPABASE_URL || !SUPABASE_ANON_KEY) return { ok: false, skipped: true };
@@ -2354,15 +2380,27 @@
             }
 
             async function authRequest(grant, payload) {
-                const res = await fetch(base() + '/auth/v1/token?grant_type=' + grant, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_ANON_KEY },
-                    body: JSON.stringify(payload)
-                });
+                let res;
+                try {
+                    res = await fetch(base() + '/auth/v1/token?grant_type=' + grant, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_ANON_KEY },
+                        body: JSON.stringify(payload)
+                    });
+                } catch (err) {
+                    const ne = new Error('Supabase est injoignable.');
+                    ne.kind = 'unreachable';
+                    throw ne;
+                }
                 const data = await res.json().catch(() => ({}));
                 if (!res.ok) {
                     const m = String(data.error_description || data.msg || data.message || '');
-                    throw new Error(/invalid/i.test(m) ? 'Email ou mot de passe incorrect.' : (m || 'Connexion refusée.'));
+                    const ee = new Error(m || 'Connexion refusée.');
+                    if (res.status >= 500) { ee.kind = 'unreachable'; }
+                    else if (res.status === 429) { ee.kind = 'other'; ee.message = 'Trop de tentatives. Réessayez dans quelques minutes.'; }
+                    else if (res.status === 400 || res.status === 401 || /invalid/i.test(m)) { ee.kind = 'invalid'; ee.message = 'Mot de passe incorrect.'; }
+                    else { ee.kind = 'other'; }
+                    throw ee;
                 }
                 return { access_token: data.access_token, refresh_token: data.refresh_token, expires_at: Date.now() + (data.expires_in || 3600) * 1000 - 30000 };
             }
@@ -2536,21 +2574,47 @@
                 const b = root.querySelector('#leads-tab-badge'); if (b) { b.textContent = ''; b.classList.add('hidden'); }
             };
 
+            // API utilisée par l'écran de verrouillage du CMS : le mot de passe du CMS = mot de passe du compte Supabase
+            function frMsg(data) {
+                const m = String((data && (data.msg || data.message || data.error_description)) || '');
+                if (/same|different/i.test(m)) return 'Le nouveau mot de passe doit être différent de l\u2019ancien.';
+                if (/weak|least|characters|short/i.test(m)) return 'Mot de passe trop faible ou trop court.';
+                if (/reauth|nonce|recent/i.test(m)) return 'Reconnectez-vous (fermez puis rouvrez le CMS), puis réessayez.';
+                return m || 'Modification impossible.';
+            }
+            window.mpAuth = {
+                enabled: () => configured() && !!CMS_ADMIN_EMAIL,
+                hasSession: () => !!session,
+                signIn: async (password) => {
+                    try {
+                        storeSession(await authRequest('password', { email: CMS_ADMIN_EMAIL, password: password }));
+                        showView();
+                        load();
+                        return { ok: true };
+                    } catch (e) {
+                        return { ok: false, kind: e.kind || 'other', message: e.message };
+                    }
+                },
+                changePassword: async (newPassword) => {
+                    const token = await ensureToken();
+                    let res;
+                    try {
+                        res = await fetch(base() + '/auth/v1/user', {
+                            method: 'PUT',
+                            headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_ANON_KEY, 'Authorization': 'Bearer ' + token },
+                            body: JSON.stringify({ password: newPassword })
+                        });
+                    } catch (e) { throw new Error('Supabase est injoignable.'); }
+                    const data = await res.json().catch(() => ({}));
+                    if (!res.ok) throw new Error(frMsg(data));
+                    return true;
+                }
+            };
+
             // Branchements
-            const loginForm = $('leads-login');
-            if (!loginForm) return;
-            loginForm.addEventListener('submit', async (e) => {
-                e.preventDefault();
-                const err = $('leads-login-error'), btn = loginForm.querySelector('button[type="submit"]');
-                err.textContent = ''; btn.disabled = true;
-                try {
-                    storeSession(await authRequest('password', { email: $('leads-email').value.trim(), password: $('leads-password').value }));
-                    $('leads-password').value = '';
-                    showView();
-                    await load();
-                } catch (ex) { err.textContent = ex.message; }
-                btn.disabled = false;
-            });
+            const reconnect = $('leads-reconnect');
+            if (!reconnect) return;
+            reconnect.addEventListener('click', () => { if (typeof openCMSGate === 'function') openCMSGate(); });
             $('leads-refresh').addEventListener('click', load);
             $('leads-csv').addEventListener('click', exportCSV);
             $('leads-logout').addEventListener('click', () => { storeSession(null); leads = []; render(); showView(); });
@@ -2650,6 +2714,39 @@
             }
         });
 
+        // ==================== CHANGEMENT DU MOT DE PASSE DU CMS (synchronisé via Supabase) ====================
+        (function () {
+            const modal = document.getElementById('cms-pw'), form = document.getElementById('cms-pw-form');
+            const nw = document.getElementById('cms-pw-new'), cf = document.getElementById('cms-pw-confirm');
+            const err = document.getElementById('cms-pw-error'), openBtn = document.getElementById('cms-pw-btn');
+            if (!modal || !form || !openBtn) return;
+            const open = () => { nw.value = ''; cf.value = ''; err.textContent = ''; modal.classList.add('open'); setTimeout(() => nw.focus(), 50); };
+            const close = () => { modal.classList.remove('open'); nw.value = ''; cf.value = ''; };
+            openBtn.addEventListener('click', open);
+            document.getElementById('cms-pw-cancel').addEventListener('click', close);
+            modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+            document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.classList.contains('open')) close(); });
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                err.textContent = '';
+                const a = nw.value, b = cf.value;
+                if (!window.mpAuth || !window.mpAuth.enabled()) { err.textContent = 'Disponible uniquement quand Supabase est relié.'; return; }
+                if (!window.mpAuth.hasSession()) { err.textContent = 'Session absente : fermez le CMS et rouvrez-le avec votre mot de passe actuel.'; return; }
+                if (a.length < 10) { err.textContent = 'Le mot de passe doit contenir au moins 10 caractères.'; return; }
+                if (a !== b) { err.textContent = 'Les deux mots de passe ne sont pas identiques.'; return; }
+                const btn = form.querySelector('button[type="submit"]');
+                btn.disabled = true;
+                try {
+                    await window.mpAuth.changePassword(a);
+                    close();
+                    showCMSToast('Mot de passe modifié et synchronisé sur tous vos appareils.');
+                } catch (ex) {
+                    err.textContent = ex.message;
+                }
+                btn.disabled = false;
+            });
+        })();
+
         // ==================== ACCÈS SÉCURISÉ AU CMS : 3 clics sur le logo + mot de passe ====================
         const CMS_PASS_HASH = 'a5c1a2145ea7228c25e58cd0a8511c3cc33d35c1ec5109ff50c57fb7f50cad55';
 
@@ -2701,14 +2798,33 @@
         }
         function closeCMSGate() { cmsGate.classList.remove('open'); cmsGateInput.value = ''; }
 
-        cmsGateForm.addEventListener('submit', (e) => {
+        cmsGateForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             const now = Date.now();
             if (now < cmsLockUntil) {
                 cmsGateError.textContent = 'Trop de tentatives. Réessayez dans ' + Math.ceil((cmsLockUntil - now) / 1000) + ' s.';
                 return;
             }
-            if (sha256(cmsGateInput.value) === CMS_PASS_HASH) {
+            const pw = cmsGateInput.value;
+            const gateBtn = cmsGateForm.querySelector('button[type="submit"]');
+            if (gateBtn) gateBtn.disabled = true;
+            let ok = false, info = '';
+            if (window.mpAuth && window.mpAuth.enabled()) {
+                // Mot de passe unique, vérifié côté Supabase (identique sur tous les appareils)
+                const r = await window.mpAuth.signIn(pw);
+                ok = r.ok;
+                if (!ok && r.kind === 'unreachable') {
+                    // Accès de secours si Supabase est injoignable
+                    ok = sha256(pw) === CMS_PASS_HASH;
+                    if (!ok) info = 'Supabase est injoignable. Vérifiez votre connexion.';
+                } else if (!ok && r.kind === 'other') {
+                    info = r.message;
+                }
+            } else {
+                ok = sha256(pw) === CMS_PASS_HASH;
+            }
+            if (gateBtn) gateBtn.disabled = false;
+            if (ok) {
                 cmsFailCount = 0;
                 closeCMSGate();
                 cmsDrawer.classList.remove('-translate-x-full');
@@ -2720,7 +2836,7 @@
                     cmsFailCount = 0;
                     cmsGateError.textContent = 'Trop de tentatives. Réessayez dans 30 s.';
                 } else {
-                    cmsGateError.textContent = 'Mot de passe incorrect.';
+                    cmsGateError.textContent = info || 'Mot de passe incorrect.';
                 }
             }
         });
