@@ -45,7 +45,7 @@ Tu écris un article ORIGINAL en français, à partir d'un simple sujet d'actual
     try {
       const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent', {
         method: 'POST',
-        headers: { 'x-goog-api-key': process.env.GEMINI_API_KEY, 'content-type': 'application/json' },
+        headers: { 'x-goog-api-key': String(process.env.GEMINI_API_KEY).trim(), 'content-type': 'application/json' },
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: system }] },
           contents: [{ role: 'user', parts: [{ text: user }] }],
@@ -55,11 +55,11 @@ Tu écris un article ORIGINAL en français, à partir d'un simple sujet d'actual
       });
       const data = await r.json().catch(() => ({}));
       if (r.status === 429) { lastErr = 'Limite gratuite atteinte : réessayez dans une minute.'; continue; }
-      if (!r.ok) { lastErr = String((data.error && data.error.message) || r.status); continue; }
+      if (!r.ok) { lastErr = model + ' : ' + String((data.error && data.error.message) || r.status).slice(0, 200); continue; }
       text = ((data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || []).map(p => p.text || '').join('');
       if (text) break;
       lastErr = 'Réponse vide.';
-    } catch (e) { lastErr = 'Service injoignable.'; }
+    } catch (e) { lastErr = 'Service injoignable (' + model + ' : ' + String((e && (e.cause && e.cause.message || e.message)) || e).slice(0, 120) + ').'; }
   }
   if (!text) return res.status(502).json({ error: 'Erreur du service de rédaction : ' + lastErr });
   let art;
