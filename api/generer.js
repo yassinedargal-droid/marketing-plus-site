@@ -33,7 +33,7 @@ Tu écris un article ORIGINAL en français, à partir d'un simple sujet d'actual
 - Tu ne reproduis aucune phrase, aucun plan, aucun exemple de la source : tu traites le sujet avec tes propres connaissances et ton propre plan.
 - Angle : ce que ce sujet change concrètement pour un petit commerce ou une PME au Maroc, avec des conseils actionnables.
 - N'invente aucun chiffre, aucune citation, aucun fait précis que tu ne peux pas affirmer avec certitude. En cas de doute, reste général.
-- 500 à 700 mots. Markdown simple : sections avec "## ", listes avec "- ", **gras** possible. Pas de titre H1 dans le contenu. Pas d'emoji.
+- 400 à 600 mots. Markdown simple : sections avec "## ", listes avec "- ", **gras** possible. Pas de titre H1 dans le contenu. Pas d'emoji.
 - Ton professionnel, clair, chaleureux, sans jargon inutile.
 - Réponds UNIQUEMENT par un objet JSON : {"title": "...(max 90 caractères)", "excerpt": "...(max 155 caractères)", "category": "une valeur parmi ${CATEGORIES.join(' | ')}", "content": "...markdown..."}`;
   const user = `Sujet d'actualité : ${topic}\n${hint ? 'Aperçu (contexte seulement, ne pas recopier) : ' + hint + '\n' : ''}${angle ? 'Angle demandé par l\'éditeur : ' + angle + '\n' : ''}Rédige l'article.`;
@@ -41,32 +41,35 @@ Tu écris un article ORIGINAL en français, à partir d'un simple sujet d'actual
   // Rédaction via Google Gemini (offre gratuite, clé sans carte bancaire : aistudio.google.com)
   const key = String(process.env.GEMINI_API_KEY).trim();
   const models = process.env.GEMINI_MODEL ? [process.env.GEMINI_MODEL] : ['gemini-flash-latest', 'gemini-2.5-flash', 'gemini-2.0-flash'];
-  const deadline = Date.now() + 54000;
-  const call = async (model, withThinkingOff) => {
+  const t0 = Date.now();
+  const deadline = t0 + 56000;
+  // Réglages de « réflexion » à essayer (du plus rapide au plus compatible) : une erreur 400 = réglage refusé, on passe au suivant.
+  const thinkingModes = [{ thinkingLevel: 'minimal' }, { thinkingBudget: 0 }, null];
+  const call = async (model, thinking) => {
     const left = deadline - Date.now();
-    if (left < 4000) throw new Error('délai dépassé');
-    const generationConfig = { responseMimeType: 'application/json', maxOutputTokens: 4096, temperature: 0.8 };
-    if (withThinkingOff) generationConfig.thinkingConfig = { thinkingBudget: 0 }; // pas de « réflexion » interne : bien plus rapide
+    if (left < 4000) throw new Error('délai dépassé après ' + Math.round((Date.now() - t0) / 1000) + ' s');
+    const generationConfig = { responseMimeType: 'application/json', maxOutputTokens: 3000, temperature: 0.8 };
+    if (thinking) generationConfig.thinkingConfig = thinking;
     const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent', {
       method: 'POST',
       headers: { 'x-goog-api-key': key, 'content-type': 'application/json' },
       body: JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents: [{ role: 'user', parts: [{ text: user }] }], generationConfig }),
-      signal: AbortSignal.timeout(Math.min(left, 45000))
+      signal: AbortSignal.timeout(left)
     });
     return { status: r.status, data: await r.json().catch(() => ({})) };
   };
   let text = '', lastErr = '';
   for (const model of models) {
     try {
-      let out = await call(model, true);
-      if (out.status === 400) out = await call(model, false); // modèle qui n'accepte pas ce réglage
+      let out;
+      for (const th of thinkingModes) { out = await call(model, th); if (out.status !== 400) break; lastErr = model + ' : ' + String((out.data.error && out.data.error.message) || 400).slice(0, 160); }
       if (out.status === 429) { lastErr = 'Limite gratuite atteinte : réessayez dans une minute.'; continue; }
       if (out.status !== 200) { lastErr = model + ' : ' + String((out.data.error && out.data.error.message) || out.status).slice(0, 200); continue; }
       const parts = (out.data.candidates && out.data.candidates[0] && out.data.candidates[0].content && out.data.candidates[0].content.parts) || [];
       text = parts.filter(p => !p.thought).map(p => p.text || '').join('');
       if (text) break;
       lastErr = model + ' : réponse vide.';
-    } catch (e) { lastErr = 'Service injoignable (' + model + ' : ' + String((e && (e.cause && e.cause.message || e.message)) || e).slice(0, 120) + ').'; }
+    } catch (e) { lastErr = 'Service injoignable (' + model + ' : ' + String((e && (e.cause && e.cause.message || e.message)) || e).slice(0, 120) + ', après ' + Math.round((Date.now() - t0) / 1000) + ' s).'; }
   }
   if (!text) return res.status(502).json({ error: 'Erreur du service de rédaction : ' + lastErr });
   let art;
