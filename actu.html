@@ -43,7 +43,7 @@ header.site{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(7,7,
 .logo b{display:block;font-weight:800;font-size:22px;color:#fff;line-height:1;letter-spacing:-.02em}
 .logo b i{font-style:normal;color:var(--gold)}
 .logo small{display:block;font-size:9.5px;font-weight:700;letter-spacing:.2em;color:rgba(253,230,138,.95);text-transform:uppercase;margin-top:6px;line-height:1;white-space:nowrap}
-nav.main{display:none;align-items:center;gap:30px}
+nav.main{display:none;align-items:center;gap:clamp(14px,1.7vw,30px)}
 nav.main a{font-size:14px;font-weight:600;color:var(--tx);transition:color .2s;position:relative;white-space:nowrap}
 nav.main a:hover{color:var(--gold)}
 nav.main a[aria-current="page"]{color:var(--gold)}
@@ -141,6 +141,7 @@ footer h3{font-size:13px;text-transform:uppercase;letter-spacing:.1em;margin-bot
 footer p,footer li{color:var(--mut);font-size:14px}
 footer ul{list-style:none;display:grid;gap:8px}
 footer a:hover{color:var(--gold)}
+footer a.gold-btn,footer a.gold-btn:hover{color:#000}
 .copy{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.08);color:var(--mut);font-size:12.5px;text-align:center}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.card{opacity:1;transform:none;animation:none}.hero h1 span{animation:none}html{scroll-behavior:auto}}
@@ -162,9 +163,10 @@ footer a:hover{color:var(--gold)}
         <a href="./#secteurs">Vos Secteurs</a>
         <a href="./#simulateur">Estimer un Pack</a>
         <a href="actu.html" aria-current="page" data-home="1">ACTU+</a>
+        <a href="rendez-vous.html">Rendez-vous</a>
         <a href="./#contact">Contact</a>
       </nav>
-      <a class="gold-btn cta-h" href="./#contact">Lancer mon projet →</a>
+      <a class="gold-btn cta-h" href="rendez-vous.html">Prendre RDV →</a>
       <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="mm">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
@@ -175,8 +177,9 @@ footer a:hover{color:var(--gold)}
     <a href="./#secteurs">Vos Secteurs</a>
     <a href="./#simulateur">Estimer un Pack</a>
     <a href="actu.html" aria-current="page" data-home="1">ACTU+</a>
+        <a href="rendez-vous.html">Rendez-vous</a>
     <a href="./#contact">Contact</a>
-    <a class="gold-btn" href="./#contact">Demander mon Audit Gratuit</a>
+    <a class="gold-btn" href="rendez-vous.html">Prendre rendez-vous</a>
   </div>
 </header>
 
@@ -194,12 +197,12 @@ footer a:hover{color:var(--gold)}
       </div>
       <div>
         <h3>Navigation</h3>
-        <ul><li><a href="./">Accueil</a></li><li><a href="./#services">Nos Services</a></li><li><a href="./#secteurs">Vos Secteurs</a></li><li><a href="actu.html" data-home="1">ACTU+</a></li><li><a href="./#contact">Contact</a></li></ul>
+        <ul><li><a href="./">Accueil</a></li><li><a href="./#services">Nos Services</a></li><li><a href="./#secteurs">Vos Secteurs</a></li><li><a href="actu.html" data-home="1">ACTU+</a></li><li><a href="rendez-vous.html">Rendez-vous</a></li><li><a href="./#contact">Contact</a></li></ul>
       </div>
       <div>
-        <h3>Besoin d'un coup de main ?</h3>
-        <p style="margin-bottom:12px">Parlez-nous de votre projet : audit gratuit, sans engagement.</p>
-        <a class="gold-btn" href="./#contact">Demander un audit</a>
+        <h3>Un projet en tête ?</h3>
+        <p style="margin-bottom:12px">Réservez un échange de 30 minutes : c'est gratuit et sans engagement.</p>
+        <a class="gold-btn" href="rendez-vous.html">Réserver un échange</a>
       </div>
     </div>
     <div class="copy">© <span id="yr"></span> Marketing+ – Moroccan Digital Agency. Tous droits réservés.</div>

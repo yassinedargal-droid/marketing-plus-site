@@ -42,7 +42,7 @@ header.site{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(7,7,
 .logo b{display:block;font-weight:800;font-size:22px;color:#fff;line-height:1;letter-spacing:-.02em}
 .logo b i{font-style:normal;color:var(--gold)}
 .logo small{display:block;font-size:9.5px;font-weight:700;letter-spacing:.2em;color:rgba(253,230,138,.95);text-transform:uppercase;margin-top:6px;line-height:1;white-space:nowrap}
-nav.main{display:none;align-items:center;gap:30px}
+nav.main{display:none;align-items:center;gap:clamp(14px,1.7vw,30px)}
 nav.main a{font-size:14px;font-weight:600;color:var(--tx);transition:color .2s;position:relative;white-space:nowrap}
 nav.main a:hover{color:var(--gold)}
 nav.main a[aria-current="page"]{color:var(--gold)}
@@ -63,11 +63,12 @@ footer h3{font-size:13px;text-transform:uppercase;letter-spacing:.1em;margin-bot
 footer p,footer li{color:var(--mut);font-size:14px}
 footer ul{list-style:none;display:grid;gap:8px}
 footer a:hover{color:var(--gold)}
+footer a.gold-btn,footer a.gold-btn:hover{color:#000}
 .copy{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.08);color:var(--mut);font-size:12.5px;text-align:center}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
 /* ===== Rendez-vous ===== */
-.rhero{padding:56px 0 22px;text-align:center}
+.rhero{padding:124px 0 22px;text-align:center}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:rgba(201,144,26,.12);border:1px solid rgba(201,144,26,.4);color:var(--gl);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
 .rhero h1{font-size:clamp(2.2rem,6.5vw,3.8rem);font-weight:800;margin:16px 0 12px;letter-spacing:-.03em}
 .rhero h1 span{background:linear-gradient(135deg,#fff 10%,#FDE68A 45%,#F59E0B 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -159,7 +160,7 @@ button.gold-btn:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shado
         <a href="rendez-vous.html" aria-current="page">Rendez-vous</a>
         <a href="./#contact">Contact</a>
       </nav>
-      <a class="gold-btn cta-h" href="#reserver">Réserver un créneau →</a>
+      <a class="gold-btn cta-h" href="#reserver">Réserver →</a>
       <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="mm">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
@@ -180,7 +181,7 @@ button.gold-btn:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shado
   <section class="rhero"><div class="wrap">
     <span class="eyebrow">Échange gratuit • 30 minutes</span>
     <h1>Réservez votre <span>rendez-vous</span></h1>
-    <p>Parlons de votre projet : réseaux sociaux, publicité, vidéo, site web. Choisissez un jour et une heure, nous vous rappelons ou vous répondons sur WhatsApp.</p>
+    <p>Un projet de réseaux sociaux, de publicité, de vidéo ou de site web ? Choisissez un jour et une heure : nous vous appelons ou vous répondons sur WhatsApp. C'est gratuit et sans engagement.</p>
     <div class="perks">
       <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Tous les jours, 11h – 23h</span>
       <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Sans engagement</span>
@@ -242,9 +243,9 @@ button.gold-btn:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shado
         <ul><li><a href="./">Accueil</a></li><li><a href="./#services">Nos Services</a></li><li><a href="./#secteurs">Vos Secteurs</a></li><li><a href="actu.html" data-home="1">ACTU+</a></li><li><a href="rendez-vous.html">Rendez-vous</a></li><li><a href="./#contact">Contact</a></li></ul>
       </div>
       <div>
-        <h3>Besoin d'un coup de main ?</h3>
-        <p style="margin-bottom:12px">Parlez-nous de votre projet : audit gratuit, sans engagement.</p>
-        <a class="gold-btn" href="./#contact">Demander un audit</a>
+        <h3>Un projet en tête ?</h3>
+        <p style="margin-bottom:12px">Réservez un échange de 30 minutes : c'est gratuit et sans engagement.</p>
+        <a class="gold-btn" href="#reserver">Réserver un échange</a>
       </div>
     </div>
     <div class="copy">© <span id="yr"></span> Marketing+ – Moroccan Digital Agency. Tous droits réservés.</div>
