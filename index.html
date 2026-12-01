@@ -346,13 +346,14 @@
                     <a href="#secteurs" class="text-sm font-medium text-gray-300 hover:text-brand-gold transition-colors whitespace-nowrap"><i class="fa-solid fa-briefcase mr-1.5 text-brand-gold text-xs"></i>Vos Secteurs</a>
                     <a href="#simulateur" class="text-sm font-medium text-gray-300 hover:text-brand-gold transition-colors whitespace-nowrap"><i class="fa-solid fa-calculator mr-1.5 text-brand-gold text-xs"></i>Estimer un Pack</a>
                     <a href="actu.html" class="text-sm font-medium text-gray-300 hover:text-brand-gold transition-colors whitespace-nowrap"><i class="fa-solid fa-newspaper mr-1.5 text-brand-gold text-xs"></i>ACTU+<span class="news-dot ml-2" aria-hidden="true"></span></a>
+                    <a href="rendez-vous.html" class="text-sm font-medium text-gray-300 hover:text-brand-gold transition-colors whitespace-nowrap"><i class="fa-solid fa-calendar-check mr-1.5 text-brand-gold text-xs"></i>Rendez-vous</a>
                     <a href="#contact" class="text-sm font-medium text-gray-300 hover:text-brand-gold transition-colors whitespace-nowrap"><i class="fa-solid fa-envelope mr-1.5 text-brand-gold text-xs"></i>Contact</a>
                 </nav>
 
                 <!-- Bouton CTA Header -->
                 <div class="hidden sm:flex items-center shrink-0">
-                    <a href="#contact" class="px-5 py-2.5 rounded-xl text-sm font-bold text-black gold-btn flex items-center gap-2 whitespace-nowrap">
-                        <span>Lancer mon projet</span>
+                    <a href="rendez-vous.html" class="px-5 py-2.5 rounded-xl text-sm font-bold text-black gold-btn flex items-center gap-2 whitespace-nowrap">
+                        <span>Prendre RDV</span>
                         <i class="fa-solid fa-arrow-right text-xs"></i>
                     </a>
                 </div>
@@ -370,10 +371,11 @@
             <a href="#secteurs" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-brand-card hover:text-brand-gold"><i class="fa-solid fa-briefcase mr-1.5 text-brand-gold text-xs"></i>Vos Secteurs</a>
             <a href="#simulateur" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-brand-card hover:text-brand-gold"><i class="fa-solid fa-calculator mr-1.5 text-brand-gold text-xs"></i>Estimer un Pack</a>
             <a href="actu.html" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-brand-card hover:text-brand-gold"><i class="fa-solid fa-newspaper mr-1.5 text-brand-gold text-xs"></i>ACTU+<span class="news-dot ml-2" aria-hidden="true"></span></a>
+            <a href="rendez-vous.html" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-brand-card hover:text-brand-gold"><i class="fa-solid fa-calendar-check mr-1.5 text-brand-gold text-xs"></i>Rendez-vous</a>
             <a href="#contact" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-brand-card hover:text-brand-gold"><i class="fa-solid fa-envelope mr-1.5 text-brand-gold text-xs"></i>Contact</a>
             <div class="pt-2">
-                <a href="#contact" class="mobile-link w-full py-3.5 rounded-xl text-center font-bold text-black gold-btn block">
-                    Demander mon Audit Gratuit
+                <a href="rendez-vous.html" class="mobile-link w-full py-3.5 rounded-xl text-center font-bold text-black gold-btn block">
+                    Prendre rendez-vous
                 </a>
             </div>
         </div>
@@ -875,6 +877,18 @@
     </section>
 
     <!-- ==================== SECTION CONTACT & CONVERSION ==================== -->
+    <!-- ==================== RENDEZ-VOUS : bande d'appel à l'action ==================== -->
+    <section id="rdv-cta" class="py-16 relative">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="rounded-3xl border border-brand-gold/40 bg-gradient-to-br from-brand-gold/15 to-brand-card p-8 sm:p-12 text-center">
+                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-gold/10 border border-brand-gold/40 text-brand-gold text-xs font-bold uppercase tracking-wider"><i class="fa-solid fa-calendar-check"></i> Échange gratuit de 30 minutes</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-5 mb-3">Parlons de votre projet</h2>
+                <p class="text-gray-300 max-w-2xl mx-auto mb-7">Choisissez le jour et l'heure qui vous arrangent, tous les jours de 11h à 23h. Appel, WhatsApp ou visio, sans engagement.</p>
+                <a href="rendez-vous.html" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl text-base font-bold text-black gold-btn"><span>Réserver mon créneau</span><i class="fa-solid fa-arrow-right text-sm"></i></a>
+            </div>
+        </div>
+    </section>
+
     <section id="contact" class="py-24 relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid lg:grid-cols-12 gap-12 items-center">
@@ -1108,7 +1122,7 @@
         </div>
 
         <!-- Onglets de navigation CMS -->
-        <div class="grid grid-cols-6 border-b border-white/10 bg-black/40 text-[11px] font-bold">
+        <div class="grid grid-cols-7 border-b border-white/10 bg-black/40 text-[11px] font-bold">
             <button type="button" data-cms-tab="identite" class="cms-tab-btn py-3 text-brand-gold border-b-2 border-brand-gold transition-colors">
                 <i class="fa-solid fa-crown block mb-1"></i>Identité
             </button>
@@ -1127,6 +1141,9 @@
             </button>
             <button type="button" data-cms-tab="actu" class="cms-tab-btn py-3 text-gray-400 hover:text-white border-b-2 border-transparent transition-colors">
                 <i class="fa-solid fa-newspaper block mb-1"></i>Actu+
+            </button>
+            <button type="button" data-cms-tab="rdv" class="cms-tab-btn py-3 text-gray-400 hover:text-white border-b-2 border-transparent transition-colors">
+                <i class="fa-solid fa-calendar-check block mb-1"></i>RDV
             </button>
         </div>
 
@@ -1345,6 +1362,48 @@
                             <a id="actu-view" href="#" target="_blank" rel="noopener" class="hidden lead-btn"><i class="fa-solid fa-eye"></i> Voir</a>
                             <button type="button" id="actu-delete" class="hidden lead-btn del"><i class="fa-solid fa-trash"></i></button>
                         </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="cms-panel-rdv" class="cms-panel hidden space-y-4">
+                <div id="rdv-gate" class="hidden p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-200 leading-relaxed">
+                    <strong class="block text-white mb-1"><i class="fa-solid fa-lock mr-1.5"></i>Connexion requise</strong>
+                    <span id="rdv-gate-msg"></span>
+                    <button type="button" id="rdv-reconnect" class="mt-3 w-full py-2.5 px-4 rounded-xl font-bold text-black gold-btn text-xs">Se reconnecter</button>
+                </div>
+                <div id="rdv-app" class="hidden space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <span id="rdv-stats" class="font-bold text-white"></span>
+                        <div class="flex gap-1.5">
+                            <select id="rdv-filter" class="px-2 py-1.5 rounded-lg bg-black border border-white/15 text-white text-[11px]">
+                                <option value="upcoming">À venir</option>
+                                <option value="today">Aujourd'hui</option>
+                                <option value="past">Passés</option>
+                                <option value="cancelled">Annulés</option>
+                            </select>
+                            <button type="button" id="rdv-refresh" class="lead-btn" title="Actualiser"><i class="fa-solid fa-rotate"></i></button>
+                        </div>
+                    </div>
+                    <div id="rdv-error" class="min-h-[14px] text-red-300 text-[11px]"></div>
+                    <div id="rdv-list" class="space-y-2"></div>
+                    <div id="rdv-empty" class="hidden p-4 text-center text-gray-400 rounded-2xl bg-white/5 border border-white/10 leading-relaxed">
+                        <i class="fa-solid fa-calendar-check text-brand-gold text-xl block mb-2"></i>
+                        Aucun rendez-vous dans cette liste. Si vous venez d'installer le système, exécutez <code>supabase-rdv.sql</code> dans Supabase.
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-2">
+                        <div class="font-bold text-white text-sm"><i class="fa-brands fa-google mr-1.5 text-brand-gold"></i>Google Agenda</div>
+                        <p class="text-[11px] text-gray-400 leading-relaxed">Copiez le lien ci-dessous, puis dans Google Agenda : <strong>Autres agendas (+) → À partir de l'URL</strong>. Vos rendez-vous s'y ajoutent ensuite tout seuls.</p>
+                        <button type="button" id="rdv-feed" class="lead-btn"><i class="fa-solid fa-link"></i> Copier le lien du flux</button>
+                        <div id="rdv-feed-msg" class="min-h-[14px] text-[11px] text-gray-300 break-all"></div>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-2">
+                        <div class="font-bold text-white text-sm"><i class="fa-solid fa-ban mr-1.5 text-brand-gold"></i>Jours indisponibles</div>
+                        <div class="flex gap-2">
+                            <input type="date" id="rdv-block-day" class="flex-1 px-3 py-2 rounded-lg bg-black border border-white/15 text-white text-xs">
+                            <button type="button" id="rdv-block-add" class="lead-btn">Bloquer</button>
+                        </div>
+                        <div id="rdv-blocked" class="flex flex-wrap gap-1.5"></div>
                     </div>
                 </div>
             </div>
@@ -3147,6 +3206,125 @@
             $('actu-delete').addEventListener('click', remove);
             $('actu-reconnect').addEventListener('click', () => { if (typeof openCMSGate === 'function') openCMSGate(); });
             tab.addEventListener('click', () => { view(); if (A() && A().enabled() && A().hasSession()) load(); });
+            view();
+        })();
+
+        // ==================== RENDEZ-VOUS DANS LE CMS ====================
+        (function () {
+            const tab = document.querySelector('[data-cms-tab="rdv"]');
+            if (!tab || !document.getElementById('rdv-list')) return;
+            const $ = (id) => document.getElementById(id);
+            const A = () => window.mpAuth;
+            const TZ = 'Africa/Casablanca';
+            const MODES = { appel: 'Appel', whatsapp: 'WhatsApp', visio: 'Visio' };
+            const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+            const fmt = (iso) => new Intl.DateTimeFormat('fr-FR', { timeZone: TZ, weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
+            const waNum = (p) => { let d = String(p || '').replace(/[^0-9]/g, ''); if (d.startsWith('00')) d = d.slice(2); else if (d.startsWith('0')) d = '212' + d.slice(1); return d; };
+            const enc = encodeURIComponent;
+            const dayKey = (d) => new Intl.DateTimeFormat('en-CA', { timeZone: TZ }).format(d);
+            let rows = [];
+
+            function view() {
+                const ok = !!(A() && A().enabled());
+                const sess = ok && A().hasSession();
+                $('rdv-gate').classList.toggle('hidden', sess);
+                $('rdv-app').classList.toggle('hidden', !sess);
+                $('rdv-gate-msg').textContent = !ok ? 'Reliez Supabase puis exécutez supabase-rdv.sql pour gérer vos rendez-vous ici.' : 'Votre session a expiré, ou vous êtes entré avec le mot de passe de secours. Reconnectez-vous pour gérer vos rendez-vous.';
+                $('rdv-reconnect').classList.toggle('hidden', !ok);
+            }
+
+            async function load() {
+                $('rdv-error').textContent = '';
+                const f = $('rdv-filter').value;
+                const now = new Date();
+                let q = 'rendezvous?select=*&limit=200&order=slot_start.' + (f === 'past' ? 'desc' : 'asc');
+                if (f === 'upcoming') q += '&status=eq.' + enc('confirmé') + '&slot_start=gte.' + enc(new Date(now.getTime() - 30 * 60000).toISOString());
+                else if (f === 'today') { const k = dayKey(now); q += '&status=neq.' + enc('annulé') + '&slot_start=gte.' + enc(new Date(k + 'T00:00:00Z').toISOString()) + '&slot_start=lt.' + enc(new Date(new Date(k + 'T00:00:00Z').getTime() + 86400000).toISOString()); }
+                else if (f === 'past') q += '&status=neq.' + enc('annulé') + '&slot_start=lt.' + enc(now.toISOString());
+                else q += '&status=eq.' + enc('annulé');
+                try {
+                    const res = await A().api(q);
+                    rows = await res.json();
+                    if (f === 'today') { const k = dayKey(now); rows = rows.filter(r => dayKey(new Date(r.slot_start)) === k); }
+                    render();
+                } catch (e) { $('rdv-error').textContent = e.message; }
+            }
+
+            async function setStatus(r, status) {
+                try {
+                    await A().api('rendezvous?id=eq.' + enc(r.id), { method: 'PATCH', headers: { 'Prefer': 'return=minimal' }, body: JSON.stringify({ status: status }) });
+                    if (status === 'annulé' && /^https?:$/.test(location.protocol)) {
+                        try { const tk = await A().token(); fetch('/api/rdv-sync', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tk }, body: JSON.stringify({ id: r.id, action: 'cancel' }) }).catch(() => {}); } catch (e) {}
+                    }
+                    showCMSToast(status === 'annulé' ? 'Rendez-vous annulé' : 'Rendez-vous terminé');
+                    load();
+                } catch (e) { $('rdv-error').textContent = e.message; }
+            }
+
+            function render() {
+                const list = $('rdv-list');
+                list.textContent = '';
+                rows.forEach(r => {
+                    const card = el('div', 'lead-card');
+                    const top = el('div'); top.style.cssText = 'display:flex;justify-content:space-between;gap:8px;align-items:flex-start';
+                    const d = el('div', 'lead-name', fmt(r.slot_start));
+                    d.style.textTransform = 'capitalize';
+                    top.appendChild(d);
+                    const badge = el('span', 'lead-source', (MODES[r.mode] || r.mode) + (r.status !== 'confirmé' ? ' • ' + r.status : ''));
+                    top.appendChild(badge);
+                    card.appendChild(top);
+                    card.appendChild(el('div', 'lead-meta', r.name + ' • ' + r.phone + (r.email ? ' • ' + r.email : '')));
+                    if (r.project) { const p = el('div', 'lead-meta', r.project.length > 180 ? r.project.slice(0, 180) + '…' : r.project); p.style.marginTop = '4px'; card.appendChild(p); }
+                    const row = el('div'); row.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;margin-top:8px';
+                    const wa = el('a', 'lead-btn wa', 'WhatsApp'); wa.href = 'https://wa.me/' + waNum(r.phone) + '?text=' + enc('Bonjour ' + r.name.split(' ')[0] + ', c’est Marketing+ concernant notre rendez-vous du ' + fmt(r.slot_start) + '.'); wa.target = '_blank'; wa.rel = 'noopener';
+                    const tel = el('a', 'lead-btn', 'Appeler'); tel.href = 'tel:' + String(r.phone).replace(/[^0-9+]/g, '');
+                    row.appendChild(wa); row.appendChild(tel);
+                    if (r.status === 'confirmé') {
+                        const done = el('button', 'lead-btn', 'Terminé'); done.type = 'button'; done.addEventListener('click', () => setStatus(r, 'terminé'));
+                        const cancel = el('button', 'lead-btn del', 'Annuler'); cancel.type = 'button'; cancel.addEventListener('click', () => { if (confirm('Annuler ce rendez-vous ? Le créneau sera de nouveau libre.')) setStatus(r, 'annulé'); });
+                        row.appendChild(done); row.appendChild(cancel);
+                    }
+                    card.appendChild(row);
+                    list.appendChild(card);
+                });
+                $('rdv-stats').textContent = rows.length + ' rendez-vous';
+                $('rdv-empty').classList.toggle('hidden', rows.length > 0);
+            }
+
+            async function feed() {
+                const m = $('rdv-feed-msg'); m.textContent = '';
+                try {
+                    const res = await A().api('rdv_settings?select=value&key=eq.ics_token');
+                    const r = await res.json();
+                    if (!r[0]) throw new Error('Jeton introuvable : exécutez supabase-rdv.sql.');
+                    const url = new URL('/api/agenda?k=' + r[0].value, location.href).href;
+                    try { await navigator.clipboard.writeText(url); m.textContent = 'Lien copié. Collez-le dans Google Agenda.'; } catch (e) { m.textContent = url; }
+                } catch (e) { m.textContent = e.message; }
+            }
+
+            async function loadBlocked() {
+                const box = $('rdv-blocked'); box.textContent = '';
+                try {
+                    const res = await A().api('rdv_blocked_days?select=day&order=day.asc&day=gte.' + dayKey(new Date()));
+                    (await res.json()).forEach(b => {
+                        const chip = el('button', 'lead-btn', b.day + '  ×'); chip.type = 'button'; chip.title = 'Rendre ce jour de nouveau disponible';
+                        chip.addEventListener('click', async () => { try { await A().api('rdv_blocked_days?day=eq.' + enc(b.day), { method: 'DELETE', headers: { 'Prefer': 'return=minimal' } }); loadBlocked(); } catch (e) { $('rdv-error').textContent = e.message; } });
+                        box.appendChild(chip);
+                    });
+                } catch (e) {}
+            }
+            async function addBlocked() {
+                const v = $('rdv-block-day').value; if (!v) return;
+                try { await A().api('rdv_blocked_days', { method: 'POST', headers: { 'Prefer': 'resolution=ignore-duplicates,return=minimal' }, body: JSON.stringify({ day: v }) }); $('rdv-block-day').value = ''; showCMSToast('Jour bloqué'); loadBlocked(); }
+                catch (e) { $('rdv-error').textContent = e.message; }
+            }
+
+            $('rdv-filter').addEventListener('change', load);
+            $('rdv-refresh').addEventListener('click', load);
+            $('rdv-feed').addEventListener('click', feed);
+            $('rdv-block-add').addEventListener('click', addBlocked);
+            $('rdv-reconnect').addEventListener('click', () => { if (typeof openCMSGate === 'function') openCMSGate(); });
+            tab.addEventListener('click', () => { view(); if (A() && A().enabled() && A().hasSession()) { load(); loadBlocked(); } });
             view();
         })();
 
