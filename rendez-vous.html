@@ -153,21 +153,21 @@ html.mp-first #mp-splash,html.mp-nav #mp-splash,html.mp-leaving #mp-splash{displ
 #mp-splash .mp-logo{position:relative;height:92px;width:auto;display:block;opacity:0;transform:scale(.7)}
 #mp-splash .mp-shine{position:absolute;height:92px;width:103px;-webkit-mask:var(--l) center/contain no-repeat;mask:var(--l) center/contain no-repeat;background:linear-gradient(105deg,transparent 35%,rgba(255,236,170,.95) 50%,transparent 65%) -150% 0/250% 100% no-repeat;opacity:0}
 /* Première visite ~0,7 s : anneau doré qui se dessine, logo qui jaillit, éclat, puis l'écran se referme en iris */
-html.mp-first #mp-splash{animation:mpIris .15s cubic-bezier(.7,0,.3,1) .22s forwards}
-html.mp-first #mp-splash .mp-orb{animation:mpOrb .36s cubic-bezier(.22,.8,.3,1) forwards}
-html.mp-first #mp-splash .mp-rip{animation:mpRip .36s cubic-bezier(.15,.7,.3,1) forwards}
-html.mp-first #mp-splash .mp-r2{animation-delay:.07s}
-html.mp-first #mp-splash .mp-logo{animation:mpPop .2s cubic-bezier(.2,1.3,.4,1) .01s forwards}
-html.mp-first #mp-splash .mp-glow{animation:mpGlow .3s ease-out forwards}
-html.mp-first #mp-splash .mp-shine{animation:mpShine .2s ease-in-out .08s forwards}
+html.mp-first #mp-splash{animation:mpIris .1s cubic-bezier(.7,0,.3,1) .13s forwards}
+html.mp-first #mp-splash .mp-orb{animation:mpOrb .22s cubic-bezier(.22,.8,.3,1) forwards}
+html.mp-first #mp-splash .mp-rip{animation:mpRip .22s cubic-bezier(.15,.7,.3,1) forwards}
+html.mp-first #mp-splash .mp-r2{animation-delay:.04s}
+html.mp-first #mp-splash .mp-logo{animation:mpPop .12s cubic-bezier(.2,1.3,.4,1) forwards}
+html.mp-first #mp-splash .mp-glow{animation:mpGlow .2s ease-out forwards}
+html.mp-first #mp-splash .mp-shine{animation:mpShine .12s ease-in-out .04s forwards}
 /* Changement de page ~0,35 s */
-html.mp-nav #mp-splash{animation:mpIris .12s cubic-bezier(.7,0,.3,1) .07s forwards}
+html.mp-nav #mp-splash{animation:mpIris .08s cubic-bezier(.7,0,.3,1) .03s forwards}
 html.mp-nav #mp-splash .mp-orb{opacity:.4;transform:scale(1);animation:mpSpin .6s linear}
-html.mp-nav #mp-splash .mp-rip{animation:mpRip .18s ease-out forwards}
-html.mp-nav #mp-splash .mp-logo{opacity:1;transform:none;animation:mpBeat .14s ease-out}
+html.mp-nav #mp-splash .mp-rip{animation:mpRip .12s ease-out forwards}
+html.mp-nav #mp-splash .mp-logo{opacity:1;transform:none;animation:mpBeat .1s ease-out}
 html.mp-nav #mp-splash .mp-glow{opacity:1}
 /* Départ : l'iris s'ouvre depuis le centre et recouvre la page */
-html.mp-leaving #mp-splash{animation:mpOpen .1s cubic-bezier(.3,0,.3,1) both}
+html.mp-leaving #mp-splash{animation:mpOpen .07s cubic-bezier(.3,0,.3,1) both}
 html.mp-leaving #mp-splash .mp-logo{opacity:1;transform:none}
 html.mp-leaving #mp-splash .mp-glow{opacity:1}
 html.mp-leaving #mp-splash .mp-orb{opacity:.4;transform:scale(1)}
@@ -208,7 +208,7 @@ html.mp-done #mp-splash{display:none!important}
     e.preventDefault();
     try { sessionStorage.setItem('mp_nav', '1'); } catch (x) {}
     d.classList.remove('mp-done', 'mp-first', 'mp-nav'); d.classList.add('mp-leaving');
-    setTimeout(function () { location.href = u.href; }, 90);
+    setTimeout(function () { location.href = u.href; }, 60);
     setTimeout(function () { d.classList.remove('mp-leaving'); d.classList.add('mp-done'); }, 2500);
   }, false);
   window.addEventListener('pageshow', function (ev) { if (ev.persisted) { d.classList.remove('mp-leaving', 'mp-nav', 'mp-first'); d.classList.add('mp-done'); } });
