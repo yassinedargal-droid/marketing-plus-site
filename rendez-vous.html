@@ -1,12 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MJ46ZRDN"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prendre rendez-vous | Échange gratuit sur votre projet – Marketing+</title>
@@ -194,6 +188,7 @@ html.mp-done #mp-splash{display:none!important}
   window.addEventListener('pageshow', function (ev) { if (ev.persisted) { d.classList.remove('mp-leaving', 'mp-nav', 'mp-first'); d.classList.add('mp-done'); } });
 })();
 </script>
+<script defer src="/mp-track.js"></script>
 </head>
 <body>
 <div id="mp-splash" aria-hidden="true"><i></i></div>
@@ -470,7 +465,9 @@ function success(b) {
   });
   $('again').addEventListener('click', function () { location.reload(); });
   // Ajout automatique au Google Agenda de l'agence (si la synchro est activée côté serveur ; sans effet sinon)
+  try { if (window.mpTrack) window.mpTrack('rdv'); } catch (e) {}
   if (/^https?:$/.test(location.protocol)) { try { fetch('/api/rdv-sync', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: b.id }) }).catch(function () {}); } catch (e) {} }
+  if (/^https?:$/.test(location.protocol)) { try { fetch('/api/rdv-notify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: b.id }) }).catch(function () {}); } catch (e) {} }
 }
 
 // ---- Démarrage ----
