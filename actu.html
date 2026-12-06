@@ -145,6 +145,19 @@ footer a.gold-btn,footer a.gold-btn:hover{color:#000}
 .copy{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.08);color:var(--mut);font-size:12.5px;text-align:center}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.card{opacity:1;transform:none;animation:none}.hero h1 span{animation:none}html{scroll-behavior:auto}}
+
+/* Squelette de chargement (remplace le texte « Chargement… ») */
+.sk{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--border)}
+.sk::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,rgba(201,144,26,.14),transparent);animation:skm 1.3s ease-in-out infinite}
+@keyframes skm{to{transform:translateX(100%)}}
+.skh{padding:64px 0 28px;text-align:center}
+.skh .sk{border-radius:999px;margin:0 auto 16px}
+.skg{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:22px;padding:24px 0 60px}
+.skc{border-radius:20px;overflow:hidden}
+.skc .im{height:170px;background:#1b1b21}
+.skc .ln{height:12px;border-radius:8px;margin:14px 18px 0;background:#202027}
+.skc .ln.s{width:45%}.skc .ln.l{height:16px;width:80%}.skc .ln:last-child{margin-bottom:20px}
+@media (prefers-reduced-motion:reduce){.sk::after{animation:none}}
 </style>
 <style id="mp-splash-css">
 #mp-splash{display:none;position:fixed;left:0;top:0;right:0;height:3px;z-index:2147483000;pointer-events:none;overflow:hidden}
@@ -491,8 +504,29 @@ burger.addEventListener('click', function () { var o = mm.classList.toggle('open
 mm.addEventListener('click', function (e) { if (e.target.closest('a')) { mm.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); } });
 $('#yr').textContent = new Date().getFullYear();
 
-app.innerHTML = '<div class="wrap" style="padding:140px 0;text-align:center;color:var(--mut)">Chargement…</div>';
-loadList().then(route);
+function skeleton() {
+  var c = '<div class="skc sk"><div class="im"></div><div class="ln s"></div><div class="ln l"></div><div class="ln"></div><div class="ln"></div></div>';
+  return '<div class="wrap" aria-busy="true" aria-label="Chargement des articles"><div class="skh"><div class="sk" style="width:150px;height:26px"></div><div class="sk" style="width:min(260px,70%);height:54px;border-radius:16px"></div></div>' +
+    '<div class="skg">' + c + c + c + '</div></div>';
+}
+// Affichage instantané : dernier contenu connu (cache) ou squelette animé, puis mise à jour silencieuse
+var CK = 'mp_actu_list', cached = null;
+try { cached = JSON.parse(localStorage.getItem(CK) || 'null'); } catch (er) {}
+var firstView = !new URLSearchParams(location.search).get('a');
+if (cached && cached.length && firstView) {
+  state.all = cached; listView();
+  loadList().then(function () {
+    if (!state.demo) { try { localStorage.setItem(CK, JSON.stringify(state.all)); } catch (er) {} }
+    var typing = document.activeElement && document.activeElement.id === 'q';
+    if (!typing && document.body.getAttribute('data-view') === 'list' && JSON.stringify(cached) !== JSON.stringify(state.all)) renderList();
+  });
+} else {
+  app.innerHTML = skeleton();
+  loadList().then(function () {
+    if (!state.demo) { try { localStorage.setItem(CK, JSON.stringify(state.all)); } catch (er) {} }
+    route();
+  });
+}
 })();
 </script>
 </body>
