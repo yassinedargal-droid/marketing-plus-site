@@ -3094,7 +3094,7 @@ Créatives publicitaires sur-mesure</textarea>
                     try { const d = await res.json(); detail = String(d.message || ''); } catch (e) {}
                     if (res.status === 409 || /duplicate/i.test(detail)) throw new Error('Ce lien (slug) existe déjà : choisissez-en un autre.');
                     if (res.status === 404 || /does not exist|schema cache/i.test(detail)) throw new Error('Table introuvable : exécutez le fichier SQL correspondant dans Supabase.');
-                    throw new Error('Erreur Supabase (' + res.status + ').');
+                    throw new Error('Erreur Supabase (' + res.status + ')' + (detail ? ' : ' + detail : '') + '.');
                 }
                 return res;
             }
@@ -4052,11 +4052,11 @@ Créatives publicitaires sur-mesure</textarea>
             (async function () {
                 if (!SUPABASE_URL || !SUPABASE_ANON_KEY) return;
                 try {
-                    const r = await fetch(base() + '/rest/v1/site_settings?select=value&key=eq.site_contact', { headers: { apikey: SUPABASE_ANON_KEY }, cache: 'no-store' });
+                    const r = await fetch(base() + '/rest/v1/site_contact?select=data&id=eq.1', { headers: { apikey: SUPABASE_ANON_KEY }, cache: 'no-store' });
                     if (!r.ok) return;
                     const rows = await r.json();
                     if (!rows.length) return;
-                    let v = rows[0].value; if (typeof v === 'string') v = JSON.parse(v);
+                    let v = rows[0].data; if (typeof v === 'string') v = JSON.parse(v);
                     apply(v);
                     try { localStorage.setItem(CACHE, JSON.stringify(v)); } catch (e) {}
                 } catch (e) { console.warn('Coordonnées en ligne indisponibles', e); }
@@ -4075,8 +4075,8 @@ Créatives publicitaires sur-mesure</textarea>
                 const val = {}; KEYS.forEach(k => { val[k] = String(cmsState[k] || '').trim(); });
                 btn.disabled = true; say('Publication…');
                 try {
-                    await A.api('site_settings?on_conflict=key', { method: 'POST', headers: { 'Prefer': 'resolution=merge-duplicates,return=minimal' },
-                        body: JSON.stringify([{ key: 'site_contact', value: JSON.stringify(val), updated_at: new Date().toISOString() }]) });
+                    await A.api('site_contact?on_conflict=id', { method: 'POST', headers: { 'Prefer': 'resolution=merge-duplicates,return=minimal' },
+                        body: JSON.stringify([{ id: 1, data: val, updated_at: new Date().toISOString() }]) });
                     try { localStorage.setItem(CACHE, JSON.stringify(val)); } catch (e) {}
                     saveCMSLocal(false); populateCMSInputs(); applyCMSToDOM();
                     say('Publié ✓ Visible sur tous les appareils (rechargez la page sur le téléphone).');
