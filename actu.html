@@ -1700,14 +1700,6 @@ Créatives publicitaires sur-mesure</textarea>
                     <input type="url" data-cms-field="tiktokUrl" placeholder="Lien TikTok (https://...)" class="cms-input w-full px-3 py-2 rounded-xl bg-black border border-white/15 text-white">
                     <input type="url" data-cms-field="linkedinUrl" placeholder="Lien LinkedIn (https://...)" class="cms-input w-full px-3 py-2 rounded-xl bg-black border border-white/15 text-white">
                 </div>
-
-                <div class="pt-3 border-t border-white/10 space-y-2">
-                    <button type="button" id="contact-publish-btn" class="w-full py-3 px-4 rounded-xl font-bold text-black gold-btn text-xs flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-cloud-arrow-up"></i>
-                        <span>Publier sur tous les appareils</span>
-                    </button>
-                    <p id="contact-publish-msg" class="text-[10px] text-gray-400 leading-relaxed">WhatsApp, téléphone, email, horaires et réseaux sociaux : en ligne tout de suite sur tous les appareils, sans renvoyer le fichier sur GitHub.</p>
-                </div>
             </div>
         </div>
 
@@ -4032,59 +4024,6 @@ Créatives publicitaires sur-mesure</textarea>
         populateCMSInputs();
         applyCMSToDOM();
         renderSector('parapharmacie');
-
-        // ==================== COORDONNÉES SYNCHRONISÉES (Supabase > site_settings > site_contact) ====================
-        // Sans cela, le CMS n'enregistre que dans le navigateur du PC : les autres appareils gardent l'ancien numéro.
-        (function () {
-            const KEYS = ['whatsappNumber', 'phoneDisplay', 'emailDisplay', 'hoursDisplay', 'instagramUrl', 'facebookUrl', 'tiktokUrl', 'linkedinUrl'];
-            const CACHE = 'mp_contact_remote';
-            const base = () => String(SUPABASE_URL || '').replace(/\/+$/, '');
-            function apply(obj) {
-                if (!obj || typeof obj !== 'object') return false;
-                let changed = false;
-                KEYS.forEach(k => { if (typeof obj[k] === 'string' && cmsState[k] !== obj[k]) { cmsState[k] = obj[k]; changed = true; } });
-                if (changed) { try { populateCMSInputs(); } catch (e) {} applyCMSToDOM(); }
-                return changed;
-            }
-            // 1) affichage immédiat avec la dernière valeur connue sur cet appareil
-            try { apply(JSON.parse(localStorage.getItem(CACHE) || 'null')); } catch (e) {}
-            // 2) valeur réelle en ligne
-            (async function () {
-                if (!SUPABASE_URL || !SUPABASE_ANON_KEY) return;
-                try {
-                    const r = await fetch(base() + '/rest/v1/site_settings?select=value&key=eq.site_contact', { headers: { apikey: SUPABASE_ANON_KEY }, cache: 'no-store' });
-                    if (!r.ok) return;
-                    const rows = await r.json();
-                    if (!rows.length) return;
-                    let v = rows[0].value; if (typeof v === 'string') v = JSON.parse(v);
-                    apply(v);
-                    try { localStorage.setItem(CACHE, JSON.stringify(v)); } catch (e) {}
-                } catch (e) { console.warn('Coordonnées en ligne indisponibles', e); }
-            })();
-            // 3) bouton de publication (CMS)
-            const btn = document.getElementById('contact-publish-btn'), msg = document.getElementById('contact-publish-msg');
-            if (!btn) return;
-            const say = (t, bad) => { msg.textContent = t; msg.style.color = bad ? '#fca5a5' : '#6ee7b7'; };
-            btn.addEventListener('click', async () => {
-                const A = window.mpAuth;
-                if (!A || !A.enabled()) { say("Supabase n'est pas relié.", true); return; }
-                if (!A.hasSession()) { say('Reconnectez-vous avec le mot de passe du CMS (pas le mot de passe de secours), puis réessayez.', true); if (typeof openCMSGate === 'function') openCMSGate(); return; }
-                const wa = String(cmsState.whatsappNumber || '').replace(/\D/g, '');
-                if (wa.length < 9) { say('Numéro WhatsApp invalide (format international sans +, ex : 212708106522).', true); return; }
-                cmsState.whatsappNumber = wa;
-                const val = {}; KEYS.forEach(k => { val[k] = String(cmsState[k] || '').trim(); });
-                btn.disabled = true; say('Publication…');
-                try {
-                    await A.api('site_settings?on_conflict=key', { method: 'POST', headers: { 'Prefer': 'resolution=merge-duplicates,return=minimal' },
-                        body: JSON.stringify([{ key: 'site_contact', value: JSON.stringify(val), updated_at: new Date().toISOString() }]) });
-                    try { localStorage.setItem(CACHE, JSON.stringify(val)); } catch (e) {}
-                    saveCMSLocal(false); populateCMSInputs(); applyCMSToDOM();
-                    say('Publié ✓ Visible sur tous les appareils (rechargez la page sur le téléphone).');
-                    showCMSToast('Coordonnées publiées sur tous les appareils !');
-                } catch (e) { say('Échec : ' + e.message, true); }
-                btn.disabled = false;
-            });
-        })();
     </script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;1254786e23bb4efaaa4e78c50d0ebbad&quot;,&quot;r&quot;:1,&quot;spa&quot;:2}" crossorigin="anonymous"></script>
 
