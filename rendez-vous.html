@@ -306,7 +306,19 @@ html.mp-done #mp-splash{display:none!important}
 // ---- Configuration ----
 var SUPABASE_URL = 'https://cnovkkilcvobthwjjkvr.supabase.co';
 var SUPABASE_ANON_KEY = 'sb_publishable_FmH6WZl2WnBiC3KFizbfxw_5V2_yka1'; // clé publique par conception
-var AGENCY_WHATSAPP = '212600000000'; // ← remplacez par votre numéro WhatsApp, au format international sans « + » (ex : 212612345678)
+var AGENCY_WHATSAPP = '212708106522'; // valeur de secours ; le numéro réel vient du CMS (bouton « Publier sur tous les appareils »)
+(function () {
+  try { var c = JSON.parse(localStorage.getItem('mp_contact_remote') || 'null'); if (c && /^\d{9,15}$/.test(c.whatsappNumber || '')) AGENCY_WHATSAPP = c.whatsappNumber; } catch (e) {}
+  try {
+    fetch(SUPABASE_URL.replace(/\/+$/, '') + '/rest/v1/site_contact?select=data&id=eq.1', { headers: { apikey: SUPABASE_ANON_KEY }, cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (rows) {
+        var d = rows[0] && rows[0].data; if (typeof d === 'string') d = JSON.parse(d);
+        var n = d && String(d.whatsappNumber || '').replace(/\D/g, '');
+        if (n && n.length >= 9) { AGENCY_WHATSAPP = n; try { localStorage.setItem('mp_contact_remote', JSON.stringify(d)); } catch (e) {} }
+      }).catch(function () {});
+  } catch (e) {}
+})();
 var TZ = 'Africa/Casablanca';
 var MAX_DAYS = 60;
 
