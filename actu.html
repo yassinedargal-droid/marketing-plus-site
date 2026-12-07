@@ -418,6 +418,7 @@ function listView(push) {
   document.body.setAttribute('data-view', 'list');
   progress.style.transform = 'scaleX(0)';
   renderList();
+  trackView('ACTU+');
   if (!state.demo) { var idle = window.requestIdleCallback || function (f) { setTimeout(f, 600); }; idle(function () { state.all.slice(0, 4).forEach(function (a, i) { setTimeout(function () { prefetch(a.slug); }, i * 250); }); }); }
   var url = absUrl();
   seo({
@@ -438,6 +439,11 @@ function related(cur) {
 }
 function relHtml(rel) {
   return rel.length ? '<section class="rel" aria-labelledby="rel-t"><h2 id="rel-t">À lire aussi</h2><div class="grid">' + rel.map(function (r, i) { return cardHtml(r, i, false); }).join('') + '</div></section>' : '';
+}
+var trackFirst = false;
+function trackView(title) {
+  if (!trackFirst) { trackFirst = true; return; } // 1re vue : déjà comptée par le chargement de la page
+  try { if (window.mpTrack) window.mpTrack('view', { page_title: title, page_location: location.href }); } catch (e) {}
 }
 function articleView(a) {
   state.cur = a;
@@ -470,6 +476,7 @@ function articleView(a) {
     articleSection: a.category || undefined, wordCount: String(a.content).trim().split(/\s+/).length
   };
   if (a.cover_url) node.image = a.cover_url;
+  trackView(a.title + ' | ACTU+');
   seo({
     title: a.title + ' | ACTU+ ' + SITE, desc: desc, url: url, image: a.cover_url || '', type: 'article',
     ld: { '@context': 'https://schema.org', '@graph': [node, { '@type': 'BreadcrumbList', itemListElement: [
