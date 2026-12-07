@@ -1848,7 +1848,7 @@ Créatives publicitaires sur-mesure</textarea>
                         user_agent: String(navigator.userAgent).slice(0, 200)
                     }))
                 });
-                if (res.ok && window.mpTrack) window.mpTrack('lead');
+                if (res.ok && window.mpTrack) window.mpTrack('lead', { lead_source: String(lead.source || 'site') });
                 return { ok: res.ok, status: res.status };
             } catch (err) {
                 console.warn('Supabase indisponible', err);
@@ -1898,6 +1898,8 @@ Créatives publicitaires sur-mesure</textarea>
 
         function openWhatsAppQuick(message) {
             const url = `https://wa.me/${AGENCY_WHATSAPP}?text=${encodeURIComponent(message)}`;
+            // Ces boutons ouvrent WhatsApp par script (pas un lien <a>) : on déclare le contact ici
+            try { if (window.mpTrack) window.mpTrack('contact', { method: 'whatsapp' }); } catch (e) {}
             window.open(url, '_blank', 'noopener,noreferrer');
         }
 
