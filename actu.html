@@ -158,6 +158,10 @@ footer a.gold-btn,footer a.gold-btn:hover{color:#000}
 .skc .ln{height:12px;border-radius:8px;margin:14px 18px 0;background:#202027}
 .skc .ln.s{width:45%}.skc .ln.l{height:16px;width:80%}.skc .ln:last-child{margin-bottom:20px}
 @media (prefers-reduced-motion:reduce){.sk::after{animation:none}}
+
+.vin{animation:vin .35s ease both}
+@keyframes vin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.vin{animation:none}}
 </style>
 <style id="mp-splash-css">
 #mp-splash{display:none;position:fixed;left:0;top:0;right:0;height:3px;z-index:2147483000;pointer-events:none;overflow:hidden}
@@ -192,7 +196,7 @@ html.mp-done #mp-splash{display:none!important}
   document.addEventListener('click', function (e) {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var a = e.target.closest ? e.target.closest('a[href]') : null;
-    if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
+    if (!a || a.target === '_blank' || a.hasAttribute('download') || a.hasAttribute('data-art') || a.hasAttribute('data-home')) return; // liens internes ACTU+ : gérés sans rechargement
     var u; try { u = new URL(a.href, location.href); } catch (x) { return; }
     if (u.origin !== location.origin || (u.protocol !== 'http:' && u.protocol !== 'https:' && u.protocol !== 'file:')) return;
     if (u.pathname === location.pathname && u.search === location.search) return; // même page (ancre) : pas d'écran
@@ -354,7 +358,21 @@ function loadList() {
     .then(function (rows) { state.all = rows; })
     .catch(function () { state.demo = true; state.all = DEMO; });
 }
+var artCache = {}, artPending = {};
 function loadOne(slug) {
+  if (artCache[slug]) return Promise.resolve(artCache[slug]);
+  if (artPending[slug]) return artPending[slug];
+  try { var ss = JSON.parse(sessionStorage.getItem('mp_a_' + slug) || 'null'); if (ss) { artCache[slug] = ss; return Promise.resolve(ss); } } catch (er) {}
+  var pr = loadOneRaw(slug).then(function (a) {
+    delete artPending[slug];
+    if (a) { artCache[slug] = a; try { sessionStorage.setItem('mp_a_' + slug, JSON.stringify(a)); } catch (er) {} }
+    return a;
+  });
+  artPending[slug] = pr;
+  return pr;
+}
+function prefetch(slug) { if (slug && !artCache[slug] && !artPending[slug]) loadOne(slug); }
+function loadOneRaw(slug) {
   if (state.demo) { return Promise.resolve(DEMO.filter(function (a) { return a.slug === slug; })[0] || null); }
   return sb(TABLE + '?select=*&status=eq.' + encodeURIComponent('publié') + '&slug=eq.' + encodeURIComponent(slug) + '&limit=1')
     .then(function (rows) { return rows[0] || null; }).catch(function () { return null; });
@@ -400,6 +418,7 @@ function listView(push) {
   document.body.setAttribute('data-view', 'list');
   progress.style.transform = 'scaleX(0)';
   renderList();
+  if (!state.demo) { var idle = window.requestIdleCallback || function (f) { setTimeout(f, 600); }; idle(function () { state.all.slice(0, 4).forEach(function (a, i) { setTimeout(function () { prefetch(a.slug); }, i * 250); }); }); }
   var url = absUrl();
   seo({
     title: 'ACTU+ | Actualités et conseils marketing digital au Maroc – ' + SITE,
@@ -441,6 +460,8 @@ function articleView(a) {
     relHtml(rel) +
     '</div>';
   window.scrollTo(0, 0);
+  progress.style.transition = ''; progress.style.transform = 'scaleX(0)';
+  app.classList.remove('vin'); void app.offsetWidth; app.classList.add('vin');
   var desc = (a.excerpt || String(a.content).replace(/[#*>\[\]\(\)`_-]/g, ' ').replace(/\s+/g, ' ').trim()).slice(0, 158);
   var node = {
     '@type': 'BlogPosting', headline: a.title, description: desc, inLanguage: 'fr', url: url, mainEntityOfPage: url,
@@ -471,7 +492,8 @@ function notFound() {
 function route() {
   var slug = new URLSearchParams(location.search).get('a');
   if (!slug) { listView(); return; }
-  if (document.body.getAttribute('data-view') !== 'article') { app.innerHTML = artSkeleton(); window.scrollTo(0, 0); }
+  var hit = !!artCache[slug];
+  if (!hit) { progress.style.transition = 'transform 1.2s cubic-bezier(.1,.7,.2,1)'; progress.style.transform = 'scaleX(.7)'; }
   loadOne(slug).then(function (a) { if (a) articleView(a); else notFound(); });
 }
 function updateProgress() {
@@ -485,6 +507,10 @@ window.addEventListener('scroll', updateProgress, { passive: true });
 window.addEventListener('resize', updateProgress);
 
 // ---- Événements ----
+function pf(e) { var a = e.target.closest ? e.target.closest('a[data-art]') : null; if (a) { var m = /[?&]a=([^&]+)/.exec(a.getAttribute('href') || ''); if (m) prefetch(decodeURIComponent(m[1])); } }
+document.addEventListener('pointerover', pf, { passive: true });
+document.addEventListener('touchstart', pf, { passive: true });
+document.addEventListener('focusin', pf);
 document.addEventListener('click', function (e) {
   var a = e.target.closest ? e.target.closest('a[data-art], a[data-home]') : null;
   if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
@@ -528,11 +554,12 @@ if (!SUPABASE_URL || !SUPABASE_ANON_KEY) { state.demo = true; }
 function saveList() { if (!state.demo) { try { localStorage.setItem(CK, JSON.stringify(state.all)); } catch (er) {} } }
 if (startSlug) {
   // Ouverture directe d'un article : on le charge EN PARALLÈLE de la liste (sans attendre celle-ci)
-  app.innerHTML = artSkeleton();
+  var shown = false;
+  setTimeout(function () { if (!shown) app.innerHTML = artSkeleton(); }, 450);
   if (cached && cached.length) state.all = cached;
   var pList = loadList();
   var pOne = state.demo ? pList.then(function () { return loadOne(startSlug); }) : loadOne(startSlug);
-  pOne.then(function (a) { if (a) articleView(a); else notFound(); });
+  pOne.then(function (a) { shown = true; if (a) articleView(a); else notFound(); });
   pList.then(function () {
     saveList();
     var w = document.querySelector('.wrap'), cur = state.cur;
