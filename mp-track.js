@@ -36,19 +36,14 @@
     lead: ['generate_lead', 'Lead'],
     rdv: ['schedule_appointment', 'Schedule'],
     contact: ['contact', 'Contact'],
-    view: ['page_view', 'PageView']   // changement de page sans rechargement (ACTU+)
+    view: ['view', 'ViewContent']
   };
-  var lastSent = {};
   function send(name, params) {
-    // Anti-doublon : le même événement n'est pas envoyé deux fois en moins de 2 s (ex. clic + ouverture WhatsApp)
-    var key = name + '|' + JSON.stringify(params || {}), now = Date.now();
-    if (lastSent[key] && now - lastSent[key] < 2000) return;
-    lastSent[key] = now;
     var m = MAP[name] || [name, null];
     if (window.gtag && cfg.ga4) window.gtag('event', m[0], params || {});
     if (window.fbq && cfg.pixel && m[1]) window.fbq('track', m[1], params || {});
   }
-  // API publique : mpTrack('lead' | 'rdv' | 'contact' | 'view', { ...paramètres })
+  // API publique : mpTrack('lead' | 'rdv' | 'contact')
   window.mpTrack = function (name, params) { if (ls.get(CONSENT) !== 'yes') return; if (!loaded) queue.push([name, params]); else send(name, params); };
 
   function banner() {
@@ -74,7 +69,7 @@
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('a[href]') : null; if (!a) return;
     var h = a.getAttribute('href') || '';
-    if (/wa\.me|whatsapp\.com|^tel:|^mailto:/i.test(h)) window.mpTrack('contact', { method: /^tel:/i.test(h) ? 'phone' : /^mailto:/i.test(h) ? 'email' : 'whatsapp' });
+    if (/wa\.me|whatsapp\.com|^tel:/i.test(h)) window.mpTrack('contact', { method: /^tel:/i.test(h) ? 'phone' : 'whatsapp' });
   }, true);
 
   function init() {
