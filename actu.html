@@ -417,7 +417,11 @@ function related(cur) {
   var same = pool.filter(function (a) { return a.category && a.category === cur.category; });
   return same.concat(pool.filter(function (a) { return same.indexOf(a) === -1; })).slice(0, 3);
 }
+function relHtml(rel) {
+  return rel.length ? '<section class="rel" aria-labelledby="rel-t"><h2 id="rel-t">À lire aussi</h2><div class="grid">' + rel.map(function (r, i) { return cardHtml(r, i, false); }).join('') + '</div></section>' : '';
+}
 function articleView(a) {
+  state.cur = a;
   document.body.setAttribute('data-view', 'article');
   var url = absUrl(a.slug), mins = readTime(a.content);
   var rel = related(a);
@@ -434,7 +438,7 @@ function articleView(a) {
     '<a href="https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(url) + '" target="_blank" rel="noopener">LinkedIn</a>' +
     '<button type="button" id="copy">Copier le lien</button></div>' +
     '<aside class="box"><h2>Un projet digital en tête ?</h2><p>Notre équipe jeune et créative vous répond 7j/7. Audit gratuit, sans engagement.</p><a class="gold-btn" href="./#contact">Demander mon audit gratuit</a></aside></article>' +
-    (rel.length ? '<section class="rel" aria-labelledby="rel-t"><h2 id="rel-t">À lire aussi</h2><div class="grid">' + rel.map(function (r, i) { return cardHtml(r, i, false); }).join('') + '</div></section>' : '') +
+    relHtml(rel) +
     '</div>';
   window.scrollTo(0, 0);
   var desc = (a.excerpt || String(a.content).replace(/[#*>\[\]\(\)`_-]/g, ' ').replace(/\s+/g, ' ').trim()).slice(0, 158);
@@ -467,6 +471,7 @@ function notFound() {
 function route() {
   var slug = new URLSearchParams(location.search).get('a');
   if (!slug) { listView(); return; }
+  if (document.body.getAttribute('data-view') !== 'article') { app.innerHTML = artSkeleton(); window.scrollTo(0, 0); }
   loadOne(slug).then(function (a) { if (a) articleView(a); else notFound(); });
 }
 function updateProgress() {
@@ -504,6 +509,12 @@ burger.addEventListener('click', function () { var o = mm.classList.toggle('open
 mm.addEventListener('click', function (e) { if (e.target.closest('a')) { mm.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); } });
 $('#yr').textContent = new Date().getFullYear();
 
+function artSkeleton() {
+  var l = function (w, h) { return '<div class="sk" style="height:' + (h || 14) + 'px;width:' + w + ';border-radius:8px;margin:0 0 14px"></div>'; };
+  return '<div class="wrap" aria-busy="true" aria-label="Chargement de l’article"><div style="max-width:760px;margin:0 auto;padding:56px 0 80px">' +
+    l('90px', 22) + l('92%', 38) + l('70%', 38) + '<div style="height:10px"></div>' + l('100%', 260) +
+    l('100%') + l('96%') + l('88%') + l('100%') + l('60%') + '</div></div>';
+}
 function skeleton() {
   var c = '<div class="skc sk"><div class="im"></div><div class="ln s"></div><div class="ln l"></div><div class="ln"></div><div class="ln"></div></div>';
   return '<div class="wrap" aria-busy="true" aria-label="Chargement des articles"><div class="skh"><div class="sk" style="width:150px;height:26px"></div><div class="sk" style="width:min(260px,70%);height:54px;border-radius:16px"></div></div>' +
@@ -512,20 +523,34 @@ function skeleton() {
 // Affichage instantané : dernier contenu connu (cache) ou squelette animé, puis mise à jour silencieuse
 var CK = 'mp_actu_list', cached = null;
 try { cached = JSON.parse(localStorage.getItem(CK) || 'null'); } catch (er) {}
-var firstView = !new URLSearchParams(location.search).get('a');
-if (cached && cached.length && firstView) {
+var startSlug = new URLSearchParams(location.search).get('a');
+if (!SUPABASE_URL || !SUPABASE_ANON_KEY) { state.demo = true; }
+function saveList() { if (!state.demo) { try { localStorage.setItem(CK, JSON.stringify(state.all)); } catch (er) {} } }
+if (startSlug) {
+  // Ouverture directe d'un article : on le charge EN PARALLÈLE de la liste (sans attendre celle-ci)
+  app.innerHTML = artSkeleton();
+  if (cached && cached.length) state.all = cached;
+  var pList = loadList();
+  var pOne = state.demo ? pList.then(function () { return loadOne(startSlug); }) : loadOne(startSlug);
+  pOne.then(function (a) { if (a) articleView(a); else notFound(); });
+  pList.then(function () {
+    saveList();
+    var w = document.querySelector('.wrap'), cur = state.cur;
+    if (document.body.getAttribute('data-view') === 'article' && cur && !document.querySelector('.rel')) {
+      var h = relHtml(related(cur)), box = document.querySelector('.art');
+      if (h && box) box.insertAdjacentHTML('afterend', h);
+    }
+  });
+} else if (cached && cached.length) {
   state.all = cached; listView();
   loadList().then(function () {
-    if (!state.demo) { try { localStorage.setItem(CK, JSON.stringify(state.all)); } catch (er) {} }
+    saveList();
     var typing = document.activeElement && document.activeElement.id === 'q';
     if (!typing && document.body.getAttribute('data-view') === 'list' && JSON.stringify(cached) !== JSON.stringify(state.all)) renderList();
   });
 } else {
   app.innerHTML = skeleton();
-  loadList().then(function () {
-    if (!state.demo) { try { localStorage.setItem(CK, JSON.stringify(state.all)); } catch (er) {} }
-    route();
-  });
+  loadList().then(function () { saveList(); route(); });
 }
 })();
 </script>
