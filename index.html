@@ -512,16 +512,20 @@ html.mp-done #mp-splash{display:none!important}
                     <p style="--d:.22s" class="hero-rise hidden sm:block text-base sm:text-lg text-gray-300 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">Parapharmacies, opticiens, agences de location de voitures, cabinets médicaux, boucheries, boutiques en ligne et autres : <strong class="text-white">Marketing+</strong> et ses équipes jeunes disponibles <strong class="text-white">7j/7</strong> déploient vos réseaux sociaux, vidéos, publicités ciblées et votre site web — en toute liberté, sans contrat bloquant.</p>
 
                     <!-- Double CTA Haute Conversion -->
-                    <div style="--d:.34s" class="hero-rise flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4 mb-8 sm:mb-12">
-                        <a href="#services" class="hero-shine w-full sm:w-auto px-6 sm:px-8 py-4 rounded-2xl font-bold text-black gold-btn text-[15px] sm:text-base flex items-center justify-center gap-3">
-                            <span>Découvrir nos services sans engagement</span>
-                            <i class="fa-solid fa-arrow-down"></i>
+                    <div style="--d:.34s" class="hero-rise flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4 mb-4 sm:mb-5">
+                        <a href="rendez-vous.html" class="hero-shine w-full sm:w-auto px-6 sm:px-8 py-4 rounded-2xl font-bold text-black gold-btn text-[15px] sm:text-base flex items-center justify-center gap-3">
+                            <i class="fa-solid fa-calendar-check"></i>
+                            <span>Prendre rendez-vous</span>
+                            <i class="fa-solid fa-arrow-right"></i>
                         </a>
                         <button onclick="openWhatsAppQuick('Bonjour Marketing+ ! Je souhaite développer ma présence digitale et découvrir vos offres sans engagement.')" class="w-full sm:w-auto px-7 py-4 rounded-2xl font-semibold text-white bg-brand-card hover:bg-brand-border border border-white/15 transition-all flex items-center justify-center gap-3">
                             <i class="fa-brands fa-whatsapp text-emerald-400 text-xl"></i>
                             <span>Discuter sur WhatsApp</span>
                         </button>
                     </div>
+                    <p style="--d:.4s" class="hero-rise text-center lg:text-left mb-8 sm:mb-12">
+                        <a href="#services" class="text-sm text-gray-400 hover:text-brand-gold underline underline-offset-4 decoration-white/20 transition-colors">Découvrir nos services sans engagement <i class="fa-solid fa-arrow-down text-xs ml-1"></i></a>
+                    </p>
 
                     <!-- Indicateurs de confiance -->
                     <div style="--d:.46s" class="hero-rise hero-stats grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 sm:pt-6 sm:border-t border-white/10 in-view">
@@ -1741,11 +1745,6 @@ Créatives publicitaires sur-mesure</textarea>
     </aside>
 
     <!-- Bouton flottant : devis rapide -->
-    <button type="button" id="lead-fab" class="lead-fab" aria-label="Demander un devis gratuit">
-        <span class="lead-fab-dot"></span>
-        <i class="fa-solid fa-file-signature"></i>
-        <span>Devis gratuit</span>
-    </button>
 
     <!-- Fenêtre formulaire rapide -->
     <div id="lead-modal" role="dialog" aria-modal="true" aria-labelledby="lead-title">
@@ -3340,7 +3339,7 @@ Créatives publicitaires sur-mesure</textarea>
 
         // ==================== FORMULAIRE RAPIDE ACCESSIBLE PARTOUT ====================
         const leadModal = document.getElementById('lead-modal');
-        const leadFab = document.getElementById('lead-fab');
+        const leadFab = null; // bouton flottant « Devis gratuit » retiré (hiérarchie des CTA)
         const leadQuickForm = document.getElementById('lead-quick-form');
         const qfFeedback = document.getElementById('qf-feedback');
 
@@ -3366,7 +3365,7 @@ Créatives publicitaires sur-mesure</textarea>
             document.body.classList.remove('lead-open');
         }
 
-        leadFab.addEventListener('click', openLeadModal);
+        
         document.getElementById('lead-close').addEventListener('click', closeLeadModal);
         leadModal.addEventListener('click', (e) => { if (e.target === leadModal) closeLeadModal(); });
         document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && leadModal.classList.contains('open')) closeLeadModal(); });
@@ -3386,7 +3385,7 @@ Créatives publicitaires sur-mesure</textarea>
         const contactSection = document.getElementById('contact');
         if (contactSection && 'IntersectionObserver' in window) {
             new IntersectionObserver((entries) => {
-                entries.forEach(en => leadFab.classList.toggle('is-hidden', en.isIntersecting));
+                
             }, { threshold: 0.25 }).observe(contactSection);
         }
 
