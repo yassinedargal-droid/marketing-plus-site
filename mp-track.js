@@ -44,7 +44,16 @@
     if (window.fbq && cfg.pixel && m[1]) window.fbq('track', m[1], params || {});
   }
   // API publique : mpTrack('lead' | 'rdv' | 'contact')
-  window.mpTrack = function (name, params) { if (ls.get(CONSENT) !== 'yes') return; if (!loaded) queue.push([name, params]); else send(name, params); };
+  var GTM_EVENTS = { lead: 'generate_lead', rdv: 'schedule_appointment', contact: 'contact', view: 'article_view' };
+  function toGtm(name, params) {
+    try {
+      window.dataLayer = window.dataLayer || [];
+      var o = { event: GTM_EVENTS[name] || name }; params = params || {};
+      for (var k in params) if (Object.prototype.hasOwnProperty.call(params, k)) o['mp_' + k] = params[k];
+      window.dataLayer.push(o);
+    } catch (e) {}
+  }
+  window.mpTrack = function (name, params) { toGtm(name, params); if (ls.get(CONSENT) !== 'yes') return; if (!loaded) queue.push([name, params]); else send(name, params); };
 
   function banner() {
     if (document.getElementById('mp-consent')) return;
