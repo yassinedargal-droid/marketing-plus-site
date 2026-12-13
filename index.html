@@ -1122,11 +1122,13 @@ document.addEventListener('DOMContentLoaded',function(){
                 <div>
                     <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4"><i class="fa-solid fa-layer-group mr-2 text-brand-gold" style="color: rgb(201, 144, 26);"></i>Services</h4>
                     <ul class="space-y-2.5 text-sm text-gray-400">
-                        <li><a href="#services" class="hover:text-brand-gold transition-colors"><i class="fa-solid fa-globe inline-block w-5 text-brand-gold/80 text-xs"></i>Création Sites Web &amp; E-commerce</a></li>
-                        <li><a href="#services" class="hover:text-brand-gold transition-colors"><i class="fa-solid fa-rocket inline-block w-5 text-brand-gold/80 text-xs"></i>Campagnes Meta &amp; TikTok Ads</a></li>
-                        <li><a href="#services" class="hover:text-brand-gold transition-colors"><i class="fa-solid fa-clapperboard inline-block w-5 text-brand-gold/80 text-xs"></i>Production Vidéo &amp; Shooting</a></li>
-                        <li><a href="#services" class="hover:text-brand-gold transition-colors"><i class="fa-solid fa-hashtag inline-block w-5 text-brand-gold/80 text-xs"></i>Gestion Réseaux Sociaux</a></li>
-                        <li><a href="#services" class="hover:text-brand-gold transition-colors"><i class="fa-solid fa-pen-nib inline-block w-5 text-brand-gold/80 text-xs"></i>Design &amp; Identité Visuelle</a></li>
+                        <li><a href="/services/creation-site-web" class="hover:text-brand-gold transition-colors"><i class="fa-solid fa-globe inline-block w-5 text-brand-gold/80 text-xs"></i>Création Sites Web &amp; E-commerce</a></li>
+                        <li><a href="/services/publicite-meta-tiktok" class="hover:text-brand-gold transition-colors"><i class="fa-solid fa-rocket inline-block w-5 text-brand-gold/80 text-xs"></i>Campagnes Meta &amp; TikTok Ads</a></li>
+                        <li><a href="/services/videos-visuels" class="hover:text-brand-gold transition-colors"><i class="fa-solid fa-clapperboard inline-block w-5 text-brand-gold/80 text-xs"></i>Production Vidéo &amp; Shooting</a></li>
+                        <li><a href="/services/gestion-reseaux-sociaux" class="hover:text-brand-gold transition-colors"><i class="fa-solid fa-hashtag inline-block w-5 text-brand-gold/80 text-xs"></i>Gestion Réseaux Sociaux</a></li>
+                        <li><a href="/services/videos-visuels" class="hover:text-brand-gold transition-colors"><i class="fa-solid fa-pen-nib inline-block w-5 text-brand-gold/80 text-xs"></i>Design &amp; Identité Visuelle</a></li>
+                        <li><a href="/services/referencement-google" class="hover:text-brand-gold transition-colors"><i class="fa-solid fa-magnifying-glass inline-block w-5 text-brand-gold/80 text-xs"></i>Référencement Google</a></li>
+                        <li><a href="/services" class="hover:text-brand-gold transition-colors text-brand-gold"><i class="fa-solid fa-arrow-right inline-block w-5 text-brand-gold/80 text-xs"></i>Tous nos services</a></li>
                     </ul>
                 </div>
 
@@ -1160,7 +1162,7 @@ document.addEventListener('DOMContentLoaded',function(){
             </div>
 
             <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
-                <p>© <span id="year">2026</span> Marketing+ — Moroccan Digital Agency. Tous droits réservés.</p>
+                <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-4"><p>© <span id="year">2026</span> Marketing+ — Moroccan Digital Agency. Tous droits réservés.</p><nav aria-label="Informations légales" class="flex flex-wrap justify-center gap-x-4 gap-y-1"><a href="/a-propos" class="hover:text-brand-gold transition-colors">À propos</a><a href="/mentions-legales" class="hover:text-brand-gold transition-colors">Mentions légales</a><a href="/confidentialite" class="hover:text-brand-gold transition-colors">Confidentialité</a></nav></div>
                 <div class="flex items-center gap-4">
                     <p>Équipe jeune &amp; réactive • Disponible 7j/7 • Offres sans engagement.</p>
                     <button id="cms-open-trigger" type="button" style="display:none" aria-hidden="true" tabindex="-1" class="text-gray-500 hover:text-brand-gold transition-colors flex items-center gap-1.5" title="Ouvrir le studio d'édition Marketing+">
@@ -2592,6 +2594,16 @@ Créatives publicitaires sur-mesure</textarea>
             renderServicesGrid();
         }
 
+        // Page détaillée de chaque service (/services/...), retrouvée d'après le titre de la carte
+        function svcPageUrl(title) {
+            const t = String(title || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+            if (/site|web|boutique|e-?commerce/.test(t)) return '/services/creation-site-web';
+            if (/pub|ads|campagne/.test(t)) return '/services/publicite-meta-tiktok';
+            if (/reseau|social|community/.test(t)) return '/services/gestion-reseaux-sociaux';
+            if (/video|shooting|photo|visuel|design|branding|logo|identite/.test(t)) return '/services/videos-visuels';
+            if (/google|seo|referencement/.test(t)) return '/services/referencement-google';
+            return '';
+        }
         function renderServicesGrid() {
             const grid = document.querySelector('#services .grid');
             if (!grid) return;
@@ -2609,6 +2621,7 @@ Créatives publicitaires sur-mesure</textarea>
                     <ul class="space-y-2 text-xs text-gray-300 border-t border-white/10 pt-4">
                         ${(srv.bullets || []).map(b => `<li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-gold"></i> ${b}</li>`).join('')}
                     </ul>
+                    ${svcPageUrl(srv.title) ? `<a href="${svcPageUrl(srv.title)}" class="mt-5 inline-flex items-center gap-2 text-brand-gold text-sm font-bold hover:underline" aria-label="En savoir plus : ${String(srv.title).replace(/"/g, '&quot;')}">En savoir plus <i class="fa-solid fa-arrow-right text-xs"></i></a>` : ''}
                 </div>
             `).join('');
 
