@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
+<base href="/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ACTU+ | Actualités et conseils marketing digital au Maroc – Marketing+</title>
 <meta name="description" content="ACTU+ : les actualités, conseils et bonnes pratiques de Marketing+ pour développer votre présence digitale au Maroc : réseaux sociaux, publicité en ligne, référencement et sites web.">
@@ -314,9 +315,12 @@ function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').repla
 function slugify(s) { return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); }
 function fmtDate(iso) { try { return new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return ''; } }
 function readTime(txt) { var w = String(txt || '').trim().split(/\s+/).length; return Math.max(1, Math.round(w / 200)); }
-var BASE = location.pathname;
-function artUrl(slug) { return BASE + '?a=' + encodeURIComponent(slug); }
-function absUrl(slug) { return location.origin + BASE + (slug ? '?a=' + encodeURIComponent(slug) : ''); }
+var BASE = '/actu';
+function artUrl(slug) { return BASE + '/' + encodeURIComponent(slug); }
+function absUrl(slug) { return location.origin + BASE + (slug ? '/' + encodeURIComponent(slug) : ''); }
+// Article demandé : /actu/<slug> (nouvelle adresse) ou ?a=<slug> (ancienne adresse)
+function curSlug() { var m = /^\/actu\/([^\/?#]+)/.exec(location.pathname); if (m) { try { return decodeURIComponent(m[1]); } catch (e) { return m[1]; } } return new URLSearchParams(location.search).get('a'); }
+if (/^\/actu\//.test(location.pathname) && location.search) { try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {} }
 
 // ---- Markdown simplifié (sécurisé : tout le HTML saisi est échappé) ----
 function inline(t) {
@@ -514,7 +518,7 @@ function notFound() {
   seo({ title: 'Article introuvable | ACTU+ ' + SITE, desc: 'Cet article n’existe pas ou n’est plus disponible.', url: absUrl(), robots: 'noindex, follow', ld: {} });
 }
 function route() {
-  var slug = new URLSearchParams(location.search).get('a');
+  var slug = curSlug();
   if (!slug) { listView(); return; }
   var hit = !!artCache[slug];
   if (!hit) { progress.style.transition = 'transform 1.2s cubic-bezier(.1,.7,.2,1)'; progress.style.transform = 'scaleX(.7)'; }
@@ -531,7 +535,7 @@ window.addEventListener('scroll', updateProgress, { passive: true });
 window.addEventListener('resize', updateProgress);
 
 // ---- Événements ----
-function pf(e) { var a = e.target.closest ? e.target.closest('a[data-art]') : null; if (a) { var m = /[?&]a=([^&]+)/.exec(a.getAttribute('href') || ''); if (m) prefetch(decodeURIComponent(m[1])); } }
+function pf(e) { var a = e.target.closest ? e.target.closest('a[data-art]') : null; if (a) { var m = /\/actu\/([^?#\/]+)/.exec(a.getAttribute('href') || ''); if (m) prefetch(decodeURIComponent(m[1])); } }
 document.addEventListener('pointerover', pf, { passive: true });
 document.addEventListener('touchstart', pf, { passive: true });
 document.addEventListener('focusin', pf);
@@ -573,7 +577,10 @@ function skeleton() {
 // Affichage instantané : dernier contenu connu (cache) ou squelette animé, puis mise à jour silencieuse
 var CK = 'mp_actu_list', cached = null;
 try { cached = JSON.parse(localStorage.getItem(CK) || 'null'); } catch (er) {}
-var startSlug = new URLSearchParams(location.search).get('a');
+var startSlug = curSlug();
+// Contenu déjà fourni par le serveur (/api/article) : pas besoin de le recharger
+var SEED = window.__MP_ACTU || null;
+if (SEED) { if (SEED.list && SEED.list.length) cached = SEED.list; if (SEED.article) artCache[SEED.article.slug] = SEED.article; }
 if (!SUPABASE_URL || !SUPABASE_ANON_KEY) { state.demo = true; }
 function saveList() { if (!state.demo) { try { localStorage.setItem(CK, JSON.stringify(state.all)); } catch (er) {} } }
 if (startSlug) {

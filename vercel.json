@@ -1,5 +1,15 @@
 {
   "functions": {
-    "api/*.js": { "maxDuration": 60 }
-  }
+    "api/*.js": { "maxDuration": 60, "includeFiles": "actu.html" }
+  },
+  "redirects": [
+    { "source": "/actu.html", "has": [{ "type": "query", "key": "a", "value": "(?<slug>.+)" }], "destination": "/actu/:slug", "permanent": true },
+    { "source": "/actu.html", "missing": [{ "type": "query", "key": "a" }], "destination": "/actu", "permanent": true },
+    { "source": "/actu/", "destination": "/actu", "permanent": true }
+  ],
+  "rewrites": [
+    { "source": "/actu", "destination": "/api/article" },
+    { "source": "/actu/:slug", "destination": "/api/article?slug=:slug" },
+    { "source": "/sitemap.xml", "destination": "/api/sitemap" }
+  ]
 }
