@@ -247,7 +247,7 @@ def service_page(s):
     body = f'''<section class="phero"><div class="wrap">
 {crumbs(items)}
 <span class="eyebrow">{e(s['eyebrow'])}</span>
-<h1>{e(s['h1'][0])}<span>{e(s['h1'][1])}</span></h1>
+<h1>{e(s['h1'][0])} <span>{e(s['h1'][1])}</span></h1>
 <p class="lead">{e(s['intro'])}</p>
 <div class="ctas"><a class="gold-btn" href="/rendez-vous.html">Réserver un échange gratuit →</a><a class="btn2 wa" href="{wa}" target="_blank" rel="noopener">Écrire sur WhatsApp</a></div>
 <div class="perks">{PERKS}</div>
@@ -299,7 +299,7 @@ def hub_page():
     body = f'''<section class="phero"><div class="wrap">
 {crumbs(items)}
 <span class="eyebrow">Nos services</span>
-<h1>Tout pour exister en ligne.<span>Rien pour vous enfermer.</span></h1>
+<h1>Tout pour exister en ligne. <span>Rien pour vous enfermer.</span></h1>
 <p class="lead">Réseaux sociaux, publicité, site web, Google, vidéos : choisissez ce dont vous avez besoin, on s’occupe du reste. Toutes nos offres sont sans engagement, et chaque accompagnement inclut un audit et une formation pour que vous gardiez la main.</p>
 <div class="ctas"><a class="gold-btn" href="/rendez-vous.html">Réserver un échange gratuit →</a><a class="btn2" href="/#simulateur">Estimer mon pack</a></div>
 <div class="perks">{PERKS}</div>
@@ -344,7 +344,7 @@ def build():
     for s in SERVICES:
         out.append(service_page(s))
     out.append(hub_page())
-    out.append(doc_page('/a-propos', 'À propos', 'À propos', 'Une équipe jeune.<span>Une seule obsession : votre image.</span>',
+    out.append(doc_page('/a-propos', 'À propos', 'À propos', 'Une équipe jeune. <span>Une seule obsession : votre image.</span>',
                         e(ABOUT['lead']), ABOUT['html'](SERVICES, wa_link('Bonjour Marketing+, je voudrais parler de mon projet.')),
                         'À propos de Marketing+ – Agence de marketing digital au Maroc', ABOUT['desc'],
                         [dict({'@context': 'https://schema.org', '@type': 'AboutPage', 'url': SITE + '/a-propos', 'about': {'@id': SITE + '/#agence'}}), dict({'@context': 'https://schema.org'}, **ORG)]))
