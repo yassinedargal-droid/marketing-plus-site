@@ -300,6 +300,7 @@
         }
 
         /* Custom Checkbox pour le simulateur */
+        .service-checkbox:not(:checked) + div .check-indicator i { visibility: hidden; }
         .service-checkbox:checked + div {
             border-color: #D49B27;
             background: rgba(212, 155, 39, 0.12);
@@ -426,7 +427,7 @@ document.addEventListener('DOMContentLoaded',function(){
 
         <!-- Menu Mobile Déroulant -->
         <div id="mobile-menu" class="hidden xl:hidden bg-brand-dark/95 backdrop-blur-xl border-b border-brand-border px-4 pt-3 pb-6 space-y-3">
-            <a href="#services" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-brand-card hover:text-brand-gold"><i class="fa-solid fa-layer-group mr-2.5 text-brand-gold" style="color: rgb(201, 144, 26);"></i>Nos Services (Sans Engagement)</a>
+            <a href="#services" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-brand-card hover:text-brand-gold"><i class="fa-solid fa-layer-group mr-2.5 text-brand-gold" style="color: rgb(201, 144, 26);"></i>Nos Services</a>
             <a href="#secteurs" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-brand-card hover:text-brand-gold"><i class="fa-solid fa-briefcase mr-1.5 text-brand-gold text-xs" style="color: rgb(201, 144, 26);"></i>Vos Secteurs</a>
             <a href="#simulateur" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-brand-card hover:text-brand-gold"><i class="fa-solid fa-calculator mr-1.5 text-brand-gold text-xs" style="color: rgb(201, 144, 26);"></i>Estimer un Pack</a>
             <a href="/actu" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-brand-card hover:text-brand-gold"><i class="fa-solid fa-newspaper mr-1.5 text-brand-gold text-xs" style="color: rgb(201, 144, 26);"></i>ACTU+<span class="news-dot ml-2" aria-hidden="true"></span></a>
@@ -496,11 +497,11 @@ section:first-of-type:has(>div>.hero-grid){padding-top:20px}
 
                     <div style="--d:.22s" class="hero-rise sm:hidden mb-6">
                         <div class="text-[15px] text-gray-200 leading-relaxed px-1">
-                            <strong class="text-white">Marketing+</strong> déploie vos <span class="text-brand-goldLight font-semibold">réseaux sociaux, vidéos, pubs ciblées</span> et votre site web — <span class="text-white font-semibold">sans contrat bloquant</span>.
+                            <strong class="text-white">Marketing+</strong> déploie vos <span class="text-brand-goldLight font-semibold">réseaux sociaux, vidéos, pubs ciblées</span> et votre site web.
                         </div>
                     </div>
 
-                    <p style="--d:.22s" class="hero-rise hidden sm:block text-base sm:text-lg text-gray-300 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">Quel que soit votre secteur, <strong class="text-white">Marketing+</strong> et son équipe jeune, disponible <strong class="text-white">7j/7</strong>, gèrent vos réseaux sociaux, vos vidéos, vos publicités ciblées et votre site web. En toute liberté, sans contrat bloquant.</p>
+                    <p style="--d:.22s" class="hero-rise hidden sm:block text-base sm:text-lg text-gray-300 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">Quel que soit votre secteur, <strong class="text-white">Marketing+</strong> prend en main vos réseaux sociaux, vos vidéos, vos publicités ciblées et votre site web, pour une marque qu’on remarque et qu’on retient.</p>
 
                     <!-- Double CTA Haute Conversion -->
                     <div id="hero-cta" style="--d:.34s" class="hero-rise flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4 mb-4 sm:mb-5">
@@ -515,7 +516,7 @@ section:first-of-type:has(>div>.hero-grid){padding-top:20px}
                         </button>
                     </div>
                     <p style="--d:.4s" class="hero-rise text-center lg:text-left mb-6 sm:mb-12">
-                        <a href="#services" class="text-sm text-gray-400 hover:text-brand-gold underline underline-offset-4 decoration-white/20 transition-colors">Découvrir nos services sans engagement <i class="fa-solid fa-arrow-down text-xs ml-1"></i></a>
+                        <a href="#services" class="text-sm text-gray-400 hover:text-brand-gold underline underline-offset-4 decoration-white/20 transition-colors">Découvrir nos services <i class="fa-solid fa-arrow-down text-xs ml-1"></i></a>
                     </p>
 
                     <div style="--d:.44s" class="hero-rise sm:hidden mb-8">
@@ -609,7 +610,7 @@ section:first-of-type:has(>div>.hero-grid){padding-top:20px}
                             </div>
                             <div class="text-xs">
                                 <div class="font-bold text-white">Équipe jeune &amp; réactive</div>
-                                <div class="text-gray-400">Accompagnement 7j/7</div>
+                                <div class="text-gray-400">Un interlocuteur dédié</div>
                             </div>
                         </div>
                     </div>
@@ -622,8 +623,8 @@ section:first-of-type:has(>div>.hero-grid){padding-top:20px}
     <!-- ==================== BANDE DÉFILANTE SECTEURS ==================== -->
     <div class="marquee-band marquee-reverse" aria-label="Secteurs accompagnés : parapharmacies, opticiens, location de voitures, médecins, boucheries, e-commerce">
         <div class="marquee-track">
-            <div class="marquee-group"><span class="marquee-item"><i class="fa-solid fa-prescription-bottle-medical"></i>Parapharmacies</span><span class="marquee-dot"></span><span class="marquee-item"><i class="fa-solid fa-glasses"></i>Opticiens</span><span class="marquee-dot"></span><span class="marquee-item"><i class="fa-solid fa-car-side"></i>Location de voitures</span><span class="marquee-dot"></span><span class="marquee-item"><i class="fa-solid fa-stethoscope"></i>Pédiatres &amp; cabinets médicaux</span><span class="marquee-dot"></span><span class="marquee-item"><i class="fa-solid fa-utensils"></i>Boucheries &amp; traiteurs</span><span class="marquee-dot"></span><span class="marquee-item"><i class="fa-solid fa-bag-shopping"></i>E-commerce &amp; autres</span><span class="marquee-dot"></span><span class="marquee-item"><i class="fa-solid fa-circle-check"></i>Sans engagement • 7j/7</span><span class="marquee-dot"></span></div>
-            <div class="marquee-group" aria-hidden="true"><span class="marquee-item"><i class="fa-solid fa-prescription-bottle-medical"></i>Parapharmacies</span><span class="marquee-dot"></span><span class="marquee-item"><i class="fa-solid fa-glasses"></i>Opticiens</span><span class="marquee-dot"></span><span class="marquee-item"><i class="fa-solid fa-car-side"></i>Location de voitures</span><span class="marquee-dot"></span><span class="marquee-item"><i class="fa-solid fa-stethoscope"></i>Pédiatres &amp; cabinets médicaux</span><span class="marquee-dot"></span><span class="marquee-item"><i class="fa-solid fa-utensils"></i>Boucheries &amp; traiteurs</span><span class="marquee-dot"></span><span class="marquee-item"><i class="fa-solid fa-bag-shopping"></i>E-commerce &amp; autres</span><span class="marquee-dot"></span><span class="marquee-item"><i class="fa-solid fa-circle-check"></i>Sans engagement • 7j/7</span><span class="marquee-dot"></span></div>
+            <div class="marquee-group"><span class="marquee-item"><i class="fa-solid fa-prescription-bottle-medical"></i>Parapharmacies</span><span class="marquee-dot"></span><span class="marquee-item"><i class="fa-solid fa-glasses"></i>Opticiens</span><span class="marquee-dot"></span><span class="marquee-item"><i class="fa-solid fa-car-side"></i>Location de voitures</span><span class="marquee-dot"></span><span class="marquee-item"><i class="fa-solid fa-stethoscope"></i>Pédiatres &amp; cabinets médicaux</span><span class="marquee-dot"></span><span class="marquee-item"><i class="fa-solid fa-utensils"></i>Boucheries &amp; traiteurs</span><span class="marquee-dot"></span><span class="marquee-item"><i class="fa-solid fa-bag-shopping"></i>E-commerce &amp; autres</span><span class="marquee-dot"></span></div>
+            <div class="marquee-group" aria-hidden="true"><span class="marquee-item"><i class="fa-solid fa-prescription-bottle-medical"></i>Parapharmacies</span><span class="marquee-dot"></span><span class="marquee-item"><i class="fa-solid fa-glasses"></i>Opticiens</span><span class="marquee-dot"></span><span class="marquee-item"><i class="fa-solid fa-car-side"></i>Location de voitures</span><span class="marquee-dot"></span><span class="marquee-item"><i class="fa-solid fa-stethoscope"></i>Pédiatres &amp; cabinets médicaux</span><span class="marquee-dot"></span><span class="marquee-item"><i class="fa-solid fa-utensils"></i>Boucheries &amp; traiteurs</span><span class="marquee-dot"></span><span class="marquee-item"><i class="fa-solid fa-bag-shopping"></i>E-commerce &amp; autres</span><span class="marquee-dot"></span></div>
         </div>
     </div>
 
@@ -761,7 +762,7 @@ section:first-of-type:has(>div>.hero-grid){padding-top:20px}
                 <div class="reassure-box max-w-3xl mx-auto p-4 sm:p-5 rounded-2xl bg-black/80 border border-brand-gold/40 shadow-lg shadow-amber-500/5">
                     <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm text-gray-200 font-medium">
                         <span class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-gold" style="color: rgb(201, 144, 26);"></i> Zéro contrat bloquant sur 6 ou 12 mois</span>
-                        <span class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-gold" style="color: rgb(201, 144, 26);"></i> Équipe jeune disponible 7j/7 (week-end inclus)</span>
+                        <span class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-gold" style="color: rgb(201, 144, 26);"></i> Équipe jeune, disponible aussi le week-end</span>
                         <span class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-gold" style="color: rgb(201, 144, 26);"></i> Arrêt ou évolution libre à tout moment</span>
                     </div>
                 </div>
@@ -846,12 +847,12 @@ section:first-of-type:has(>div>.hero-grid){padding-top:20px}
                             Une équipe jeune à vos côtés, même le week-end !
                         </h3>
                         <p class="text-gray-300 text-sm leading-relaxed">
-                            Contrairement aux agences classiques fermées le week-end, <strong>Marketing+</strong> reste disponible <strong>7j/7</strong> pour suivre vos campagnes, vos tournages et vos besoins urgents — <strong>le tout 100% sans engagement</strong>.
+                            Contrairement aux agences classiques fermées le week-end, <strong>Marketing+</strong> reste disponible <strong>7j/7</strong> pour suivre vos campagnes, vos tournages et vos besoins urgents.
                         </p>
                     </div>
                     <div class="mt-6">
                         <a href="#contact" class="w-full py-3.5 px-5 rounded-2xl bg-white text-black hover:bg-brand-gold font-bold text-sm transition-colors flex items-center justify-center gap-2">
-                            <span>Démarrer sans engagement</span>
+                            <span>Démarrer mon projet</span>
                             <i class="fa-solid fa-arrow-right"></i>
                         </a>
                     </div>
@@ -863,8 +864,8 @@ section:first-of-type:has(>div>.hero-grid){padding-top:20px}
         <!-- ==================== BANDE DÉFILANTE SERVICES ==================== -->
     <div class="marquee-band" aria-label="Nos services : sites web, publicité, vidéo, réseaux sociaux, branding">
         <div class="marquee-track">
-            <div class="marquee-group"><span class="marquee-item"><i class="fa-solid fa-globe"></i>Création de sites web</span><span class="marquee-dot"></span><span class="marquee-item"><i class="fa-solid fa-bag-shopping"></i>Boutiques en ligne</span><span class="marquee-dot"></span><span class="marquee-item"><i class="fa-solid fa-bullseye"></i>Publicité Meta &amp; TikTok Ads</span><span class="marquee-dot"></span><span class="marquee-item"><i class="fa-solid fa-magnifying-glass-chart"></i>Google Ads &amp; visibilité locale</span><span class="marquee-dot"></span><span class="marquee-item"><i class="fa-solid fa-clapperboard"></i>Production vidéo</span><span class="marquee-dot"></span><span class="marquee-item"><i class="fa-solid fa-camera"></i>Shooting photo</span><span class="marquee-dot"></span><span class="marquee-item"><i class="fa-solid fa-hashtag"></i>Gestion des réseaux sociaux</span><span class="marquee-dot"></span><span class="marquee-item"><i class="fa-solid fa-pen-nib"></i>Logo &amp; identité visuelle</span><span class="marquee-dot"></span><span class="marquee-item"><i class="fa-solid fa-lock-open"></i>100% sans engagement</span><span class="marquee-dot"></span><span class="marquee-item"><i class="fa-solid fa-calendar-check"></i>Disponible 7j/7</span><span class="marquee-dot"></span></div>
-            <div class="marquee-group" aria-hidden="true"><span class="marquee-item"><i class="fa-solid fa-globe"></i>Création de sites web</span><span class="marquee-dot"></span><span class="marquee-item"><i class="fa-solid fa-bag-shopping"></i>Boutiques en ligne</span><span class="marquee-dot"></span><span class="marquee-item"><i class="fa-solid fa-bullseye"></i>Publicité Meta &amp; TikTok Ads</span><span class="marquee-dot"></span><span class="marquee-item"><i class="fa-solid fa-magnifying-glass-chart"></i>Google Ads &amp; visibilité locale</span><span class="marquee-dot"></span><span class="marquee-item"><i class="fa-solid fa-clapperboard"></i>Production vidéo</span><span class="marquee-dot"></span><span class="marquee-item"><i class="fa-solid fa-camera"></i>Shooting photo</span><span class="marquee-dot"></span><span class="marquee-item"><i class="fa-solid fa-hashtag"></i>Gestion des réseaux sociaux</span><span class="marquee-dot"></span><span class="marquee-item"><i class="fa-solid fa-pen-nib"></i>Logo &amp; identité visuelle</span><span class="marquee-dot"></span><span class="marquee-item"><i class="fa-solid fa-lock-open"></i>100% sans engagement</span><span class="marquee-dot"></span><span class="marquee-item"><i class="fa-solid fa-calendar-check"></i>Disponible 7j/7</span><span class="marquee-dot"></span></div>
+            <div class="marquee-group"><span class="marquee-item"><i class="fa-solid fa-globe"></i>Création de sites web</span><span class="marquee-dot"></span><span class="marquee-item"><i class="fa-solid fa-bag-shopping"></i>Boutiques en ligne</span><span class="marquee-dot"></span><span class="marquee-item"><i class="fa-solid fa-bullseye"></i>Publicité Meta &amp; TikTok Ads</span><span class="marquee-dot"></span><span class="marquee-item"><i class="fa-solid fa-magnifying-glass-chart"></i>Google Ads &amp; visibilité locale</span><span class="marquee-dot"></span><span class="marquee-item"><i class="fa-solid fa-clapperboard"></i>Production vidéo</span><span class="marquee-dot"></span><span class="marquee-item"><i class="fa-solid fa-camera"></i>Shooting photo</span><span class="marquee-dot"></span><span class="marquee-item"><i class="fa-solid fa-hashtag"></i>Gestion des réseaux sociaux</span><span class="marquee-dot"></span><span class="marquee-item"><i class="fa-solid fa-pen-nib"></i>Logo &amp; identité visuelle</span><span class="marquee-dot"></span></div>
+            <div class="marquee-group" aria-hidden="true"><span class="marquee-item"><i class="fa-solid fa-globe"></i>Création de sites web</span><span class="marquee-dot"></span><span class="marquee-item"><i class="fa-solid fa-bag-shopping"></i>Boutiques en ligne</span><span class="marquee-dot"></span><span class="marquee-item"><i class="fa-solid fa-bullseye"></i>Publicité Meta &amp; TikTok Ads</span><span class="marquee-dot"></span><span class="marquee-item"><i class="fa-solid fa-magnifying-glass-chart"></i>Google Ads &amp; visibilité locale</span><span class="marquee-dot"></span><span class="marquee-item"><i class="fa-solid fa-clapperboard"></i>Production vidéo</span><span class="marquee-dot"></span><span class="marquee-item"><i class="fa-solid fa-camera"></i>Shooting photo</span><span class="marquee-dot"></span><span class="marquee-item"><i class="fa-solid fa-hashtag"></i>Gestion des réseaux sociaux</span><span class="marquee-dot"></span><span class="marquee-item"><i class="fa-solid fa-pen-nib"></i>Logo &amp; identité visuelle</span><span class="marquee-dot"></span></div>
         </div>
     </div>
 
@@ -946,7 +947,7 @@ section:first-of-type:has(>div>.hero-grid){padding-top:20px}
                     <div class="lg:col-span-5">
                         <div class="p-6 sm:p-8 rounded-2xl bg-black border border-brand-gold/40 space-y-6">
                             <div>
-                                <div class="text-xs text-brand-gold uppercase tracking-wider font-semibold mb-2">Notre valeur ajoutée • 7j/7</div>
+                                <div class="text-xs text-brand-gold uppercase tracking-wider font-semibold mb-2">Notre valeur ajoutée</div>
                                 <div class="font-display font-bold text-lg sm:text-xl text-white leading-relaxed">
                                     "Une image moderne, rassurante et professionnelle qui met en valeur vos produits et votre conseil."
                                 </div>
@@ -966,7 +967,7 @@ section:first-of-type:has(>div>.hero-grid){padding-top:20px}
             <div id="simulateur" class="text-center max-w-3xl mx-auto mb-10 reveal active">
                 <span class="text-brand-gold font-semibold text-xs uppercase tracking-[0.2em]" style="color: rgb(201, 144, 26);"><i class="fa-solid fa-sliders mr-2 text-brand-gold" style="color: rgb(201, 144, 26);"></i>Configurateur Express</span>
                 <h3 class="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl mt-2">
-                    Estimez votre pack <span class="text-brand-gold" style="color: rgb(201, 144, 26);">sans engagement</span>
+                    Estimez votre pack <span class="text-brand-gold" style="color: rgb(201, 144, 26);">en quelques clics</span>
                 </h3>
             </div>
 
@@ -1067,7 +1068,7 @@ section:first-of-type:has(>div>.hero-grid){padding-top:20px}
                     <div class="lg:col-span-5 bg-black/90 rounded-2xl p-6 border border-brand-gold/30 flex flex-col justify-between h-full">
                         <div>
                             <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
-                                <span class="text-xs font-bold uppercase tracking-wider text-brand-gold" style="color: rgb(201, 144, 26);">Votre Pack Sans Engagement</span>
+                                <span class="text-xs font-bold uppercase tracking-wider text-brand-gold" style="color: rgb(201, 144, 26);">Votre pack</span>
                                 <span id="sim-badge" class="px-2.5 py-0.5 rounded-md bg-brand-gold/20 text-brand-gold text-xs font-bold" style="color: rgb(201, 144, 26);">Pack Croissance</span>
                             </div>
 
@@ -1083,7 +1084,7 @@ section:first-of-type:has(>div>.hero-grid){padding-top:20px}
                                 <i class="fa-solid fa-file-signature text-lg"></i>
                                 <span>Demander mon devis gratuit</span>
                             </button>
-                            <p class="text-[11px] text-center text-brand-goldLight/90 font-medium">✓ 100% Sans engagement • Audit initial offert</p>
+                            <p class="text-[11px] text-center text-brand-goldLight/90 font-medium">✓ Audit initial offert</p>
                         </div>
                     </div>
 
@@ -1120,7 +1121,7 @@ section:first-of-type:has(>div>.hero-grid){padding-top:20px}
                 </div>
                 <div class="glass-card rounded-3xl p-6 text-center reveal active">
                     <div class="w-12 h-12 rounded-2xl bg-brand-gold/15 border border-brand-gold/40 flex items-center justify-center mx-auto mb-4 text-brand-gold text-xl" style="color: rgb(201, 144, 26);"><i class="fa-solid fa-handshake"></i></div>
-                    <h3 class="font-display font-bold text-white text-lg mb-2">Jugez sur pièces, sans engagement</h3>
+                    <h3 class="font-display font-bold text-white text-lg mb-2">Jugez sur pièces</h3>
                     <p class="text-gray-400 text-sm">Un échange gratuit pour comprendre votre besoin, puis une proposition claire. Aucun contrat bloquant.</p>
                 </div>
             </div>
@@ -1146,12 +1147,12 @@ section:first-of-type:has(>div>.hero-grid){padding-top:20px}
                 
                 <!-- Infos & Arguments -->
                 <div class="lg:col-span-5 space-y-6 reveal active">
-                    <span class="text-brand-gold font-semibold text-xs uppercase tracking-[0.2em]" style="color: rgb(201, 144, 26);"><i class="fa-solid fa-bolt mr-2 text-brand-gold" style="color: rgb(201, 144, 26);"></i>Passons à l'action • Sans Engagement</span>
+                    <span class="text-brand-gold font-semibold text-xs uppercase tracking-[0.2em]" style="color: rgb(201, 144, 26);"><i class="fa-solid fa-bolt mr-2 text-brand-gold" style="color: rgb(201, 144, 26);"></i>Passons à l'action</span>
                     <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl leading-tight">
                         Prêt à donner un nouvel élan à votre <span class="text-brand-gold" style="color: rgb(201, 144, 26);">présence digitale</span> ?
                     </h2>
                     <p class="text-gray-400 text-base leading-relaxed">
-                        <strong>Marketing+</strong> met l'énergie d'une équipe jeune et créative au service de votre visibilité — <strong>disponible 7j/7 et avec des offres 100% sans engagement</strong>.
+                        <strong>Marketing+</strong> met l'énergie d'une équipe jeune et créative au service de votre visibilité.
                     </p>
 
                     <div class="space-y-4 pt-2">
@@ -1170,7 +1171,7 @@ section:first-of-type:has(>div>.hero-grid){padding-top:20px}
                                 <i class="fa-solid fa-calendar-check"></i>
                             </div>
                             <div>
-                                <h4 class="font-bold text-white text-sm">Équipe jeune disponible 7j/7</h4>
+                                <h4 class="font-bold text-white text-sm">Une équipe proche de vous</h4>
                                 <p class="text-xs text-gray-400 mt-1">Réactivité constante même le week-end, tournages sur place et interlocuteur dédié.</p>
                             </div>
                         </div>
@@ -1185,10 +1186,10 @@ section:first-of-type:has(>div>.hero-grid){padding-top:20px}
                         <div class="border-b border-white/10 pb-4 mb-2 flex flex-wrap items-center justify-between gap-2">
                             <div>
                                 <h3 class="font-display font-bold text-2xl text-white" style="text-wrap:balance"><i class="fa-solid fa-file-signature mr-2 text-brand-gold" style="color: rgb(201, 144, 26);"></i>Vous préférez nous écrire&#8239;?</h3>
-                                <p class="text-xs text-gray-400 mt-1">Décrivez votre projet en 30 secondes : vous recevez un audit et un devis gratuits sous 2h.</p>
+                                <p class="text-xs text-gray-400 mt-1">Décrivez votre projet en 30 secondes : vous recevez un audit et un devis gratuits sous 24h.</p>
                             </div>
                             <span class="px-3 py-1 rounded-full bg-brand-gold/15 border border-brand-gold/40 text-brand-gold text-xs font-bold" style="color: rgb(201, 144, 26);">
-                                Sans engagement
+                                Gratuit
                             </span>
                         </div>
 
@@ -1263,7 +1264,7 @@ section:first-of-type:has(>div>.hero-grid){padding-top:20px}
                     </div>
                     <p class="text-white font-bold text-base max-w-md">Vous avez la marque. <span class="text-brand-gold" style="color:#C9901A">On a le plus.</span></p>
                     <p class="text-gray-400 text-sm max-w-md leading-relaxed">
-                        Agence de marketing digital 360° portée par une équipe jeune et créative disponible 7j/7. Toutes nos offres sont sans engagement : nous accompagnons les PME, parapharmacies, opticiens, cabinets médicaux, agences de location, boucheries et autres dans leur présence digitale.
+                        Agence de marketing digital 360° portée par une équipe jeune et créative. Nous accompagnons les commerces, les cabinets, les PME et les marques en ligne, à Casablanca et partout au Maroc.
                     </p>
                     <div class="flex items-center gap-3 pt-2">
                         <a id="social-instagram" href="https://www.instagram.com/lemarketingplus?bqrl=dXQ5a3Z3ZnVhZDJu" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 rounded-xl bg-brand-card border border-white/10 flex items-center justify-center text-gray-300 hover:text-brand-gold hover:border-brand-gold transition-colors"><i class="fa-brands fa-instagram"></i></a>
@@ -1316,9 +1317,8 @@ section:first-of-type:has(>div>.hero-grid){padding-top:20px}
             </div>
 
             <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
-                <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-4"><p>© <span id="year">2026</span> Marketing+ — Moroccan Digital Agency. Tous droits réservés.</p><nav aria-label="Informations légales" class="flex flex-wrap justify-center gap-x-4 gap-y-1"><a href="/a-propos" class="hover:text-brand-gold transition-colors">À propos</a><a href="/mentions-legales" class="hover:text-brand-gold transition-colors">Mentions légales</a><a href="/confidentialite" class="hover:text-brand-gold transition-colors">Confidentialité</a></nav></div>
+                <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-4"><p>© <span id="year">2026</span> Marketing+ — Moroccan Digital Agency. Tous droits réservés.</p><nav aria-label="Informations légales" class="flex flex-wrap justify-center" style="gap:4px 18px"><a href="/a-propos" class="hover:text-brand-gold transition-colors">À propos</a><a href="/mentions-legales" class="hover:text-brand-gold transition-colors">Mentions légales</a><a href="/confidentialite" class="hover:text-brand-gold transition-colors">Confidentialité</a></nav></div>
                 <div class="flex items-center gap-4">
-                    <p>Équipe jeune &amp; réactive • Disponible 7j/7 • Offres sans engagement.</p>
                     <button id="cms-open-trigger" type="button" style="display:none" aria-hidden="true" tabindex="-1" class="text-gray-500 hover:text-brand-gold transition-colors flex items-center gap-1.5" title="Ouvrir le studio d'édition Marketing+">
                         <i class="fa-solid fa-sliders"></i>
                         <span>Admin CMS</span>
@@ -1890,7 +1890,7 @@ Créatives publicitaires sur-mesure</textarea>
             <button type="button" id="lead-close" aria-label="Fermer" style="position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:12px;background:rgba(255,255,255,.08);color:#fff;border:0;cursor:pointer"><i class="fa-solid fa-xmark"></i></button>
             <div style="padding-right:40px;margin-bottom:18px">
                 <div id="lead-title" style="font-weight:800;font-size:22px;color:#fff;line-height:1.3"><i class="fa-solid fa-file-signature" style="color:#D49B27;margin-right:8px"></i>Demandez votre audit &amp; devis</div>
-                <div style="font-size:13px;color:#BDBDC7;margin-top:4px">30 secondes • Réponse rapide • 100% sans engagement</div>
+                <div style="font-size:13px;color:#BDBDC7;margin-top:4px">30 secondes • Réponse rapide</div>
             </div>
             <form id="lead-quick-form" style="display:flex;flex-direction:column;gap:14px">
                 <div class="lead-row">
@@ -2224,7 +2224,7 @@ Créatives publicitaires sur-mesure</textarea>
                     <div class="lg:col-span-5">
                         <div class="p-6 sm:p-8 rounded-2xl bg-black border border-brand-gold/40 space-y-6">
                             <div>
-                                <div class="text-xs text-brand-gold uppercase tracking-wider font-semibold mb-2">Notre valeur ajoutée • 7j/7</div>
+                                <div class="text-xs text-brand-gold uppercase tracking-wider font-semibold mb-2">Notre valeur ajoutée</div>
                                 <div class="font-display font-bold text-lg sm:text-xl text-white leading-relaxed">
                                     "${data.focus}"
                                 </div>
@@ -2498,7 +2498,7 @@ Créatives publicitaires sur-mesure</textarea>
   "heroBadgeTeam": "Équipe Jeune & Créative • Dispo 7j/7",
   "heroBadgeOffer": "Offres 100% Sans Engagement",
   "heroTitle": "Agence marketing digital au Maroc : développez votre image de marque.",
-  "heroSubtitle": "Quel que soit votre secteur, Marketing+ et son équipe jeune, disponible 7j/7, gèrent vos réseaux sociaux, vos vidéos, vos publicités ciblées et votre site web. En toute liberté, sans contrat bloquant.",
+  "heroSubtitle": "Quel que soit votre secteur, Marketing+ prend en main vos réseaux sociaux, vos vidéos, vos publicités ciblées et votre site web, pour une marque qu’on remarque et qu’on retient.",
   "servicesBanner": "Toutes nos offres sont SANS ENGAGEMENT !",
   "refTitle": "Une équipe qui a déjà travaillé sur de grands projets",
   "refIntro": "Au fil de leurs parcours, les membres de notre équipe ont contribué à des projets de communication et de marketing digital pour de grandes marques et institutions. Cette expérience, nous la mettons aujourd'hui au service de votre entreprise, quelle que soit sa taille.",
@@ -2595,7 +2595,7 @@ Créatives publicitaires sur-mesure</textarea>
                 "Donnez à votre entreprise la présence digitale qu'elle mérite, sans engagement."
             ],
             heroSubtitle: [
-                "Quel que soit votre secteur, Marketing+ et son équipe jeune, disponible 7j/7, gèrent vos réseaux sociaux, vos vidéos, vos publicités ciblées et votre site web. En toute liberté, sans contrat bloquant.",
+                "Quel que soit votre secteur, Marketing+ prend en main vos réseaux sociaux, vos vidéos, vos publicités ciblées et votre site web, pour une marque qu’on remarque et qu’on retient.",
                 "Avec Marketing+, profitez de la réactivité d'une équipe jeune disponible même le week-end (7j/7). Création de sites web, vidéos Reels, shooting photo et publicités ciblées pour tous les professionnels — 100% sans engagement."
             ]
         };
@@ -2795,12 +2795,12 @@ Créatives publicitaires sur-mesure</textarea>
                             Une équipe jeune à vos côtés, même le week-end !
                         </h3>
                         <p class="text-gray-300 text-sm leading-relaxed">
-                            Contrairement aux agences classiques fermées le week-end, <strong>${cmsState.brandName}+</strong> reste disponible <strong>7j/7</strong> pour suivre vos campagnes, vos tournages et vos besoins urgents — <strong>le tout 100% sans engagement</strong>.
+                            Contrairement aux agences classiques fermées le week-end, <strong>${cmsState.brandName}+</strong> reste disponible <strong>7j/7</strong> pour suivre vos campagnes, vos tournages et vos besoins urgents.
                         </p>
                     </div>
                     <div class="mt-6">
                         <a href="#contact" class="w-full py-3.5 px-5 rounded-2xl bg-white text-black hover:bg-brand-gold font-bold text-sm transition-colors flex items-center justify-center gap-2">
-                            <span>Démarrer sans engagement</span>
+                            <span>Démarrer mon projet</span>
                             <i class="fa-solid fa-arrow-right"></i>
                         </a>
                     </div>
@@ -2994,8 +2994,8 @@ Créatives publicitaires sur-mesure</textarea>
                 if (parsed.cmsState) {
                     cmsState = { ...defaultCMSState, ...parsed.cmsState };
                     // Anciens textes par défaut mémorisés dans ce navigateur : on prend les nouveaux
-                    const oldDefaults = {"seoTitle": "Agence Marketing Digital Maroc – Sans Engagement | Marketing+", "seoDescription": "Agence jeune et réactive 7j/7 : gestion de pages, publicité, shooting vidéo et création de sites. Sans engagement. Échangeons sur votre projet.", "heroTitle": "Développez votre image de marque et votre présence digitale.", "heroSubtitle": "Parapharmacies, opticiens, agences de location de voitures, cabinets médicaux, boucheries, boutiques en ligne et autres : Marketing+ et ses équipes jeunes disponibles 7j/7 déploient vos réseaux sociaux, vidéos, publicités ciblées et votre site web — en toute liberté, sans contrat bloquant."};
-                    Object.keys(oldDefaults).forEach(k => { if (cmsState[k] === oldDefaults[k]) cmsState[k] = defaultCMSState[k]; });
+                    const oldDefaults = {"seoTitle": ["Agence Marketing Digital Maroc – Sans Engagement | Marketing+"], "seoDescription": ["Agence jeune et réactive 7j/7 : gestion de pages, publicité, shooting vidéo et création de sites. Sans engagement. Échangeons sur votre projet."], "heroTitle": ["Développez votre image de marque et votre présence digitale."], "heroSubtitle": ["Parapharmacies, opticiens, agences de location de voitures, cabinets médicaux, boucheries, boutiques en ligne et autres : Marketing+ et ses équipes jeunes disponibles 7j/7 déploient vos réseaux sociaux, vidéos, publicités ciblées et votre site web — en toute liberté, sans contrat bloquant.", "Quel que soit votre secteur, Marketing+ et son équipe jeune, disponible 7j/7, gèrent vos réseaux sociaux, vos vidéos, vos publicités ciblées et votre site web. En toute liberté, sans contrat bloquant."]};
+                    Object.keys(oldDefaults).forEach(k => { if (oldDefaults[k].includes(cmsState[k])) cmsState[k] = defaultCMSState[k]; });
                 }
                 if (parsed.sectorsData) {
                     Object.assign(sectorsData, parsed.sectorsData);
