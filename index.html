@@ -627,6 +627,121 @@ section:first-of-type:has(>div>.hero-grid){padding-top:20px}
         </div>
     </div>
 
+<!-- ==================== RÉALISATIONS : « Ils avaient la marque. On a ajouté le plus. » ==================== -->
+<style>
+#realisations{--g:#C9901A;--a:#F59E0B;--l:#FDE68A;position:relative;padding:84px 0 92px;background:#070708;overflow:hidden}
+#realisations::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 0,rgba(201,144,26,.17),transparent 70%);pointer-events:none}
+.rl-head{position:relative;margin:0 0 34px;padding:0 max(16px,calc((100% - 1216px)/2));display:flex;align-items:end;justify-content:space-between;gap:24px}
+.rl-head h2{margin:0;color:#fff;font-weight:800;font-size:clamp(1.9rem,4.6vw,3.2rem);line-height:1.1;letter-spacing:-.025em}
+.rl-head h2 span{display:block;color:var(--a)}
+.rl-head p{margin:12px 0 0;color:#BDBDC7;font-size:16px;max-width:34em}
+.rl-nav{display:flex;gap:10px;flex:none}
+.rl-nav button{width:48px;height:48px;border-radius:50%;border:1px solid #34343c;background:#16161A;color:#fff;font-size:20px;cursor:pointer;transition:.2s}
+.rl-nav button:hover{border-color:var(--g);color:var(--l)}
+.rl-row{position:relative;display:flex;gap:20px;margin:0;padding:6px max(16px,calc((100% - 1216px)/2)) 18px;list-style:none;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 max(16px,calc((100% - 1216px)/2));scrollbar-width:none}
+.rl-row::-webkit-scrollbar{display:none}
+.rl-c{flex:0 0 min(78vw,318px);scroll-snap-align:start;display:flex;flex-direction:column;min-width:0}
+.rl-m{position:relative;display:block;width:100%;aspect-ratio:4/5;padding:0;border:1px solid #2b2b31;border-radius:24px;overflow:hidden;background:#101013;cursor:pointer;transition:border-color .4s,box-shadow .4s}
+.rl-m img,.rl-m video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.rl-m img{filter:grayscale(1) brightness(.42) contrast(.9);transition:filter .5s}
+.rl-m video{opacity:0}
+.rl-p{position:absolute;left:50%;top:50%;width:92px;height:92px;margin:-46px;transition:transform .65s cubic-bezier(.3,1.3,.5,1),left .65s cubic-bezier(.4,0,.2,1),top .65s cubic-bezier(.4,0,.2,1);filter:drop-shadow(0 0 16px rgba(245,158,11,.65));animation:rl-b 2.2s ease-in-out infinite}
+@keyframes rl-b{50%{filter:drop-shadow(0 0 30px rgba(245,158,11,1))}}
+.rl-k{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
+.rl-t{padding:18px 4px 0}
+.rl-t h3{margin:0;color:#fff;font-weight:800;font-size:1.3rem;line-height:1.22;letter-spacing:-.015em}
+.rl-q{display:block;min-height:2.44em;color:#75757f;transition:color .3s}
+.rl-q b{color:var(--a);font-weight:800}
+.rl-q em{font-style:normal;display:none}
+.rl-w{margin:10px 0 0;color:#A9A9B4;font-size:14.5px;line-height:1.5;opacity:0;transform:translateY(8px);transition:.4s .25s}
+.rl-w strong{color:var(--l);font-weight:700}
+.on .rl-m{border-color:var(--g);box-shadow:0 18px 50px -18px rgba(245,158,11,.55)}
+.on .rl-m img{filter:none}
+.on .rl-p{left:calc(100% - 38px);top:38px;transform:scale(.5) rotate(360deg);animation:none}
+.on .rl-q{color:var(--a)}
+.on .rl-q i{display:none}.on .rl-q em{display:inline}
+.on .rl-w{opacity:1;transform:none}
+.rl-q i{font-style:normal}
+.rl-v .rl-m{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;border:2px dashed rgba(201,144,26,.75);background:radial-gradient(circle at 50% 42%,rgba(201,144,26,.3),#101013 68%);text-decoration:none}
+.rl-v .rl-m svg{width:132px;height:132px;filter:drop-shadow(0 0 22px rgba(245,158,11,.8))}
+.rl-v .rl-m span{color:#fff;font-weight:800;font-size:1.25rem}
+.rl-v .rl-q{color:var(--a)}
+.rl-btn{display:inline-flex;margin-top:10px;padding:13px 20px;border-radius:14px;background:linear-gradient(135deg,#D49B27,#B88014);color:#000!important;font-weight:800;font-size:15px;text-decoration:none}
+#realisations :focus-visible{outline:3px solid var(--l);outline-offset:3px}
+@media(max-width:639px){#realisations{padding:60px 0 66px}.rl-nav{display:none}.rl-head{margin-bottom:24px}}
+@media(prefers-reduced-motion:reduce){#realisations *{animation:none!important;transition:none!important}}
+</style>
+<section id="realisations" aria-labelledby="rl-titre">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <linearGradient id="rl-or" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E2AE3C"/><stop offset="1" stop-color="#B57A12"/></linearGradient>
+    <symbol id="rl-plus" viewBox="0 0 100 100"><path d="M37 8h26v29h29v26H63v29H37V63H8V37h29z" fill="url(#rl-or)" stroke="#fff" stroke-width="6" stroke-linejoin="round"/></symbol>
+  </defs></svg>
+  <div class="rl-head">
+    <div>
+      <h2 id="rl-titre">Ils avaient la marque. <span>On a ajouté le plus.</span></h2>
+      <p>Touchez le + pour voir ce qu’on a fait.</p>
+    </div>
+    <div class="rl-nav"><button type="button" aria-label="Réalisations précédentes">←</button><button type="button" aria-label="Réalisations suivantes">→</button></div>
+  </div>
+  <ul class="rl-row" id="rl-row" tabindex="0" aria-label="Nos réalisations">
+    <li class="rl-c"><button type="button" class="rl-m" aria-pressed="false" aria-label="Une boucherie : voir le plus ajouté"><img src="/realisations/comptoir-du-frais.webp" alt="" loading="lazy" decoding="async" width="540" height="676"><video muted="" loop="" playsinline="" preload="none" aria-hidden="true" tabindex="-1"></video><canvas class="rl-k"></canvas><svg class="rl-p" aria-hidden="true"><use href="#rl-plus"></use></svg></button><div class="rl-t"><h3>Une boucherie<span class="rl-q"><b>+</b> <i>?</i><em>une page qui donne faim</em></span></h3><p class="rl-w"><strong>Le Comptoir du Frais</strong><br>Page, shooting, visuels, vidéos et campagnes, en partant de zéro.</p></div></li>
+    <li class="rl-c"><button type="button" class="rl-m" aria-pressed="false" aria-label="Des sneakers : voir le plus ajouté"><img src="/realisations/rava-mode.webp" alt="" loading="lazy" decoding="async" width="540" height="676"><video muted="" loop="" playsinline="" preload="none" aria-hidden="true" tabindex="-1"></video><canvas class="rl-k"></canvas><svg class="rl-p" aria-hidden="true"><use href="#rl-plus"></use></svg></button><div class="rl-t"><h3>Des sneakers<span class="rl-q"><b>+</b> <i>?</i><em>un bouton qu’on n’oublie pas</em></span></h3><p class="rl-w"><strong>Rava Mode</strong><br>Une landing page qui change de couleur avec la paire choisie.</p></div></li>
+    <li class="rl-c"><button type="button" class="rl-m" aria-pressed="false" aria-label="Une parapharmacie : voir le plus ajouté"><img src="/realisations/para-green-secret.webp" alt="" loading="lazy" decoding="async" width="540" height="676"><video muted="" loop="" playsinline="" preload="none" aria-hidden="true" tabindex="-1"></video><canvas class="rl-k"></canvas><svg class="rl-p" aria-hidden="true"><use href="#rl-plus"></use></svg></button><div class="rl-t"><h3>Une parapharmacie<span class="rl-q"><b>+</b> <i>?</i><em>un secret qui n’en est plus un</em></span></h3><p class="rl-w"><strong>Para Green Secret</strong><br>Page Instagram, visuels, vidéos et campagnes, en partant de zéro.</p></div></li>
+    <li class="rl-c"><button type="button" class="rl-m" aria-pressed="false" aria-label="Une pédiatre : voir le plus ajouté"><img src="/realisations/dr-hanae.webp" alt="" loading="lazy" decoding="async" width="540" height="676"><video muted="" loop="" playsinline="" preload="none" aria-hidden="true" tabindex="-1"></video><canvas class="rl-k"></canvas><svg class="rl-p" aria-hidden="true"><use href="#rl-plus"></use></svg></button><div class="rl-t"><h3>Une pédiatre<span class="rl-q"><b>+</b> <i>?</i><em>des conseils que les parents comprennent</em></span></h3><p class="rl-w"><strong>Dr Hanae Abdelaoui</strong><br>Nouvelle identité, conseils clairs et vidéos sur les réseaux sociaux.</p></div></li>
+    <li class="rl-c"><button type="button" class="rl-m" aria-pressed="false" aria-label="Une page à zéro : voir le plus ajouté"><img src="/realisations/parateams.webp" alt="" loading="lazy" decoding="async" width="540" height="676"><video muted="" loop="" playsinline="" preload="none" aria-hidden="true" tabindex="-1"></video><canvas class="rl-k"></canvas><svg class="rl-p" aria-hidden="true"><use href="#rl-plus"></use></svg></button><div class="rl-t"><h3>Une page à zéro<span class="rl-q"><b>+</b> <i>?</i><em>une présence qui dure depuis 2021</em></span></h3><p class="rl-w"><strong>Parateams</strong><br>Visuels, vidéos, lancements et temps forts sur Instagram, sans engagement.</p></div></li>
+    <li class="rl-c"><button type="button" class="rl-m" aria-pressed="false" aria-label="Un salon de beauté : voir le plus ajouté"><img src="/realisations/inabelle.webp" alt="" loading="lazy" decoding="async" width="540" height="676"><video muted="" loop="" playsinline="" preload="none" aria-hidden="true" tabindex="-1"></video><canvas class="rl-k"></canvas><svg class="rl-p" aria-hidden="true"><use href="#rl-plus"></use></svg></button><div class="rl-t"><h3>Un salon de beauté<span class="rl-q"><b>+</b> <i>?</i><em>des images qui détendent déjà</em></span></h3><p class="rl-w"><strong>InaBelle Beauty &amp; Spa</strong><br>Tournages sur place et vidéos pour les réseaux sociaux.</p></div></li>
+    <li class="rl-c rl-v"><a class="rl-m" href="rendez-vous.html" aria-label="Votre marque : prendre rendez-vous"><svg aria-hidden="true"><use href="#rl-plus"></use></svg><span>À vous ?</span></a><div class="rl-t"><h3>Votre marque<span class="rl-q" style="min-height:0"><b>+</b> ?</span></h3><a class="rl-btn" href="rendez-vous.html">Trouver mon plus →</a></div></li>
+  </ul>
+</section>
+<script>
+(function () {
+  var row = document.getElementById('rl-row'), sec = document.getElementById('realisations');
+  if (!row) return;
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, cards = [].slice.call(row.querySelectorAll('.rl-c:not(.rl-v)')), cur = null, seen = false;
+  cards.forEach(off); // état de départ propre (utile après un export du CMS)
+  function boom(c) {
+    if (calm) return;
+    var k = c.querySelector('canvas'), b = k.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1), g = k.getContext('2d');
+    k.width = b.width * d; k.height = b.height * d; g.scale(d, d);
+    var P = [], t0 = performance.now(), i;
+    for (i = 0; i < 130; i++) { var a = Math.random() * 6.28, v = 60 + Math.random() * Math.random() * 520; P.push([Math.cos(a) * v, Math.sin(a) * v, 1 + Math.random() * 3.4, ['#F59E0B', '#FDE68A', '#C9901A'][i % 3], .5 + Math.random() * .7]); }
+    (function f(now) {
+      var t = (now - t0) / 1000; g.clearRect(0, 0, b.width, b.height);
+      if (t > 1.2) return;
+      P.forEach(function (p) { var q = t / p[4]; if (q > 1 || t < 0) return; var e = (1 - Math.exp(-3.4 * t)) / 3.4; g.globalAlpha = 1 - q; g.fillStyle = p[3]; g.beginPath(); g.arc(b.width / 2 + p[0] * e * 1.6, b.height / 2 + p[1] * e * 1.6 + 60 * t * t, p[2], 0, 7); g.fill(); });
+      requestAnimationFrame(f);
+    })(t0);
+  }
+  function off(c) { c.classList.remove('on'); c.querySelector('button').setAttribute('aria-pressed', 'false'); var v = c.querySelector('video'); v.pause(); v.style.opacity = 0; }
+  function on(c) {
+    if (cur && cur !== c) off(cur);
+    cur = c; c.classList.add('on'); c.querySelector('button').setAttribute('aria-pressed', 'true'); boom(c);
+    var v = c.querySelector('video'); v.muted = true;
+    if (calm) return;
+    if (!v.src) v.src = c.querySelector('img').getAttribute('src').replace('.webp', '.mp4');
+    var p = v.play(); if (p && p.catch) p.catch(function () {});
+  }
+  cards.forEach(function (c) {
+    c.querySelector('video').addEventListener('playing', function () { if (c === cur) this.style.opacity = 1; });
+    c.querySelector('button').addEventListener('click', function () {
+      if (c === cur) { off(c); cur = null; } else on(c);
+      var a = c.getBoundingClientRect(), r = row.getBoundingClientRect();
+      if (a.left < r.left || a.right > r.right) c.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', inline: 'center', block: 'nearest' });
+    });
+  });
+  function go(s) { row.scrollBy({ left: s * (cards[0].offsetWidth + 20) * 2, behavior: calm ? 'auto' : 'smooth' }); }
+  var nb = sec.querySelectorAll('.rl-nav button'); nb[0].onclick = function () { go(-1); }; nb[1].onclick = function () { go(1); };
+  row.addEventListener('keydown', function (e) { if (e.target !== row) return; if (e.key === 'ArrowRight') { e.preventDefault(); go(.5); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(-.5); } });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      var v = cur && cur.querySelector('video');
+      if (es[0].isIntersecting) { if (!seen) { seen = true; setTimeout(function () { if (!cur) on(cards[0]); }, 700); } else if (v && v.src && !calm) v.play().catch(function () {}); }
+      else if (v) v.pause();
+    }, { threshold: .35 }).observe(row);
+  }
+})();
+</script>
+
     <!-- ==================== SECTION SERVICES 360° (MISE EN AVANT AVANT LES SECTEURS AVEC "SANS ENGAGEMENT") ==================== -->
     <section id="services" class="py-24 bg-brand-dark/60 border-b border-white/5 relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
