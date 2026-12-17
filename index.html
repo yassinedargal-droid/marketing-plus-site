@@ -458,7 +458,7 @@ document.addEventListener('DOMContentLoaded',function(){
 .hero-left>*{order:6}
 .hero-left>.hero-badges{order:1;margin-bottom:12px}
 .hero-left>.hero-badges>div:first-child{display:none}
-.hero-left>h1{order:2;font-size:1.75rem;margin-bottom:14px}
+.hero-left>h1{order:2;font-size:1.75rem;text-wrap:balance;margin-bottom:14px}
 .hero-right{order:3;margin-bottom:16px}
 .hero-left>#hero-cta{order:4}
 .hero-left>h1+div{order:5;margin-bottom:18px}
@@ -492,7 +492,7 @@ section:first-of-type:has(>div>.hero-grid){padding-top:20px}
                         </div>
                     </div>
 
-                    <h1 style="--d:.1s" class="hero-rise font-display font-extrabold text-[2.1rem] sm:text-5xl lg:text-6xl leading-[1.1] sm:leading-[1.12] tracking-tight mb-5 sm:mb-6">Agence marketing digital au Maroc : développez votre <span class="gold-gradient-text">image de marque</span>.</h1>
+                    <h1 style="--d:.1s" class="hero-rise font-display font-extrabold text-[2.1rem] sm:text-5xl lg:text-6xl leading-[1.1] sm:leading-[1.12] tracking-tight mb-5 sm:mb-6">Agence marketing digital au Maroc : développez votre <span class="gold-gradient-text">image de marque</span>.</h1>
 
                     <div style="--d:.22s" class="hero-rise sm:hidden mb-6">
                         <div class="text-[15px] text-gray-200 leading-relaxed px-1">
@@ -2578,7 +2578,7 @@ Créatives publicitaires sur-mesure</textarea>
 
             const escHero = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
             const h1 = document.querySelector('h1');
-            if (h1) h1.innerHTML = escHero(cmsState.heroTitle).replace(/(image de marque)/i, '<span class="gold-gradient-text">$1</span>');
+            if (h1) h1.innerHTML = escHero(cmsState.heroTitle).replace(/ ([:;!?])/g, '\u00a0$1').replace(/(image de marque)/i, '<span class="gold-gradient-text">$1</span>');
 
             const heroP = document.querySelector('section:first-of-type p');
             if (heroP) heroP.innerHTML = escHero(cmsState.heroSubtitle).replace(/(Marketing\+)/, '<strong class="text-white">$1</strong>').replace(/(7j\/7)/, '<strong class="text-white">$1</strong>');
