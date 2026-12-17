@@ -293,6 +293,24 @@ def service_page(s):
     return path, page(path, s['title'], s['desc'], body, 'services', ld)
 
 
+def realisations(choix, titre):
+    """Reprend la section « On a ajouté le plus » de index.html avec les clients choisis : {fichier: texte avec la ville}."""
+    s = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+    css = re.search(r'<style>\n#realisations\{[\s\S]*?</style>', s).group(0)
+    sec = re.search(r'<section id="realisations"[\s\S]*?</section>\s*<script>[\s\S]*?</script>', s).group(0)
+    lis = re.findall(r'<li class="rl-c[\s\S]*?</li>', sec)
+    out = []
+    for f, txt in choix.items():
+        li = next(x for x in lis if '/realisations/%s.webp' % f in x)
+        out.append(re.sub(r'(</strong><br>)[\s\S]*?</p>', lambda m: m.group(1) + e(txt) + '</p>', li))
+    out.append(next(x for x in lis if 'rl-v' in x))
+    sec = re.sub(r'(<ul class="rl-row"[^>]*>)[\s\S]*?(</ul>)', lambda m: m.group(1) + '\n' + '\n'.join(out) + '\n' + m.group(2), sec)
+    sec = re.sub(r'(<h2 id="rl-titre">)[\s\S]*?( <span>)', lambda m: m.group(1) + e(titre) + m.group(2), sec)
+    sec = sec.replace('href="rendez-vous.html"', 'href="/rendez-vous.html"')
+    css = css.replace('</style>', '@media(min-width:1000px){.rl-c{flex-basis:calc((100% - 60px)/4)}.rl-nav{display:none}}\n</style>')
+    return css + '\n' + sec
+
+
 def casa_page():
     c = CASA
     items = [('/', 'Accueil'), (None, c['short'])]
@@ -310,6 +328,7 @@ def casa_page():
 {ctas}
 <div class="perks">{PERKS}</div>
 </div></section>
+{realisations(c['clients'], c['clients_t'])}
 <section class="blk"><div class="wrap">
 <h2>Ce que nous faisons pour les entreprises de Casablanca</h2>
 <p class="sub">Un seul service ou un accompagnement complet : vous choisissez.</p>

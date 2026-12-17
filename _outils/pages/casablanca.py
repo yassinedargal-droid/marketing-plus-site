@@ -6,6 +6,12 @@ CASA = {
     'desc': 'Votre agence marketing digital à Casablanca : réseaux sociaux, publicité, site web, vidéos et référencement Google. On se déplace chez vous, sans engagement.',
     'h1': ['Agence marketing digital à Casablanca.', 'Vous avez la marque. On a le plus.'],
     'intro': 'À Casablanca, vos clients ont le choix à chaque coin de rue. Ils comparent sur Google, regardent votre Instagram, puis décident. Marketing+ travaille votre image, vos réseaux sociaux, vos publicités et votre site web pour que votre entreprise soit celle qu’on remarque et qu’on retient.',
+    'clients_t': 'Ici aussi, ils avaient la marque.',
+    'clients': {
+        'comptoir-du-frais': 'Nouasseur, près de Casablanca. Page, shooting, visuels, vidéos et campagnes, en partant de zéro.',
+        'dr-hanae': 'Casablanca. Nouvelle identité, conseils clairs et vidéos sur les réseaux sociaux.',
+        'parateams': 'Casablanca. Visuels, vidéos, lancements et temps forts sur Instagram, sans engagement.',
+    },
     'services': [
         ('gestion-reseaux-sociaux', 'Réseaux sociaux', 'Une page Instagram, Facebook ou TikTok régulière et soignée, pour que votre commerce donne envie avant même la première visite.'),
         ('publicite-meta-tiktok', 'Publicité ciblée', 'Des campagnes réglées sur votre quartier, sur tout Casablanca ou au-delà, selon l’endroit d’où viennent vraiment vos clients.'),
