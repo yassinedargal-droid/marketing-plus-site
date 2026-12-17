@@ -465,7 +465,6 @@ document.addEventListener('DOMContentLoaded',function(){
 .hero-left>h1+div{order:5;margin-bottom:18px}
 .hero-right .animate-float{animation:none;max-width:none}
 .hero-right .hero-card{padding:0;border:0;background:none;box-shadow:none;overflow:visible}
-.hero-right .hero-card>.mt-4{display:none}
 section:first-of-type:has(>div>.hero-grid){padding-top:20px}
 }
 </style>
@@ -586,32 +585,95 @@ section:first-of-type:has(>div>.hero-grid){padding-top:20px}
                             })();
                             </script>
 
-                            <!-- Résumé Écosystème sous le logo -->
-                            <div class="mt-4 pt-4 border-t border-white/10 space-y-2.5">
-                                <div class="flex items-center justify-between text-xs">
-                                    <span class="text-gray-400 flex items-center gap-2"><i class="fa-solid fa-video text-brand-gold" style="color: rgb(201, 144, 26);"></i> Vidéo, Shooting &amp; Réseaux Sociaux</span>
-                                    <span class="text-white font-semibold">Inclus</span>
-                                </div>
-                                <div class="flex items-center justify-between text-xs">
-                                    <span class="text-gray-400 flex items-center gap-2"><i class="fa-solid fa-bullseye text-brand-gold" style="color: rgb(201, 144, 26);"></i> Publicité Meta, TikTok &amp; Google Ads</span>
-                                    <span class="text-white font-semibold">Inclus</span>
-                                </div>
-                                <div class="flex items-center justify-between text-xs">
-                                    <span class="text-gray-400 flex items-center gap-2"><i class="fa-solid fa-globe text-brand-gold" style="color: rgb(201, 144, 26);"></i> Création Sites Web &amp; E-commerce</span>
-                                    <span class="text-white font-semibold">Inclus</span>
-                                </div>
+                            <!-- « Et si c'était votre marque ? » : le visiteur écrit son nom, le film se rejoue avec -->
+                            <style>
+                            #ma-marque{margin-top:16px;text-align:left}
+                            #ma-marque label,#ma-marque .mq-t{display:block;margin:0 0 9px;color:#fff;font-weight:800;font-size:17px;line-height:1.3}
+                            #ma-marque form{display:flex;gap:8px;padding:6px;border-radius:16px;border:1.5px solid rgba(201,144,26,.7);background:#0B0B0D;transition:border-color .2s,box-shadow .2s}
+                            #ma-marque form:focus-within{border-color:#F59E0B;box-shadow:0 0 0 4px rgba(245,158,11,.2)}
+                            #ma-marque input{flex:1;min-width:0;border:0;background:none;outline:0;color:#fff;font:600 16px/1.2 inherit;font-family:inherit;padding:0 10px}
+                            #ma-marque input::placeholder{color:#8E8E99;font-weight:500}
+                            #ma-marque button,#ma-marque a{font-family:inherit;cursor:pointer}
+                            #ma-marque .mq-go{flex:none;border:0;border-radius:11px;min-height:46px;padding:0 16px;background:linear-gradient(135deg,#E5AC34,#B88014);color:#000;font-weight:800;font-size:15px;white-space:nowrap}
+                            #ma-marque .mq-fin{display:none;grid-template-columns:1fr auto auto;gap:8px}
+                            #ma-marque.fini .mq-fin{display:grid}#ma-marque.fini form,#ma-marque.fini label{display:none}
+                            #ma-marque .mq-fin button{min-height:50px;border-radius:13px;font-size:14px;font-weight:700;padding:0 14px;border:1px solid #3a3a42;background:#16161A;color:#fff}
+                            #ma-marque .mq-fin .mq-wa{border:0;background:linear-gradient(135deg,#E5AC34,#B88014);color:#000;font-weight:800;font-size:15px}
+                            #ma-marque .mq-fin .mq-t{grid-column:1/-1;overflow-wrap:anywhere;margin-bottom:2px}
+                            #ma-marque :focus-visible{outline:3px solid #FDE68A;outline-offset:2px}
+                            #ma-marque input:focus-visible{outline:0}
+                            .hero-right .animate-float{animation:none}
+                            #hero-film canvas{position:absolute;inset:0;width:100%;height:100%;display:none}
+                            #hero-film.perso canvas{display:block}
+                            #hero-film.boum{animation:mq-b .5s}
+                            @keyframes mq-b{20%{transform:translate(-5px,4px) rotate(-.6deg)}45%{transform:translate(5px,-4px) rotate(.6deg)}70%{transform:translate(-2px,2px)}}
+                            @media(max-width:639px){#ma-marque{margin-top:12px}#ma-marque label{font-size:16px;margin-bottom:7px}}
+                            @media(prefers-reduced-motion:reduce){#hero-film.boum{animation:none}}
+                            </style>
+                            <div id="ma-marque">
+                                <label for="mq-nom">Et si c’était votre marque ?</label>
+                                <form autocomplete="off"><input id="mq-nom" type="text" maxlength="32" placeholder="Écrivez son nom" enterkeyhint="go" autocomplete="organization" spellcheck="false"><button class="mq-go" type="submit">Voir le plus</button></form>
+                                <div class="mq-fin"><div class="mq-t" aria-live="polite"></div><button type="button" class="mq-wa">On en parle ?</button><button type="button" class="mq-lien">Partager</button><button type="button" class="mq-re" aria-label="Essayer un autre nom">↺</button></div>
                             </div>
-                        </div>
-
-                        <!-- Badge flottant inférieur -->
-                        <div class="hidden sm:flex items-center gap-3 glass-card px-4 py-3 rounded-2xl absolute -bottom-5 -right-4 z-20" style="bottom:-46px">
-                            <div class="w-9 h-9 rounded-xl bg-brand-gold/20 text-brand-gold flex items-center justify-center" style="color: rgb(201, 144, 26);">
-                                <i class="fa-solid fa-bolt"></i>
-                            </div>
-                            <div class="text-xs">
-                                <div class="font-bold text-white">Équipe jeune &amp; réactive</div>
-                                <div class="text-gray-400">Un interlocuteur dédié</div>
-                            </div>
+                            <script>
+                            (function () {
+                                var SRC = '/hero-marque/film.js', LIEN = 'https://www.lemarketingplus.com/?marque=';
+                                var box = document.getElementById('hero-film'), ui = document.getElementById('ma-marque'), inp = document.getElementById('mq-nom');
+                                if (!box || !ui || !window.Promise) return;
+                                var $ = function (c) { return ui.querySelector(c); }, v = box.querySelector('video'), cv, cx, pret, raf = 0, nom = '', calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+                                function net(s) { return String(s || '').replace(/[<>\u0000-\u001f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, '').replace(/\s+/g, ' ').trim().slice(0, 32); }
+                                function charger() {
+                                    return pret || (pret = new Promise(function (ok, non) {
+                                        var s = document.createElement('script'); s.src = SRC; s.onload = function () { window.mpFilm.pret.then(ok, non); }; s.onerror = non; document.head.appendChild(s);
+                                    }).then(function () {
+                                        cv = document.createElement('canvas'); cv.setAttribute('aria-hidden', 'true'); cv.width = cv.height = Math.max(600, Math.min(800, Math.round(box.clientWidth * Math.min(2, devicePixelRatio || 1)))); cx = cv.getContext('2d'); box.appendChild(cv);
+                                    })['catch'](function (e) { pret = null; throw e; }));
+                                }
+                                function fixe() { if (raf) return; box.classList.add('perso'); if (v) v.pause(); mpFilm.render(cx, 2.75, nom); }
+                                function video() { cancelAnimationFrame(raf); raf = 0; box.classList.remove('perso'); if (v && v.src && !calme) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } }
+                                if (v) v.addEventListener('playing', function () { if (box.classList.contains('perso')) v.pause(); });
+                                function apercu() { nom = net(inp.value); charger().then(function () { if (document.activeElement === inp || nom) fixe(); }, function () {}); }
+                                inp.addEventListener('focus', apercu); inp.addEventListener('input', apercu);
+                                inp.addEventListener('blur', function () { setTimeout(function () { if (!net(inp.value) && !raf && !ui.classList.contains('fini') && document.activeElement !== inp && cv) video(); }, 150); });
+                                function fin() { raf = 0; ui.classList.add('fini'); $('.mq-fin .mq-t').textContent = 'Et pour de vrai, on commence quand ?'; }
+                                function jouer() {
+                                    charger().then(function () {
+                                        box.classList.add('perso'); if (v) v.pause(); cancelAnimationFrame(raf);
+                                        if (calme) { mpFilm.render(cx, mpFilm.DUREE - .5, nom); return fin(); }
+                                        var t0 = performance.now(), boum = false;
+                                        (function f(n) {
+                                            var t = mpFilm.DEBUT + Math.max(0, n - t0) / 1000;
+                                            if (!boum && t >= 3.75) { boum = true; box.classList.remove('boum'); void box.offsetWidth; box.classList.add('boum'); if (navigator.vibrate) try { navigator.vibrate(40); } catch (e) {} }
+                                            mpFilm.render(cx, Math.min(t, mpFilm.DUREE - .5), nom);
+                                            if (t < mpFilm.DUREE - .5) raf = requestAnimationFrame(f); else fin();
+                                        })(t0);
+                                        raf = raf || 1;
+                                    }, function () { $('.mq-go').textContent = 'Réessayer'; });
+                                }
+                                function voir() {
+                                    var b = box.getBoundingClientRect();
+                                    if (b.top < 70 || b.bottom > innerHeight) scrollTo({ top: scrollY + b.top - Math.max(84, (innerHeight - b.height) / 2), behavior: calme ? 'auto' : 'smooth' });
+                                }
+                                $('form').addEventListener('submit', function (e) {
+                                    e.preventDefault(); nom = net(inp.value); if (!nom) { inp.focus(); return; }
+                                    inp.blur(); setTimeout(voir, 60); jouer();
+                                    if (window.mpTrack) try { mpTrack('view', { content_name: 'Ma marque' }); } catch (x) {}
+                                });
+                                $('.mq-re').addEventListener('click', function () { ui.classList.remove('fini'); inp.value = ''; inp.focus(); });
+                                $('.mq-wa').addEventListener('click', function () {
+                                    var m = 'Bonjour Marketing+ ! Je viens de voir « ' + nom + ' » sur votre site. On a la marque, parlons du plus 😉';
+                                    if (typeof window.openWhatsAppQuick === 'function') window.openWhatsAppQuick(m); else window.open('https://wa.me/212708106522?text=' + encodeURIComponent(m), '_blank', 'noopener');
+                                });
+                                $('.mq-lien').addEventListener('click', function () {
+                                    var b = this, u = LIEN + encodeURIComponent(nom).replace(/%20/g, '+'), ok = function () { b.textContent = 'Lien copié ✓'; setTimeout(function () { b.textContent = 'Partager'; }, 2200); };
+                                    if (navigator.share && matchMedia('(pointer:coarse)').matches) { navigator.share({ title: nom + ' a la marque. On a le plus.', url: u })['catch'](function () {}); return; }
+                                    if (navigator.clipboard) navigator.clipboard.writeText(u).then(ok, function () { prompt('Copiez le lien :', u); }); else prompt('Copiez le lien :', u);
+                                });
+                                // Lien personnalisé : /?marque=Cafe+Atlas
+                                var q = ''; try { q = net(new URLSearchParams(location.search).get('marque')); } catch (e) {}
+                                if (q) { nom = q; inp.value = q; charger().then(function () { fixe(); voir(); setTimeout(jouer, 900); }, function () {}); }
+                            })();
+                            </script>
                         </div>
                     </div>
                 </div>
