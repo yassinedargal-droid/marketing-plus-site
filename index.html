@@ -334,7 +334,11 @@ document.addEventListener('DOMContentLoaded',function(){
   var fab=document.getElementById('wa-fab'),cta=document.getElementById('hero-cta');
   if(!fab||!cta||!('IntersectionObserver' in window))return;
   // Pas de doublon : tant que les boutons du hero sont visibles, le bouton flottant WhatsApp se met en retrait
-  new IntersectionObserver(function(es){es.forEach(function(e){fab.classList.toggle('wa-fab-off',e.isIntersecting);});},{threshold:0.15}).observe(cta);
+  // Sur mobile, il ne recouvre pas non plus la vidéo
+  var vu={},film=document.getElementById('hero-film');
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){vu[e.target.id]=e.isIntersecting;});fab.classList.toggle('wa-fab-off',!!(vu['hero-cta']||vu['hero-film']));},{threshold:0.15});
+  io.observe(cta);
+  if(film&&matchMedia('(max-width:639px)').matches)io.observe(film);
 });
 </script>
 <script id="mp-splash-js">
@@ -446,6 +450,24 @@ document.addEventListener('DOMContentLoaded',function(){
         <a class="news-all" href="/actu">Tout voir →</a>
     </aside>
 
+<style>
+/* Mobile : vidéo juste sous le titre, puis les boutons, puis le texte (ordinateur et tablette inchangés) */
+@media(max-width:639px){
+.hero-grid{display:flex;flex-direction:column;gap:0;align-items:stretch}
+.hero-left{display:contents}
+.hero-left>*{order:6}
+.hero-left>.hero-badges{order:1;margin-bottom:12px}
+.hero-left>.hero-badges>div:first-child{display:none}
+.hero-left>h1{order:2;font-size:1.75rem;margin-bottom:14px}
+.hero-right{order:3;margin-bottom:16px}
+.hero-left>#hero-cta{order:4}
+.hero-left>h1+div{order:5;margin-bottom:18px}
+.hero-right .animate-float{animation:none;max-width:none}
+.hero-right .hero-card{padding:0;border:0;background:none;box-shadow:none;overflow:visible}
+.hero-right .hero-card>.mt-4{display:none}
+section:first-of-type:has(>div>.hero-grid){padding-top:20px}
+}
+</style>
     <section class="relative lg:min-h-screen flex items-center pt-10 pb-14 sm:pt-12 sm:pb-20 overflow-hidden">
         <!-- Canvas Particules Dorées (Rappel explosion de poudre du logo) -->
         <canvas id="gold-particles" class="absolute inset-0 w-full h-full pointer-events-none opacity-65" width="1217" height="868"></canvas>
@@ -454,10 +476,10 @@ document.addEventListener('DOMContentLoaded',function(){
         <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[650px] gold-dust-glow pointer-events-none"></div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-            <div class="grid lg:grid-cols-12 gap-12 items-center">
+            <div class="hero-grid grid lg:grid-cols-12 gap-12 items-center">
                 
                 <!-- Colonne Texte & Conversion -->
-                <div class="lg:col-span-7 text-center lg:text-left">
+                <div class="hero-left lg:col-span-7 text-center lg:text-left">
                     <!-- Badges Avantage Clé : Équipe jeune 7j/7 + SANS ENGAGEMENT -->
                     <div class="hero-rise hero-badges flex flex-wrap items-center justify-center lg:justify-start gap-2 sm:gap-2.5 mb-5 sm:mb-6">
                         <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-card/90 border border-white/15 shadow-lg">
@@ -531,14 +553,14 @@ document.addEventListener('DOMContentLoaded',function(){
                 </div>
 
                 <!-- Colonne Visuelle : Carte Écosystème -->
-                <div class="lg:col-span-5">
+                <div class="hero-right lg:col-span-5">
                     <div class="relative mx-auto max-w-md animate-float">
                         <!-- Carte Centrale avec le Logo Principal Marketing+ Moroccan Digital Agency -->
-                        <div class="rounded-3xl bg-black border border-brand-gold/35 p-5 sm:p-6 relative overflow-hidden shadow-2xl shadow-amber-500/10">
+                        <div class="hero-card rounded-3xl bg-black border border-brand-gold/35 p-5 sm:p-6 relative overflow-hidden shadow-2xl shadow-amber-500/10">
                             <!-- Visuel Logo Principal : première image de la vidéo affichée tout de suite ; logo fixe si la vidéo ne peut pas se lancer -->
                             <div id="hero-film" class="relative w-full mx-auto overflow-hidden rounded-2xl border border-white/5 bg-black">
                                 <img src="/hero-film-v2.webp" width="800" height="800" fetchpriority="high" alt="Marketing+, Moroccan Digital Agency. Vous avez la marque. On a le plus." class="w-full h-auto block">
-                                <video muted loop playsinline preload="none" width="800" height="800" aria-hidden="true" tabindex="-1" data-src="/hero-film-v2.mp4" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0"></video>
+                                <video muted loop playsinline preload="none" width="800" height="800" aria-hidden="true" tabindex="-1" data-src="/hero-film-v2.mp4" data-src-mobile="/hero-film-v2-mobile.mp4" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0"></video>
                             </div>
                             <script>
                             (function () {
@@ -553,7 +575,7 @@ document.addEventListener('DOMContentLoaded',function(){
                                 function start() {
                                     new IntersectionObserver(function (e) {
                                         if (e[e.length - 1].isIntersecting) {
-                                            if (!v.getAttribute('src')) v.src = v.dataset.src;
+                                            if (!v.getAttribute('src')) v.src = matchMedia('(max-width:639px)').matches ? v.dataset.srcMobile : v.dataset.src;
                                             var p = v.play(); if (p && p.catch) p.catch(function (e) { if (e.name !== 'AbortError') logo(); });
                                         } else v.pause();
                                     }, { threshold: .25 }).observe(box);
