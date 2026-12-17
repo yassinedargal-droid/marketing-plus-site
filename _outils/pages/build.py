@@ -5,6 +5,7 @@ import json, re, os, sys, html
 sys.path.insert(0, os.path.dirname(__file__))
 from content import SERVICES, ARTS
 from legal import ABOUT, MENTIONS, PRIVACY
+from casablanca import CASA
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/marketing-plus-site'
 SITE = 'https://www.lemarketingplus.com'
@@ -187,7 +188,7 @@ def page(path, title, desc, body, current='', ld=None, og_type='website'):
       </div>
       <div>
         <h3>Services</h3>
-        <ul>{''.join('<li><a href="/services/%s">%s</a></li>' % (s['slug'], e(s['short'])) for s in SERVICES)}</ul>
+        <ul>{''.join('<li><a href="/services/%s">%s</a></li>' % (s['slug'], e(s['short'])) for s in SERVICES)}<li><a href="{CASA['path']}">{CASA['short']}</a></li></ul>
       </div>
       <div>
         <h3>Marketing+</h3>
@@ -225,7 +226,7 @@ ORG = {'@type': 'ProfessionalService', '@id': SITE + '/#agence', 'name': 'Market
        'logo': SITE + '/favicon-192.png', 'image': SITE + '/partage.jpg', 'email': EMAIL, 'telephone': '+212708106522',
        'areaServed': {'@type': 'Country', 'name': 'Maroc'},
        'openingHoursSpecification': {'@type': 'OpeningHoursSpecification', 'dayOfWeek': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], 'opens': '11:00', 'closes': '23:00'},
-       'sameAs': ['https://www.instagram.com/lemarketingplus']}
+       'sameAs': ['https://www.instagram.com/lemarketingplus', 'https://www.facebook.com/Lemarketingplus']}
 
 PERKS = ''.join('<span>%s %s</span>' % (CHECK, t) for t in ['Sans engagement', 'Disponible 7j/7, 11h–23h', 'Audit et formation inclus'])
 STEPS = '''<div class="steps">
@@ -292,6 +293,59 @@ def service_page(s):
     return path, page(path, s['title'], s['desc'], body, 'services', ld)
 
 
+def casa_page():
+    c = CASA
+    items = [('/', 'Accueil'), (None, c['short'])]
+    wa = wa_link('Bonjour Marketing+, je suis à Casablanca et je voudrais parler de mon projet.')
+    svcs = ''.join('<a class="card" href="/services/%s"><h3><i>%s</i>%s</h3><p>%s</p><span class="more">Découvrir →</span></a>' % (k, ICONS[i % 6], e(t), e(d)) for i, (k, t, d) in enumerate(c['services']))
+    local = ''.join('<div class="card"><h3><i>%s</i>%s</h3><p>%s</p></div>' % (ICONS[i % 6], e(t), e(d)) for i, (t, d) in enumerate(c['local']))
+    faq = ''.join('<details><summary>%s</summary><p>%s</p></details>' % (e(q), e(a)) for q, a in c['faq'])
+    arts = ''.join('<a href="%s">%s<span>Lire →</span></a>' % (ARTS[k][0], e(ARTS[k][1])) for k in c['arts'])
+    ctas = f'<div class="ctas"><a class="gold-btn" href="/rendez-vous.html">Réserver un échange gratuit →</a><a class="btn2 wa" href="{wa}" target="_blank" rel="noopener">Écrire sur WhatsApp</a></div>'
+    body = f'''<section class="phero"><div class="wrap">
+{crumbs(items)}
+<span class="eyebrow">Casablanca</span>
+<h1>{e(c['h1'][0])} <span>{e(c['h1'][1])}</span></h1>
+<p class="lead">{e(c['intro'])}</p>
+{ctas}
+<div class="perks">{PERKS}</div>
+</div></section>
+<section class="blk"><div class="wrap">
+<h2>Ce que nous faisons pour les entreprises de Casablanca</h2>
+<p class="sub">Un seul service ou un accompagnement complet : vous choisissez.</p>
+<div class="cards c3">{svcs}</div>
+</div></section>
+<section class="blk"><div class="wrap">
+<h2>Une agence qui se déplace</h2>
+<p class="sub">Une bonne communication commence sur le terrain, pas derrière un écran.</p>
+<div class="cards c3">{local}</div>
+</div></section>
+<section class="blk"><div class="wrap">
+<h2>Comment ça se passe</h2>
+<p class="sub">Quatre étapes simples, sans contrat bloquant.</p>
+{STEPS}
+</div></section>
+<section class="blk"><div class="wrap">
+<h2>Questions fréquentes</h2>
+<p class="sub">Ce qu’il faut savoir avant de choisir une agence à Casablanca.</p>
+<div class="faq">{faq}</div>
+</div></section>
+<section class="blk"><div class="wrap">
+<h2>À lire sur ACTU+</h2>
+<p class="sub">Des conseils à appliquer dès aujourd’hui.</p>
+<div class="arts">{arts}</div>
+<div class="band"><h2>Votre projet à Casablanca, on en parle ?</h2><p>Un premier échange gratuit pour faire le point sur votre présence en ligne. Sans engagement.</p>
+{ctas}</div>
+</div></section>'''
+    ld = [
+        {'@context': 'https://schema.org', '@type': 'Service', 'name': 'Agence marketing digital à Casablanca', 'serviceType': 'Marketing digital', 'description': c['desc'], 'url': SITE + c['path'],
+         'provider': ORG, 'areaServed': {'@type': 'City', 'name': 'Casablanca'}},
+        {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in c['faq']]},
+        bc_ld(items),
+    ]
+    return c['path'], page(c['path'], c['title'], c['desc'], body, '', ld)
+
+
 def hub_page():
     path = '/services'
     items = [('/', 'Accueil'), (None, 'Services')]
@@ -344,6 +398,7 @@ def build():
     for s in SERVICES:
         out.append(service_page(s))
     out.append(hub_page())
+    out.append(casa_page())
     out.append(doc_page('/a-propos', 'À propos', 'À propos', 'Une équipe jeune. <span>Une seule obsession : votre image.</span>',
                         e(ABOUT['lead']), ABOUT['html'](SERVICES, wa_link('Bonjour Marketing+, je voudrais parler de mon projet.')),
                         'À propos de Marketing+ – Agence de marketing digital au Maroc', ABOUT['desc'],

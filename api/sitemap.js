@@ -20,6 +20,7 @@ module.exports = async (req, res) => {
     { loc: SITE_URL + '/services/creation-site-web', pr: '0.9' },
     { loc: SITE_URL + '/services/referencement-google', pr: '0.9' },
     { loc: SITE_URL + '/services/videos-visuels', pr: '0.9' },
+    { loc: SITE_URL + '/agence-marketing-digital-casablanca', pr: '0.9' },
     { loc: SITE_URL + '/a-propos', pr: '0.6' },
     { loc: SITE_URL + '/mentions-legales', pr: '0.2' },
     { loc: SITE_URL + '/confidentialite', pr: '0.2' }

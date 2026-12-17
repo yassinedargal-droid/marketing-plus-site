@@ -50,6 +50,10 @@
       "destination": "/services/:slug.html"
     },
     {
+      "source": "/agence-marketing-digital-casablanca",
+      "destination": "/agence-marketing-digital-casablanca.html"
+    },
+    {
       "source": "/a-propos",
       "destination": "/a-propos.html"
     },
