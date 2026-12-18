@@ -4316,4 +4316,120 @@ Créatives publicitaires sur-mesure</textarea>
             });
         })();
     </script>
+<!-- ==================== INTERRUPTEUR « SANS / AVEC MARKETING+ » ==================== -->
+<style>
+#mp-switch{all:unset;box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;gap:9px!important;padding:6px 12px 6px 14px!important;border-radius:999px!important;background:rgba(20,20,22,.9)!important;border:1px solid rgba(255,255,255,.15)!important;cursor:pointer!important;font:700 13px/1 "Plus Jakarta Sans",system-ui,sans-serif!important;color:#9ca3af!important;-webkit-text-fill-color:currentColor!important;box-shadow:0 8px 24px rgba(0,0,0,.35)!important;transform:none!important;user-select:none;-webkit-tap-highlight-color:transparent}
+#mp-switch:focus-visible{outline:2px solid #e8b130!important;outline-offset:3px}
+#mp-switch .mps-l{font:inherit!important;color:inherit!important;-webkit-text-fill-color:currentColor!important;transition:color .3s!important;text-decoration:none!important}
+#mp-switch .mps-on{color:#f5cf6b!important}
+#mp-switch .mps-track{position:relative!important;display:inline-block!important;width:46px!important;height:26px!important;border-radius:999px!important;background:linear-gradient(135deg,#f0c14b,#b8860b)!important;border:0!important;transition:background .35s!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 0 14px rgba(232,177,48,.45)!important}
+#mp-switch .mps-knob{position:absolute!important;top:3px!important;left:23px!important;width:20px!important;height:20px!important;border-radius:50%!important;background:#0b0b0c!important;color:#f0c14b!important;-webkit-text-fill-color:#f0c14b!important;font:900 15px/20px "Plus Jakarta Sans",sans-serif!important;text-align:center!important;transition:left .35s cubic-bezier(.5,1.6,.4,1),color .3s!important;box-shadow:0 2px 6px rgba(0,0,0,.5)!important}
+#mp-switch .mps-hint{font:600 11px/1 "Plus Jakarta Sans",sans-serif!important;color:#6b7280!important;-webkit-text-fill-color:currentColor!important;margin-left:2px!important}
+html.sans-mp #mp-switch{background:#efefef!important;border:2px outset #fff!important;color:#000!important;box-shadow:none!important}
+html.sans-mp #mp-switch .mps-on{color:#666!important}
+html.sans-mp #mp-switch .mps-off{color:#000!important}
+html.sans-mp #mp-switch .mps-track{background:#9a9a9a!important;box-shadow:inset 0 1px 3px rgba(0,0,0,.4)!important}
+html.sans-mp #mp-switch .mps-knob{left:3px!important;background:#fff!important;color:#bbb!important;-webkit-text-fill-color:#bbb!important}
+html.sans-mp #mp-switch .mps-hint{display:none!important}
+
+/* --- Le site « sans Marketing+ » --- */
+html.sans-mp body{background:#d4d0c8!important}
+html.sans-mp body *:not(i){font-family:"Times New Roman",Times,serif!important;letter-spacing:normal!important}
+html.sans-mp body *{color:#111!important;-webkit-text-fill-color:currentColor!important;background-color:transparent!important;background-image:none!important;border-color:#8a8a8a!important;box-shadow:none!important;text-shadow:none!important;border-radius:0!important;animation:none!important;transition:none!important;backdrop-filter:none!important}
+html.sans-mp h1,html.sans-mp h2,html.sans-mp h3{font-family:"Comic Sans MS","Comic Neue","Chalkboard SE","Marker Felt",cursive!important;color:#00007f!important;font-weight:700!important}
+html.sans-mp .hero-rise,html.sans-mp [class*="reveal"]{opacity:1!important;transform:none!important;visibility:visible!important}
+html.sans-mp body svg{filter:grayscale(1)!important}
+html.sans-mp .hero-left h1.hero-rise{transform:rotate(-1.2deg)!important;text-decoration:underline!important}
+html.sans-mp h2{text-align:left!important;color:#b00000!important}
+html.sans-mp a,html.sans-mp a *{color:#0000ee!important;text-decoration:underline!important}
+html.sans-mp button,html.sans-mp a[class*="rounded"]{background:#e3e3e3!important;border:2px outset #fff!important;color:#000!important}
+html.sans-mp button *,html.sans-mp a[class*="rounded"] *{color:#000!important}
+html.sans-mp body img,html.sans-mp body video,html.sans-mp body canvas{filter:grayscale(1) blur(1.6px) contrast(.75) brightness(1.1)!important}
+html.sans-mp #navbar{background:#c0c0c0!important;border-bottom:2px solid #808080!important}
+html.sans-mp #gold-particles,html.sans-mp #wa-fab,html.sans-mp .gold-dust-glow{display:none!important}
+html.sans-mp section{border-top:3px ridge #bbb!important}
+
+/* Bandeau « années 2000 » et compteur */
+#mp-sans-bar{display:none}
+html.sans-mp #mp-sans-bar{display:flex!important;position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:80!important;align-items:center!important;gap:10px!important;padding:8px 10px!important;background:#ffff66!important;border-top:3px solid #ff0000!important;font-family:"Comic Sans MS","Comic Neue",cursive!important}
+#mp-sans-bar .mpb-view{flex:1!important;overflow:hidden!important;white-space:nowrap!important}
+#mp-sans-bar .mpb-text{display:inline-block!important;padding-left:100%!important;color:#ff0000!important;font:700 15px/1.2 "Comic Sans MS","Comic Neue",cursive!important;animation:mpb-defile 14s linear infinite!important}
+@keyframes mpb-defile{to{transform:translateX(-100%)}}
+#mp-sans-bar .mpb-btn{all:unset;flex:none!important;cursor:pointer!important;padding:10px 16px!important;border-radius:999px!important;background:linear-gradient(135deg,#f0c14b,#b8860b)!important;color:#0b0b0c!important;-webkit-text-fill-color:#0b0b0c!important;font:800 14px/1 "Plus Jakarta Sans",system-ui,sans-serif!important;box-shadow:0 6px 18px rgba(184,134,11,.5)!important;text-decoration:none!important;white-space:nowrap!important}
+#mp-sans-bar .mpb-btn:focus-visible{outline:2px solid #000!important;outline-offset:2px}
+#mp-compteur{display:none}
+html.sans-mp #mp-compteur{display:block!important;text-align:center!important;padding:14px 8px 4px!important;font:15px/1.5 "Times New Roman",serif!important}
+#mp-compteur b{display:inline-block!important;padding:1px 6px!important;margin:0 4px!important;background:#000!important;color:#39ff14!important;-webkit-text-fill-color:#39ff14!important;font:700 15px/1.4 "Courier New",monospace!important;letter-spacing:3px!important}
+html.sans-mp footer{padding-bottom:70px!important}
+
+/* Retour du « plus » : flash doré */
+#mp-flash{position:fixed;inset:0;z-index:90;pointer-events:none;opacity:0;background:radial-gradient(circle at var(--x,50%) var(--y,30%),rgba(255,230,150,.95) 0,rgba(232,177,48,.55) 18%,rgba(0,0,0,0) 60%)}
+#mp-flash.go{animation:mp-flash .9s ease-out forwards}
+@keyframes mp-flash{0%{opacity:0}12%{opacity:1}100%{opacity:0}}
+@media(max-width:639px){#mp-switch .mps-hint{display:none!important}#mp-sans-bar .mpb-text{font-size:13px!important}#mp-sans-bar .mpb-btn{padding:10px 12px!important;font-size:13px!important}}
+@media(prefers-reduced-motion:reduce){#mp-sans-bar .mpb-text{animation:none!important;padding-left:0!important}#mp-flash.go{animation-duration:.01s}}
+</style>
+<script>
+(function(){
+  var html=document.documentElement, h1Avant=null, sonCtx=null;
+  function bip(on){
+    try{
+      sonCtx=sonCtx||new (window.AudioContext||window.webkitAudioContext)();
+      var c=sonCtx,t=c.currentTime,o=c.createOscillator(),g=c.createGain();
+      o.type=on?'triangle':'square';
+      o.frequency.setValueAtTime(on?520:180,t);
+      o.frequency.exponentialRampToValueAtTime(on?1040:90,t+(on?.18:.12));
+      g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(on?.12:.06,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+(on?.35:.15));
+      o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.4);
+    }catch(e){}
+  }
+  function eteindre(){
+    if(html.classList.contains('sans-mp'))return;
+    var h1=document.querySelector('.hero-left h1');
+    if(h1){h1Avant=h1.innerHTML;h1.textContent='Bienvenue sur le site internet de notre entreprise';}
+    html.classList.add('sans-mp');
+    maj(false);bip(false);
+    try{window.mpTrack&&window.mpTrack('switch',{mode:'sans'});}catch(e){}
+  }
+  function allumer(depuis){
+    if(!html.classList.contains('sans-mp'))return;
+    var h1=document.querySelector('.hero-left h1');
+    if(h1&&h1Avant!==null)h1.innerHTML=h1Avant;
+    html.classList.remove('sans-mp');
+    maj(true);bip(true);
+    var f=document.getElementById('mp-flash');
+    if(f){
+      if(depuis&&depuis.getBoundingClientRect){var r=depuis.getBoundingClientRect();f.style.setProperty('--x',(r.left+r.width/2)+'px');f.style.setProperty('--y',(r.top+r.height/2)+'px');}
+      f.classList.remove('go');void f.offsetWidth;f.classList.add('go');
+    }
+    try{window.mpTrack&&window.mpTrack('switch',{mode:'avec'});}catch(e){}
+  }
+  function maj(on){
+    var s=document.getElementById('mp-switch');
+    if(s){s.setAttribute('aria-checked',on?'true':'false');s.setAttribute('aria-label',on?'Voir le site sans Marketing+':'Rallumer Marketing+');}
+  }
+  function init(){
+    var badges=document.querySelector('.hero-badges');
+    if(!badges||document.getElementById('mp-switch'))return;
+    var b=document.createElement('button');
+    b.type='button';b.id='mp-switch';b.setAttribute('role','switch');
+    b.innerHTML='<span class="mps-l mps-off">Sans</span><span class="mps-track" aria-hidden="true"><span class="mps-knob">+</span></span><span class="mps-l mps-on">Avec Marketing+</span><span class="mps-hint">essayez</span>';
+    b.addEventListener('click',function(){html.classList.contains('sans-mp')?allumer(b):eteindre();});
+    badges.appendChild(b);maj(true);
+    var bar=document.createElement('div');
+    bar.id='mp-sans-bar';bar.setAttribute('role','region');bar.setAttribute('aria-label','Site sans Marketing+');
+    bar.innerHTML='<div class="mpb-view"><span class="mpb-text">★ Bienvenue sur notre site internet ! ★ Site en construction ★ Meilleure résolution : 800×600 ★ N’hésitez pas à revenir ★ Merci de votre visite ★</span></div><button type="button" class="mpb-btn">Pas terrible ? Rallumer le +</button>';
+    bar.querySelector('.mpb-btn').addEventListener('click',function(){allumer(this);var s=document.getElementById('mp-switch');if(s&&window.scrollY<600)s.focus({preventScroll:true});});
+    document.body.appendChild(bar);
+    var cpt=document.createElement('div');
+    cpt.id='mp-compteur';
+    cpt.innerHTML='Vous êtes le visiteur n°<b>000127</b> · Dernière mise à jour : 12/03/2009';
+    var foot=document.querySelector('footer');if(foot)foot.insertBefore(cpt,foot.firstChild);
+    var fl=document.createElement('div');fl.id='mp-flash';fl.setAttribute('aria-hidden','true');document.body.appendChild(fl);
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')allumer(null);});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+
 </body></html>
