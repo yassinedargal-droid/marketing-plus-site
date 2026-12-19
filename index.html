@@ -806,6 +806,113 @@ section:first-of-type:has(>div>.hero-grid){padding-top:20px}
 </script>
 
     <!-- ==================== SECTION SERVICES 360° (MISE EN AVANT AVANT LES SECTEURS AVEC "SANS ENGAGEMENT") ==================== -->
+<section id="kit-decouverte" aria-labelledby="kd-titre">
+<style>
+#kit-decouverte{padding:88px 0;position:relative}
+#kit-decouverte .kd-in{max-width:1216px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+#kit-decouverte .kd-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(201,144,26,.1);border:1px solid rgba(201,144,26,.4);color:#E2AE3C;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+#kit-decouverte h2{margin:18px 0 14px;color:#fff;font-weight:800;font-size:clamp(1.9rem,4.4vw,3rem);line-height:1.1;letter-spacing:-.025em}
+#kit-decouverte h2 span{color:#E2AE3C}
+#kit-decouverte .kd-lead{color:#BDBDC7;font-size:16px;line-height:1.6;margin:0 0 18px;max-width:34em}
+#kit-decouverte .kd-list{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:9px}
+#kit-decouverte .kd-list li{color:#E5E7EB;font-size:15px;display:flex;gap:10px;align-items:flex-start}
+#kit-decouverte .kd-list b{color:#E2AE3C;font-size:18px;line-height:1.1}
+#kit-decouverte .kd-img{display:block;width:100%;height:auto;margin-top:22px}
+#kit-decouverte .kd-card{background:linear-gradient(160deg,rgba(201,144,26,.14),#16161A 45%);border:1px solid rgba(201,144,26,.4);border-radius:24px;padding:30px}
+#kit-decouverte .kd-card h3{margin:0 0 4px;color:#fff;font-weight:800;font-size:22px}
+#kit-decouverte .kd-card p.kd-sub{margin:0 0 18px;color:#9CA3AF;font-size:13.5px}
+#kit-decouverte label{display:block;color:#D1D5DB;font-size:12.5px;font-weight:700;margin:0 0 6px}
+#kit-decouverte .kd-f{margin-bottom:13px}
+#kit-decouverte input{width:100%;padding:12px 14px;border-radius:12px;background:#000;border:1px solid rgba(255,255,255,.15);color:#fff;font-size:15px}
+#kit-decouverte input:focus{outline:none;border-color:#C9901A}
+#kit-decouverte .kd-btn{width:100%;margin-top:6px;padding:14px 18px;border-radius:12px;font-weight:800;font-size:15px;color:#000;background:linear-gradient(135deg,#F2C14E,#C9901A);display:inline-flex;justify-content:center;align-items:center;gap:8px}
+#kit-decouverte .kd-btn[disabled]{opacity:.6}
+#kit-decouverte .kd-note{margin:12px 0 0;color:#6B7280;font-size:11.5px;line-height:1.5}
+#kit-decouverte .kd-err{min-height:16px;color:#FCA5A5;font-size:12px;margin-top:8px}
+#kit-decouverte .kd-ok{display:none;text-align:center}
+#kit-decouverte .kd-ok .kd-ico{width:56px;height:56px;border-radius:50%;margin:0 auto 12px;background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.4);color:#6EE7B7;font-size:26px;display:flex;align-items:center;justify-content:center}
+#kit-decouverte .kd-ok p{color:#D1D5DB;font-size:14px;line-height:1.6;margin:0 0 16px}
+#kit-decouverte .kd-wa{display:inline-flex;margin-top:10px;color:#6EE7B7;font-weight:700;font-size:13.5px;text-decoration:underline;text-underline-offset:4px}
+@media (max-width:900px){#kit-decouverte{padding:64px 0}#kit-decouverte .kd-in{grid-template-columns:1fr;gap:28px}#kit-decouverte .kd-card{padding:22px}}
+</style>
+<div class="kd-in">
+  <div>
+    <span class="kd-badge">Gratuit · PDF de 16 pages</span>
+    <h2 id="kd-titre">Le kit découverte <span>Marketing+</span></h2>
+    <p class="kd-lead">Avant de nous appeler, regardez ce qu’on a fait. Six vraies marques, ce qu’on a changé pour elles, et la méthode qu’on applique à chaque projet.</p>
+    <ul class="kd-list">
+      <li><b>+</b><span>Nos réalisations, avec les liens pour vérifier par vous-même</span></li>
+      <li><b>+</b><span>Notre méthode en 4 étapes, de l’audit à la formation</span></li>
+      <li><b>+</b><span>Ce qui fait la différence, sans promesse en l’air</span></li>
+    </ul>
+    <img class="kd-img" src="/kit/kit-decouverte-apercu.webp" alt="Aperçu du kit découverte Marketing+" width="1100" height="760" loading="lazy" decoding="async">
+  </div>
+  <div class="kd-card">
+    <form id="kd-form" novalidate>
+      <h3>Recevez le kit</h3>
+      <p class="kd-sub">Il s’ouvre tout de suite après l’envoi.</p>
+      <div class="kd-f"><label for="kd-name">Votre nom *</label><input id="kd-name" name="name" type="text" autocomplete="name" required maxlength="80"></div>
+      <div class="kd-f"><label for="kd-business">Votre activité *</label><input id="kd-business" name="business" type="text" placeholder="Ex. restaurant, salon, boutique…" required maxlength="120"></div>
+      <div class="kd-f"><label for="kd-phone">Votre numéro WhatsApp *</label><input id="kd-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 00 00 00 00" required maxlength="20"></div>
+      <div class="kd-f"><label for="kd-email">Votre email (facultatif)</label><input id="kd-email" name="email" type="email" autocomplete="email" maxlength="120"></div>
+      <button type="submit" class="kd-btn"><span>Recevoir le kit</span><span aria-hidden="true">→</span></button>
+      <div class="kd-err" id="kd-err" role="alert"></div>
+      <p class="kd-note">Vos informations servent uniquement à vous envoyer le kit et à vous recontacter. Aucune revente, aucun spam.</p>
+    </form>
+    <div class="kd-ok" id="kd-ok" aria-live="polite">
+      <div class="kd-ico">✓</div>
+      <h3>Votre kit est prêt !</h3>
+      <p>Bonne lecture. L’équipe Marketing+ vous écrit sur WhatsApp très vite pour en parler, si vous le souhaitez.</p>
+      <a class="kd-btn" id="kd-dl" href="/kit/kit-decouverte-marketing-plus.pdf" target="_blank" rel="noopener" download>Télécharger le kit (PDF)</a>
+      <br><a class="kd-wa" href="rendez-vous.html">Ou réservez directement votre échange gratuit →</a>
+    </div>
+  </div>
+</div>
+</section>
+<script>
+(function () {
+  var form = document.getElementById('kd-form');
+  if (!form) return;
+  var err = document.getElementById('kd-err');
+  document.addEventListener('DOMContentLoaded', function () { if (typeof addHoneypot === 'function') addHoneypot(form); });
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    if (typeof isSpam === 'function' && isSpam(form)) return;
+    var $ = function (id) { return document.getElementById(id); };
+    var name = $('kd-name').value.trim(), business = $('kd-business').value.trim();
+    var phone = $('kd-phone').value.trim(), email = $('kd-email').value.trim();
+    var digits = phone.replace(/[^0-9]/g, '');
+    err.textContent = '';
+    if (!name || !business) { err.textContent = 'Merci d’indiquer votre nom et votre activité.'; return; }
+    if (digits.length < 9) { err.textContent = 'Merci d’indiquer un numéro WhatsApp valide.'; $('kd-phone').focus(); return; }
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'Cet email ne semble pas valide.'; $('kd-email').focus(); return; }
+    var btn = form.querySelector('button[type="submit"]');
+    btn.disabled = true;
+    var saved = { ok: false };
+    try {
+      if (typeof saveLead === 'function') {
+        saved = await saveLead({
+          source: 'kit_decouverte', name: name, business: business, phone: phone,
+          goal: 'Kit découverte téléchargé',
+          message: email ? ('Email : ' + email) : ''
+        });
+      }
+    } catch (x) {}
+    btn.disabled = false;
+    if (!saved.ok && typeof openWhatsAppQuick === 'function') {
+      // Enregistrement impossible : on garde le contact via WhatsApp, et le kit reste accessible
+      document.getElementById('kd-ok').querySelector('p').textContent = 'Bonne lecture ! Pour qu’on puisse vous recontacter, envoyez-nous aussi un petit message sur WhatsApp.';
+      var w = document.querySelector('#kd-ok .kd-wa');
+      w.removeAttribute('href'); w.style.cursor = 'pointer'; w.textContent = 'Nous écrire sur WhatsApp →';
+      w.addEventListener('click', function () { openWhatsAppQuick('Bonjour Marketing+ ! Je viens de télécharger le kit découverte.\n• Nom : ' + name + '\n• Activité : ' + business + '\n• Téléphone : ' + phone); });
+    }
+    try { if (window.mpTrack) window.mpTrack('kit_download', { saved: !!saved.ok }); } catch (x) {}
+    form.style.display = 'none';
+    document.getElementById('kd-ok').style.display = 'block';
+  });
+})();
+</script>
+
     <section id="services" class="py-24 bg-brand-dark/60 border-b border-white/5 relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
