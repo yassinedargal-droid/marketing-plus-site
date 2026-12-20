@@ -585,95 +585,7 @@ section:first-of-type:has(>div>.hero-grid){padding-top:20px}
                             })();
                             </script>
 
-                            <!-- « Et si c'était votre marque ? » : le visiteur écrit son nom, le film se rejoue avec -->
-                            <style>
-                            #ma-marque{margin-top:16px;text-align:left}
-                            #ma-marque label,#ma-marque .mq-t{display:block;margin:0 0 9px;color:#fff;font-weight:800;font-size:17px;line-height:1.3}
-                            #ma-marque form{display:flex;gap:8px;padding:6px;border-radius:16px;border:1.5px solid rgba(201,144,26,.7);background:#0B0B0D;transition:border-color .2s,box-shadow .2s}
-                            #ma-marque form:focus-within{border-color:#F59E0B;box-shadow:0 0 0 4px rgba(245,158,11,.2)}
-                            #ma-marque input{flex:1;min-width:0;border:0;background:none;outline:0;color:#fff;font:600 16px/1.2 inherit;font-family:inherit;padding:0 10px}
-                            #ma-marque input::placeholder{color:#8E8E99;font-weight:500}
-                            #ma-marque button,#ma-marque a{font-family:inherit;cursor:pointer}
-                            #ma-marque .mq-go{flex:none;border:0;border-radius:11px;min-height:46px;padding:0 16px;background:linear-gradient(135deg,#E5AC34,#B88014);color:#000;font-weight:800;font-size:15px;white-space:nowrap}
-                            #ma-marque .mq-fin{display:none;grid-template-columns:1fr auto auto;gap:8px}
-                            #ma-marque.fini .mq-fin{display:grid}#ma-marque.fini form,#ma-marque.fini label{display:none}
-                            #ma-marque .mq-fin button{min-height:50px;border-radius:13px;font-size:14px;font-weight:700;padding:0 14px;border:1px solid #3a3a42;background:#16161A;color:#fff}
-                            #ma-marque .mq-fin .mq-wa{border:0;background:linear-gradient(135deg,#E5AC34,#B88014);color:#000;font-weight:800;font-size:15px}
-                            #ma-marque .mq-fin .mq-t{grid-column:1/-1;overflow-wrap:anywhere;margin-bottom:2px}
-                            #ma-marque :focus-visible{outline:3px solid #FDE68A;outline-offset:2px}
-                            #ma-marque input:focus-visible{outline:0}
-                            .hero-right .animate-float{animation:none}
-                            #hero-film canvas{position:absolute;inset:0;width:100%;height:100%;display:none}
-                            #hero-film.perso canvas{display:block}
-                            #hero-film.boum{animation:mq-b .5s}
-                            @keyframes mq-b{20%{transform:translate(-5px,4px) rotate(-.6deg)}45%{transform:translate(5px,-4px) rotate(.6deg)}70%{transform:translate(-2px,2px)}}
-                            @media(max-width:639px){#ma-marque{margin-top:12px}#ma-marque label{font-size:16px;margin-bottom:7px}}
-                            @media(prefers-reduced-motion:reduce){#hero-film.boum{animation:none}}
-                            </style>
-                            <div id="ma-marque">
-                                <label for="mq-nom">Et si c’était votre marque ?</label>
-                                <form autocomplete="off"><input id="mq-nom" type="text" maxlength="32" placeholder="Écrivez son nom" enterkeyhint="go" autocomplete="organization" spellcheck="false"><button class="mq-go" type="submit">Voir le plus</button></form>
-                                <div class="mq-fin"><div class="mq-t" aria-live="polite"></div><button type="button" class="mq-wa">On en parle ?</button><button type="button" class="mq-lien">Partager</button><button type="button" class="mq-re" aria-label="Essayer un autre nom">↺</button></div>
-                            </div>
-                            <script>
-                            (function () {
-                                var SRC = '/hero-marque/film.js', LIEN = 'https://www.lemarketingplus.com/?marque=';
-                                var box = document.getElementById('hero-film'), ui = document.getElementById('ma-marque'), inp = document.getElementById('mq-nom');
-                                if (!box || !ui || !window.Promise) return;
-                                var $ = function (c) { return ui.querySelector(c); }, v = box.querySelector('video'), cv, cx, pret, raf = 0, nom = '', calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
-                                function net(s) { return String(s || '').replace(/[<>\u0000-\u001f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, '').replace(/\s+/g, ' ').trim().slice(0, 32); }
-                                function charger() {
-                                    return pret || (pret = new Promise(function (ok, non) {
-                                        var s = document.createElement('script'); s.src = SRC; s.onload = function () { window.mpFilm.pret.then(ok, non); }; s.onerror = non; document.head.appendChild(s);
-                                    }).then(function () {
-                                        cv = document.createElement('canvas'); cv.setAttribute('aria-hidden', 'true'); cv.width = cv.height = Math.max(600, Math.min(800, Math.round(box.clientWidth * Math.min(2, devicePixelRatio || 1)))); cx = cv.getContext('2d'); box.appendChild(cv);
-                                    })['catch'](function (e) { pret = null; throw e; }));
-                                }
-                                function fixe() { if (raf) return; box.classList.add('perso'); if (v) v.pause(); mpFilm.render(cx, 2.75, nom); }
-                                function video() { cancelAnimationFrame(raf); raf = 0; box.classList.remove('perso'); if (v && v.src && !calme) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } }
-                                if (v) v.addEventListener('playing', function () { if (box.classList.contains('perso')) v.pause(); });
-                                function apercu() { nom = net(inp.value); charger().then(function () { if (document.activeElement === inp || nom) fixe(); }, function () {}); }
-                                inp.addEventListener('focus', apercu); inp.addEventListener('input', apercu);
-                                inp.addEventListener('blur', function () { setTimeout(function () { if (!net(inp.value) && !raf && !ui.classList.contains('fini') && document.activeElement !== inp && cv) video(); }, 150); });
-                                function fin() { raf = 0; ui.classList.add('fini'); $('.mq-fin .mq-t').textContent = 'Et pour de vrai, on commence quand ?'; }
-                                function jouer() {
-                                    charger().then(function () {
-                                        box.classList.add('perso'); if (v) v.pause(); cancelAnimationFrame(raf);
-                                        if (calme) { mpFilm.render(cx, mpFilm.DUREE - .5, nom); return fin(); }
-                                        var t0 = performance.now(), boum = false;
-                                        (function f(n) {
-                                            var t = mpFilm.DEBUT + Math.max(0, n - t0) / 1000;
-                                            if (!boum && t >= 3.75) { boum = true; box.classList.remove('boum'); void box.offsetWidth; box.classList.add('boum'); if (navigator.vibrate) try { navigator.vibrate(40); } catch (e) {} }
-                                            mpFilm.render(cx, Math.min(t, mpFilm.DUREE - .5), nom);
-                                            if (t < mpFilm.DUREE - .5) raf = requestAnimationFrame(f); else fin();
-                                        })(t0);
-                                        raf = raf || 1;
-                                    }, function () { $('.mq-go').textContent = 'Réessayer'; });
-                                }
-                                function voir() {
-                                    var b = box.getBoundingClientRect();
-                                    if (b.top < 70 || b.bottom > innerHeight) scrollTo({ top: scrollY + b.top - Math.max(84, (innerHeight - b.height) / 2), behavior: calme ? 'auto' : 'smooth' });
-                                }
-                                $('form').addEventListener('submit', function (e) {
-                                    e.preventDefault(); nom = net(inp.value); if (!nom) { inp.focus(); return; }
-                                    inp.blur(); setTimeout(voir, 60); jouer();
-                                    if (window.mpTrack) try { mpTrack('view', { content_name: 'Ma marque' }); } catch (x) {}
-                                });
-                                $('.mq-re').addEventListener('click', function () { ui.classList.remove('fini'); inp.value = ''; inp.focus(); });
-                                $('.mq-wa').addEventListener('click', function () {
-                                    var m = 'Bonjour Marketing+ ! Je viens de voir « ' + nom + ' » sur votre site. On a la marque, parlons du plus !';
-                                    if (typeof window.openWhatsAppQuick === 'function') window.openWhatsAppQuick(m); else window.open('https://wa.me/212708106522?text=' + encodeURIComponent(m), '_blank', 'noopener');
-                                });
-                                $('.mq-lien').addEventListener('click', function () {
-                                    var b = this, u = LIEN + encodeURIComponent(nom).replace(/%20/g, '+'), ok = function () { b.textContent = 'Lien copié ✓'; setTimeout(function () { b.textContent = 'Partager'; }, 2200); };
-                                    if (navigator.share && matchMedia('(pointer:coarse)').matches) { navigator.share({ title: nom + ' a la marque. On a le plus.', url: u })['catch'](function () {}); return; }
-                                    if (navigator.clipboard) navigator.clipboard.writeText(u).then(ok, function () { prompt('Copiez le lien :', u); }); else prompt('Copiez le lien :', u);
-                                });
-                                // Lien personnalisé : /?marque=Cafe+Atlas
-                                var q = ''; try { q = net(new URLSearchParams(location.search).get('marque')); } catch (e) {}
-                                if (q) { nom = q; inp.value = q; charger().then(function () { fixe(); voir(); setTimeout(jouer, 900); }, function () {}); }
-                            })();
-                            </script>
+                            <style>.hero-right .animate-float{animation:none}</style>
                         </div>
                     </div>
                 </div>
@@ -1032,96 +944,64 @@ section:first-of-type:has(>div>.hero-grid){padding-top:20px}
     <!-- ==================== SECTION SECTEURS D'EXPERTISE (ONGLETS INTERACTIFS) ==================== -->
     <section id="secteurs" class="py-24 relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-14 reveal active">
-                <span class="text-brand-gold font-semibold text-xs uppercase tracking-[0.2em]" style="color: rgb(201, 144, 26);"><i class="fa-solid fa-wand-magic-sparkles mr-2 text-brand-gold" style="color: rgb(201, 144, 26);"></i>Approche Sur-Mesure</span>
-                <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl mt-3 mb-4">
-                    Nous adaptons notre créativité à <span class="text-brand-gold" style="color: rgb(201, 144, 26);">votre métier</span>
-                </h2>
-                <p class="text-gray-400 text-base sm:text-lg">
-                    On ne communique pas pour un cabinet de pédiatrie ou un opticien comme pour une agence de location de voitures. Sélectionnez votre secteur pour découvrir notre approche.
-                </p>
-            </div>
-
-            <!-- Boutons Onglets Secteurs -->
-            <div class="flex flex-wrap items-center justify-center gap-3 mb-10 reveal active">
-                <button type="button" data-sector="parapharmacie" class="sector-tab active px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold bg-brand-gold text-black border border-brand-gold transition-all flex items-center gap-2">
-                    <i class="fa-solid fa-prescription-bottle-medical"></i>
-                    <span>Parapharmacies</span>
-                </button>
-                <button type="button" data-sector="opticien" class="sector-tab px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold bg-brand-card text-gray-300 border border-white/10 hover:border-brand-gold/50 transition-all flex items-center gap-2">
-                    <i class="fa-solid fa-glasses"></i>
-                    <span>Opticiens</span>
-                </button>
-                <button type="button" data-sector="location" class="sector-tab px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold bg-brand-card text-gray-300 border border-white/10 hover:border-brand-gold/50 transition-all flex items-center gap-2">
-                    <i class="fa-solid fa-car-side"></i>
-                    <span>Location de Voitures</span>
-                </button>
-                <button type="button" data-sector="medical" class="sector-tab px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold bg-brand-card text-gray-300 border border-white/10 hover:border-brand-gold/50 transition-all flex items-center gap-2">
-                    <i class="fa-solid fa-user-doctor"></i>
-                    <span>Pédiatres &amp; Médical</span>
-                </button>
-                <button type="button" data-sector="boucherie" class="sector-tab px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold bg-brand-card text-gray-300 border border-white/10 hover:border-brand-gold/50 transition-all flex items-center gap-2">
-                    <i class="fa-solid fa-drumstick-bite"></i>
-                    <span>Boucheries &amp; Traiteurs</span>
-                </button>
-                <button type="button" data-sector="ecommerce" class="sector-tab px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold bg-brand-card text-gray-300 border border-white/10 hover:border-brand-gold/50 transition-all flex items-center gap-2">
-                    <i class="fa-solid fa-bag-shopping"></i>
-                    <span>E-commerce &amp; autres</span>
-                </button>
-            </div>
-
-            <!-- Contenu dynamique des Secteurs -->
-            <div id="sector-content" class="glass-card rounded-3xl p-6 sm:p-10 border-brand-gold/30 mb-20 reveal sector-swap active">
-                <div class="grid lg:grid-cols-12 gap-8 items-center">
-                    <div class="lg:col-span-7 space-y-5">
-                        <span class="inline-block px-3.5 py-1 rounded-full bg-brand-gold/15 border border-brand-gold/30 text-brand-gold text-xs font-bold uppercase tracking-wider">
-                            Parapharmacie &amp; Beauté
-                        </span>
-                        <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-white leading-snug">
-                            Présentez vos gammes cosmétiques et soins en boutique et sur le web
-                        </h3>
-                        <div class="p-4 rounded-2xl bg-white/5 border border-white/10 text-sm text-gray-300">
-                            <strong class="text-brand-goldLight block text-xs uppercase tracking-wider mb-1">Enjeu du secteur :</strong>
-                            Forte concurrence locale et difficulté à valoriser l'ensemble de votre catalogue uniquement via des publications classiques.
-                        </div>
-                        <div class="space-y-2.5 pt-1">
-                            <div class="text-xs font-bold uppercase tracking-wider text-brand-gold">L'accompagnement Marketing+ :</div>
-                            
-                                <div class="flex items-start gap-3 text-sm text-gray-200">
-                                    <i class="fa-solid fa-circle-check text-brand-gold mt-1"></i>
-                                    <span>Création d'un site catalogue ou boutique en ligne claire avec prise de contact directe via WhatsApp</span>
-                                </div>
-                            
-                                <div class="flex items-start gap-3 text-sm text-gray-200">
-                                    <i class="fa-solid fa-circle-check text-brand-gold mt-1"></i>
-                                    <span>Tournage de Reels conseils beauté &amp; routines skincare par notre équipe jeune pour valoriser votre expertise</span>
-                                </div>
-                            
-                                <div class="flex items-start gap-3 text-sm text-gray-200">
-                                    <i class="fa-solid fa-circle-check text-brand-gold mt-1"></i>
-                                    <span>Campagnes Meta Ads ciblées localement pour faire connaître vos nouveautés et offres saisonnières</span>
-                                </div>
-                            
-                        </div>
-                    </div>
-                    <div class="lg:col-span-5">
-                        <div class="p-6 sm:p-8 rounded-2xl bg-black border border-brand-gold/40 space-y-6">
-                            <div>
-                                <div class="text-xs text-brand-gold uppercase tracking-wider font-semibold mb-2">Notre valeur ajoutée</div>
-                                <div class="font-display font-bold text-lg sm:text-xl text-white leading-relaxed">
-                                    "Une image moderne, rassurante et professionnelle qui met en valeur vos produits et votre conseil."
-                                </div>
-                            </div>
-                            <div class="pt-4 border-t border-white/10">
-                                <button onclick="openWhatsAppQuick('Bonjour Marketing+ ! Je gère une activité dans le secteur : Parapharmacie &amp; Beauté. Je souhaite découvrir votre accompagnement sans engagement.')" class="w-full py-3.5 px-5 rounded-xl font-bold text-black gold-btn text-sm flex items-center justify-center gap-2">
-                                    <span>Discuter de mon projet Parapharmacie &amp; Beauté</span>
-                                    <i class="fa-solid fa-arrow-right"></i>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
+            <style id="sec2-style">
+            #sec2{max-width:1000px;margin:0 auto 80px;text-align:center}
+            #sec2 h2{font-weight:800;font-size:clamp(26px,4vw,40px);line-height:1.15;margin:8px 0 22px;color:#fff}
+            #sec2 h2 b{color:#C9901A}
+            .sec2-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+            .sec2-chip{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:#141417;color:#d1d5db;font-weight:700;font-size:14px;cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .2s}
+            .sec2-chip:hover{transform:translateY(-2px);border-color:rgba(201,144,26,.6)}
+            .sec2-chip[aria-pressed="true"]{background:linear-gradient(135deg,#E5AC34,#B88014);color:#000;border-color:transparent}
+            .sec2-out{margin:18px auto 0;display:flex;align-items:center;gap:14px;justify-content:space-between;text-align:left;padding:16px 16px 16px 22px;border-radius:20px;border:1px solid rgba(201,144,26,.35);background:#0B0B0D}
+            .sec2-txt{color:#e5e7eb;font-size:16px;line-height:1.45;animation:sec2in .45s cubic-bezier(.16,1,.3,1) both}
+            .sec2-txt b{color:#F2C14E;font-weight:800}
+            .sec2-wa{flex:none;display:inline-flex;align-items:center;gap:8px;border:0;border-radius:14px;min-height:48px;padding:0 18px;background:#25D366;color:#04140a;font-weight:800;font-size:14px;cursor:pointer;font-family:inherit}
+            .sec2-chip:focus-visible,.sec2-wa:focus-visible{outline:3px solid #FDE68A;outline-offset:2px}
+            @keyframes sec2in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+            @media(max-width:639px){.sec2-chips{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;margin:0 -16px;padding:2px 16px 6px;scrollbar-width:none}.sec2-chips::-webkit-scrollbar{display:none}.sec2-chip{flex:none}.sec2-out{flex-direction:column;align-items:stretch;padding:16px}.sec2-wa{justify-content:center}}
+            @media(prefers-reduced-motion:reduce){.sec2-txt{animation:none}.sec2-chip:hover{transform:none}}
+            </style>
+            <div id="sec2" class="reveal">
+                <span class="text-brand-gold font-semibold text-xs uppercase tracking-[0.2em]" style="color: rgb(201, 144, 26);"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Votre métier</span>
+                <h2>Vous êtes dans quel <b>métier</b>&nbsp;?</h2>
+                <div class="sec2-chips" role="group" aria-label="Choisissez votre métier">
+                    <button type="button" class="sec2-chip" data-k="parapharmacie" aria-pressed="true"><i class="fa-solid fa-prescription-bottle-medical"></i>Parapharmacie</button>
+                    <button type="button" class="sec2-chip" data-k="opticien" aria-pressed="false"><i class="fa-solid fa-glasses"></i>Opticien</button>
+                    <button type="button" class="sec2-chip" data-k="location" aria-pressed="false"><i class="fa-solid fa-car-side"></i>Location de voitures</button>
+                    <button type="button" class="sec2-chip" data-k="medical" aria-pressed="false"><i class="fa-solid fa-user-doctor"></i>Médical</button>
+                    <button type="button" class="sec2-chip" data-k="boucherie" aria-pressed="false"><i class="fa-solid fa-drumstick-bite"></i>Boucherie &amp; traiteur</button>
+                    <button type="button" class="sec2-chip" data-k="ecommerce" aria-pressed="false"><i class="fa-solid fa-bag-shopping"></i>Autre</button>
+                </div>
+                <div class="sec2-out">
+                    <p class="sec2-txt" aria-live="polite"></p>
+                    <button type="button" class="sec2-wa"><i class="fa-brands fa-whatsapp"></i>En parler</button>
                 </div>
             </div>
+            <script>
+            (function () {
+                var T = {
+                    parapharmacie: ['Parapharmacie', 'Des <b>Reels conseils</b>, votre catalogue sur <b>WhatsApp</b> et des pubs autour de votre boutique.'],
+                    opticien: ['Opticien', 'Vos montures <b>mises en scène</b>, des essayages en vidéo et les clients du quartier ciblés.'],
+                    location: ['Location de voitures', 'Votre flotte en <b>photos et vidéos</b>, les réservations sur <b>WhatsApp</b> et des pubs pour les périodes fortes.'],
+                    medical: ['Médical', 'Une présence <b>rassurante</b> : conseils utiles, avis Google et prise de rendez-vous simple.'],
+                    boucherie: ['Boucherie & traiteur', 'Des produits <b>qui donnent faim</b>, les commandes sur <b>WhatsApp</b> et vos offres de fêtes en avant.'],
+                    ecommerce: ['Mon activité', 'Une boutique en ligne <b>claire</b>, des visuels soignés et des pubs bien ciblées.']
+                };
+                var root = document.getElementById('sec2'); if (!root) return;
+                var txt = root.querySelector('.sec2-txt'), cur = 'parapharmacie', chips = root.querySelectorAll('.sec2-chip');
+                function show(k) {
+                    cur = k;
+                    chips.forEach(function (c) { c.setAttribute('aria-pressed', c.dataset.k === k ? 'true' : 'false'); });
+                    var n = txt.cloneNode(false); n.innerHTML = T[k][1]; txt.parentNode.replaceChild(n, txt); txt = n;
+                }
+                chips.forEach(function (c) { c.addEventListener('click', function () { show(c.dataset.k); }); });
+                root.querySelector('.sec2-wa').addEventListener('click', function () {
+                    var m = 'Bonjour Marketing+ ! Je suis dans le secteur : ' + T[cur][0] + '. On peut en parler ?';
+                    if (typeof window.openWhatsAppQuick === 'function') window.openWhatsAppQuick(m); else window.open('https://wa.me/212708106522?text=' + encodeURIComponent(m), '_blank');
+                });
+                show(cur);
+            })();
+            </script>
 
             <!-- Simulateur de Pack Sans Engagement -->
             <div id="simulateur" class="text-center max-w-3xl mx-auto mb-10 reveal active">
