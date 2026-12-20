@@ -397,7 +397,7 @@ document.addEventListener('DOMContentLoaded',function(){
                 <!-- Liens Navigation Desktop (Bien aérés sur une seule ligne) -->
                 <nav class="hidden xl:flex items-center justify-center gap-5 2xl:gap-9">
                     <a href="#services" class="text-sm font-medium text-gray-300 hover:text-brand-gold transition-colors whitespace-nowrap"><i class="fa-solid fa-layer-group mr-1.5 text-brand-gold text-xs" style="color: rgb(201, 144, 26);"></i>Nos Services</a>
-                    <a href="#secteurs" class="text-sm font-medium text-gray-300 hover:text-brand-gold transition-colors whitespace-nowrap"><i class="fa-solid fa-briefcase mr-1.5 text-brand-gold text-xs" style="color: rgb(201, 144, 26);"></i>Vos Secteurs</a>
+                    <a href="#realisations" class="text-sm font-medium text-gray-300 hover:text-brand-gold transition-colors whitespace-nowrap"><i class="fa-solid fa-images mr-1.5 text-brand-gold text-xs" style="color: rgb(201, 144, 26);"></i>Réalisations</a>
                     <a href="#simulateur" class="text-sm font-medium text-gray-300 hover:text-brand-gold transition-colors whitespace-nowrap"><i class="fa-solid fa-calculator mr-1.5 text-brand-gold text-xs" style="color: rgb(201, 144, 26);"></i>Estimer un Pack</a>
                     <a href="/actu" class="text-sm font-medium text-gray-300 hover:text-brand-gold transition-colors whitespace-nowrap"><i class="fa-solid fa-newspaper mr-1.5 text-brand-gold text-xs" style="color: rgb(201, 144, 26);"></i>ACTU+<span class="news-dot ml-2" aria-hidden="true"></span></a>
                     <a href="rendez-vous.html" class="text-sm font-medium text-gray-300 hover:text-brand-gold transition-colors whitespace-nowrap"><i class="fa-solid fa-calendar-check mr-1.5 text-brand-gold text-xs" style="color: rgb(201, 144, 26);"></i>Rendez-vous</a>
@@ -428,7 +428,7 @@ document.addEventListener('DOMContentLoaded',function(){
         <!-- Menu Mobile Déroulant -->
         <div id="mobile-menu" class="hidden xl:hidden bg-brand-dark/95 backdrop-blur-xl border-b border-brand-border px-4 pt-3 pb-6 space-y-3">
             <a href="#services" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-brand-card hover:text-brand-gold"><i class="fa-solid fa-layer-group mr-2.5 text-brand-gold" style="color: rgb(201, 144, 26);"></i>Nos Services</a>
-            <a href="#secteurs" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-brand-card hover:text-brand-gold"><i class="fa-solid fa-briefcase mr-1.5 text-brand-gold text-xs" style="color: rgb(201, 144, 26);"></i>Vos Secteurs</a>
+            <a href="#realisations" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-brand-card hover:text-brand-gold"><i class="fa-solid fa-images mr-1.5 text-brand-gold text-xs" style="color: rgb(201, 144, 26);"></i>Réalisations</a>
             <a href="#simulateur" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-brand-card hover:text-brand-gold"><i class="fa-solid fa-calculator mr-1.5 text-brand-gold text-xs" style="color: rgb(201, 144, 26);"></i>Estimer un Pack</a>
             <a href="/actu" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-brand-card hover:text-brand-gold"><i class="fa-solid fa-newspaper mr-1.5 text-brand-gold text-xs" style="color: rgb(201, 144, 26);"></i>ACTU+<span class="news-dot ml-2" aria-hidden="true"></span></a>
             <a href="rendez-vous.html" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-brand-card hover:text-brand-gold"><i class="fa-solid fa-calendar-check mr-1.5 text-brand-gold text-xs" style="color: rgb(201, 144, 26);"></i>Rendez-vous</a>
@@ -944,65 +944,6 @@ section:first-of-type:has(>div>.hero-grid){padding-top:20px}
     <!-- ==================== SECTION SECTEURS D'EXPERTISE (ONGLETS INTERACTIFS) ==================== -->
     <section id="secteurs" class="py-24 relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <style id="sec2-style">
-            #sec2{max-width:1000px;margin:0 auto 80px;text-align:center}
-            #sec2 h2{font-weight:800;font-size:clamp(26px,4vw,40px);line-height:1.15;margin:8px 0 22px;color:#fff}
-            #sec2 h2 b{color:#C9901A}
-            .sec2-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-            .sec2-chip{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:#141417;color:#d1d5db;font-weight:700;font-size:14px;cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .2s}
-            .sec2-chip:hover{transform:translateY(-2px);border-color:rgba(201,144,26,.6)}
-            .sec2-chip[aria-pressed="true"]{background:linear-gradient(135deg,#E5AC34,#B88014);color:#000;border-color:transparent}
-            .sec2-out{margin:18px auto 0;display:flex;align-items:center;gap:14px;justify-content:space-between;text-align:left;padding:16px 16px 16px 22px;border-radius:20px;border:1px solid rgba(201,144,26,.35);background:#0B0B0D}
-            .sec2-txt{color:#e5e7eb;font-size:16px;line-height:1.45;animation:sec2in .45s cubic-bezier(.16,1,.3,1) both}
-            .sec2-txt b{color:#F2C14E;font-weight:800}
-            .sec2-wa{flex:none;display:inline-flex;align-items:center;gap:8px;border:0;border-radius:14px;min-height:48px;padding:0 18px;background:#25D366;color:#04140a;font-weight:800;font-size:14px;cursor:pointer;font-family:inherit}
-            .sec2-chip:focus-visible,.sec2-wa:focus-visible{outline:3px solid #FDE68A;outline-offset:2px}
-            @keyframes sec2in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-            @media(max-width:639px){.sec2-chips{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;margin:0 -16px;padding:2px 16px 6px;scrollbar-width:none}.sec2-chips::-webkit-scrollbar{display:none}.sec2-chip{flex:none}.sec2-out{flex-direction:column;align-items:stretch;padding:16px}.sec2-wa{justify-content:center}}
-            @media(prefers-reduced-motion:reduce){.sec2-txt{animation:none}.sec2-chip:hover{transform:none}}
-            </style>
-            <div id="sec2" class="reveal">
-                <span class="text-brand-gold font-semibold text-xs uppercase tracking-[0.2em]" style="color: rgb(201, 144, 26);"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Votre métier</span>
-                <h2>Vous êtes dans quel <b>métier</b>&nbsp;?</h2>
-                <div class="sec2-chips" role="group" aria-label="Choisissez votre métier">
-                    <button type="button" class="sec2-chip" data-k="parapharmacie" aria-pressed="true"><i class="fa-solid fa-prescription-bottle-medical"></i>Parapharmacie</button>
-                    <button type="button" class="sec2-chip" data-k="opticien" aria-pressed="false"><i class="fa-solid fa-glasses"></i>Opticien</button>
-                    <button type="button" class="sec2-chip" data-k="location" aria-pressed="false"><i class="fa-solid fa-car-side"></i>Location de voitures</button>
-                    <button type="button" class="sec2-chip" data-k="medical" aria-pressed="false"><i class="fa-solid fa-user-doctor"></i>Médical</button>
-                    <button type="button" class="sec2-chip" data-k="boucherie" aria-pressed="false"><i class="fa-solid fa-drumstick-bite"></i>Boucherie &amp; traiteur</button>
-                    <button type="button" class="sec2-chip" data-k="ecommerce" aria-pressed="false"><i class="fa-solid fa-bag-shopping"></i>Autre</button>
-                </div>
-                <div class="sec2-out">
-                    <p class="sec2-txt" aria-live="polite"></p>
-                    <button type="button" class="sec2-wa"><i class="fa-brands fa-whatsapp"></i>En parler</button>
-                </div>
-            </div>
-            <script>
-            (function () {
-                var T = {
-                    parapharmacie: ['Parapharmacie', 'Des <b>Reels conseils</b>, votre catalogue sur <b>WhatsApp</b> et des pubs autour de votre boutique.'],
-                    opticien: ['Opticien', 'Vos montures <b>mises en scène</b>, des essayages en vidéo et les clients du quartier ciblés.'],
-                    location: ['Location de voitures', 'Votre flotte en <b>photos et vidéos</b>, les réservations sur <b>WhatsApp</b> et des pubs pour les périodes fortes.'],
-                    medical: ['Médical', 'Une présence <b>rassurante</b> : conseils utiles, avis Google et prise de rendez-vous simple.'],
-                    boucherie: ['Boucherie & traiteur', 'Des produits <b>qui donnent faim</b>, les commandes sur <b>WhatsApp</b> et vos offres de fêtes en avant.'],
-                    ecommerce: ['Mon activité', 'Une boutique en ligne <b>claire</b>, des visuels soignés et des pubs bien ciblées.']
-                };
-                var root = document.getElementById('sec2'); if (!root) return;
-                var txt = root.querySelector('.sec2-txt'), cur = 'parapharmacie', chips = root.querySelectorAll('.sec2-chip');
-                function show(k) {
-                    cur = k;
-                    chips.forEach(function (c) { c.setAttribute('aria-pressed', c.dataset.k === k ? 'true' : 'false'); });
-                    var n = txt.cloneNode(false); n.innerHTML = T[k][1]; txt.parentNode.replaceChild(n, txt); txt = n;
-                }
-                chips.forEach(function (c) { c.addEventListener('click', function () { show(c.dataset.k); }); });
-                root.querySelector('.sec2-wa').addEventListener('click', function () {
-                    var m = 'Bonjour Marketing+ ! Je suis dans le secteur : ' + T[cur][0] + '. On peut en parler ?';
-                    if (typeof window.openWhatsAppQuick === 'function') window.openWhatsAppQuick(m); else window.open('https://wa.me/212708106522?text=' + encodeURIComponent(m), '_blank');
-                });
-                show(cur);
-            })();
-            </script>
-
             <!-- Simulateur de Pack Sans Engagement -->
             <div id="simulateur" class="text-center max-w-3xl mx-auto mb-10 reveal active">
                 <span class="text-brand-gold font-semibold text-xs uppercase tracking-[0.2em]" style="color: rgb(201, 144, 26);"><i class="fa-solid fa-sliders mr-2 text-brand-gold" style="color: rgb(201, 144, 26);"></i>Configurateur Express</span>
@@ -1170,125 +1111,17 @@ section:first-of-type:has(>div>.hero-grid){padding-top:20px}
 
     <!-- ==================== SECTION CONTACT & CONVERSION ==================== -->
     <!-- ==================== RENDEZ-VOUS : bande d'appel à l'action ==================== -->
-    <section id="rdv-cta" class="py-16 relative">
+    <section id="rdv-cta" class="py-16 relative"><span id="contact" style="position:relative;top:-90px;display:block"></span>
         <div class="max-w-5xl mx-auto px-4 sm:px-6">
             <div class="rounded-3xl border border-brand-gold/40 bg-gradient-to-br from-brand-gold/15 to-brand-card p-8 sm:p-12 text-center">
                 <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-gold/10 border border-brand-gold/40 text-brand-gold text-xs font-bold uppercase tracking-wider" style="color: rgb(201, 144, 26);"><i class="fa-solid fa-calendar-check"></i> Échange gratuit de 30 minutes</span>
                 <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-5 mb-3">Un projet ? Parlons-en en 30 minutes.</h2>
                 <p class="text-gray-300 max-w-2xl mx-auto mb-7">C'est gratuit et sans engagement. Vous choisissez le jour et l'heure (tous les jours, de 11h à 23h), par appel, WhatsApp ou visio.</p>
-                <a href="rendez-vous.html" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl text-base font-bold text-black gold-btn"><span>Réserver mon créneau</span><i class="fa-solid fa-arrow-right text-sm"></i></a>
+                <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center"><a href="rendez-vous.html" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl text-base font-bold text-black gold-btn"><span>Réserver mon créneau</span><i class="fa-solid fa-arrow-right text-sm"></i></a><button type="button" onclick="openWhatsAppQuick('Bonjour Marketing+ ! J\'ai un projet, on peut en parler ?')" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl text-base font-bold" style="background:#25D366;color:#04140a;font-family:inherit"><i class="fa-brands fa-whatsapp"></i><span>Écrire sur WhatsApp</span></button></div>
             </div>
         </div>
     </section>
 
-    <section id="contact" class="py-24 relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid lg:grid-cols-12 gap-12 items-center">
-                
-                <!-- Infos & Arguments -->
-                <div class="lg:col-span-5 space-y-6 reveal active">
-                    <span class="text-brand-gold font-semibold text-xs uppercase tracking-[0.2em]" style="color: rgb(201, 144, 26);"><i class="fa-solid fa-bolt mr-2 text-brand-gold" style="color: rgb(201, 144, 26);"></i>Passons à l'action</span>
-                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl leading-tight">
-                        Prêt à donner un nouvel élan à votre <span class="text-brand-gold" style="color: rgb(201, 144, 26);">présence digitale</span> ?
-                    </h2>
-                    <p class="text-gray-400 text-base leading-relaxed">
-                        <strong>Marketing+</strong> met l'énergie d'une équipe jeune et créative au service de votre visibilité.
-                    </p>
-
-                    <div class="space-y-4 pt-2">
-                        <div class="flex items-start gap-4">
-                            <div class="w-11 h-11 rounded-xl bg-brand-card border border-brand-gold/30 text-brand-gold flex items-center justify-center shrink-0" style="color: rgb(201, 144, 26);">
-                                <i class="fa-solid fa-magnifying-glass-chart"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-white text-sm">Diagnostic gratuit de votre présence</h4>
-                                <p class="text-xs text-gray-400 mt-1">Analyse de vos pages actuelles, de votre image de marque et des opportunités digitales.</p>
-                            </div>
-                        </div>
-
-                        <div class="flex items-start gap-4">
-                            <div class="w-11 h-11 rounded-xl bg-brand-card border border-brand-gold/30 text-brand-gold flex items-center justify-center shrink-0" style="color: rgb(201, 144, 26);">
-                                <i class="fa-solid fa-calendar-check"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-white text-sm">Une équipe proche de vous</h4>
-                                <p class="text-xs text-gray-400 mt-1">Réactivité constante même le week-end, tournages sur place et interlocuteur dédié.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    
-                </div>
-
-                <!-- Formulaire de Contact Haute Conversion -->
-                <div class="lg:col-span-7 reveal active">
-                    <form id="lead-form" class="glass-card rounded-3xl p-6 sm:p-10 border-brand-gold/30 space-y-5">
-                        <div class="border-b border-white/10 pb-4 mb-2 flex flex-wrap items-center justify-between gap-2">
-                            <div>
-                                <h3 class="font-display font-bold text-2xl text-white" style="text-wrap:balance"><i class="fa-solid fa-file-signature mr-2 text-brand-gold" style="color: rgb(201, 144, 26);"></i>Vous préférez nous écrire&#8239;?</h3>
-                                <p class="text-xs text-gray-400 mt-1">Décrivez votre projet en 30 secondes : vous recevez un audit et un devis gratuits sous 24h.</p>
-                            </div>
-                            <span class="px-3 py-1 rounded-full bg-brand-gold/15 border border-brand-gold/40 text-brand-gold text-xs font-bold" style="color: rgb(201, 144, 26);">
-                                Gratuit
-                            </span>
-                        </div>
-
-                        <div class="grid sm:grid-cols-2 gap-4">
-                            <div>
-                                <label for="name" class="block text-xs font-semibold text-gray-300 mb-2"><i class="fa-solid fa-user mr-1.5 text-brand-gold" style="color: rgb(201, 144, 26);"></i>Votre Nom complet *</label>
-                                <input type="text" id="name" required="" placeholder="Ex: Dr. Youssef / Karim..." class="w-full px-4 py-3.5 rounded-xl bg-black/80 border border-white/15 text-white text-sm focus:border-brand-gold focus:outline-none">
-                            </div>
-                            <div>
-                                <label for="phone" class="block text-xs font-semibold text-gray-300 mb-2"><i class="fa-solid fa-phone mr-1.5 text-brand-gold" style="color: rgb(201, 144, 26);"></i>Numéro WhatsApp / Téléphone *</label>
-                                <input type="tel" id="phone" required="" placeholder="Ex: 06 XX XX XX XX" class="w-full px-4 py-3.5 rounded-xl bg-black/80 border border-white/15 text-white text-sm focus:border-brand-gold focus:outline-none">
-                            </div>
-                        </div>
-
-                        <div class="grid sm:grid-cols-2 gap-4">
-                            <div>
-                                <label for="business" class="block text-xs font-semibold text-gray-300 mb-2"><i class="fa-solid fa-building mr-1.5 text-brand-gold" style="color: rgb(201, 144, 26);"></i>Nom de votre entreprise *</label>
-                                <input type="text" id="business" required="" placeholder="Ex: Parapharmacie Atlas, CarRent..." class="w-full px-4 py-3.5 rounded-xl bg-black/80 border border-white/15 text-white text-sm focus:border-brand-gold focus:outline-none">
-                            </div>
-                            <div>
-                                <label for="goal" class="block text-xs font-semibold text-gray-300 mb-2"><i class="fa-solid fa-bullseye mr-1.5 text-brand-gold" style="color: rgb(201, 144, 26);"></i>Objectif principal</label>
-                                <select id="goal" class="w-full px-4 py-3.5 rounded-xl bg-black/80 border border-white/15 text-white text-sm focus:border-brand-gold focus:outline-none">
-                                    <option value="Créer un site web / boutique en ligne">Créer un site web / boutique en ligne</option>
-                                    <option value="Lancer des campagnes publicitaires (Ads)">Lancer des campagnes publicitaires (Ads)</option>
-                                    <option value="Gérer mes réseaux sociaux &amp; vidéos">Gérer mes réseaux sociaux &amp; vidéos</option>
-                                    <option value="Pack complet 360° (Web + Vidéo + Ads)">Pack complet 360° (Web + Vidéo + Ads)</option>
-                                    <option value="Autre projet digital">Autre projet digital</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div>
-                            <label for="message" class="block text-xs font-semibold text-gray-300 mb-2"><i class="fa-solid fa-comment-dots mr-1.5 text-brand-gold" style="color: rgb(201, 144, 26);"></i>Parlez-nous brièvement de votre projet</label>
-                            <textarea id="message" rows="3" placeholder="Votre ville, vos objectifs, ou les services qui vous intéressent..." class="w-full px-4 py-3 rounded-xl bg-black/80 border border-white/15 text-white text-sm focus:border-brand-gold focus:outline-none"></textarea>
-                        </div>
-
-                        <div class="pt-2 flex flex-col sm:flex-row gap-3">
-                            <button type="submit" class="flex-1 py-4 px-6 rounded-2xl font-bold text-black gold-btn text-sm sm:text-base flex items-center justify-center gap-2">
-                                <span>Envoyer ma demande gratuite</span>
-                                <i class="fa-solid fa-arrow-right"></i>
-                            </button>
-                        </div>
-
-                        <!-- Message de confirmation dynamique -->
-                        <div id="form-feedback" class="hidden p-4 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-sm">
-                            <div class="flex items-center gap-3">
-                                <i class="fa-solid fa-circle-check text-xl text-emerald-400"></i>
-                                <div>
-                                    <strong class="block text-white">Demande enregistrée avec succès !</strong>
-                                    <span class="text-xs">Redirection vers WhatsApp pour un traitement immédiat par l'équipe Marketing+.</span>
-                                </div>
-                            </div>
-                        </div>
-                    <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0;"></form>
-                </div>
-
-            </div>
-        </div>
-    </section>
 
     <!-- ==================== FOOTER ==================== -->
     <footer class="bg-black border-t border-white/10 pt-16 pb-10">
@@ -1330,11 +1163,11 @@ section:first-of-type:has(>div>.hero-grid){padding-top:20px}
                 <div>
                     <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4"><i class="fa-solid fa-bullseye mr-2 text-brand-gold" style="color: rgb(201, 144, 26);"></i>Secteurs Cibles</h4>
                     <ul class="space-y-2.5 text-sm text-gray-400">
-                        <li><a href="#secteurs" class="hover:text-brand-gold transition-colors"><i class="fa-solid fa-prescription-bottle-medical inline-block w-5 text-brand-gold/80 text-xs"></i>Parapharmacies &amp; Beauté</a></li>
-                        <li><a href="#secteurs" class="hover:text-brand-gold transition-colors"><i class="fa-solid fa-glasses inline-block w-5 text-brand-gold/80 text-xs"></i>Opticiens &amp; Lunetterie</a></li>
-                        <li><a href="#secteurs" class="hover:text-brand-gold transition-colors"><i class="fa-solid fa-car-side inline-block w-5 text-brand-gold/80 text-xs"></i>Location de Voitures</a></li>
-                        <li><a href="#secteurs" class="hover:text-brand-gold transition-colors"><i class="fa-solid fa-user-doctor inline-block w-5 text-brand-gold/80 text-xs"></i>Cabinets Pédiatriques &amp; Santé</a></li>
-                        <li><a href="#secteurs" class="hover:text-brand-gold transition-colors"><i class="fa-solid fa-drumstick-bite inline-block w-5 text-brand-gold/80 text-xs"></i>Boucheries, E-commerce &amp; autres</a></li>
+                        <li><a href="#realisations" class="hover:text-brand-gold transition-colors"><i class="fa-solid fa-prescription-bottle-medical inline-block w-5 text-brand-gold/80 text-xs"></i>Parapharmacies &amp; Beauté</a></li>
+                        <li><a href="#realisations" class="hover:text-brand-gold transition-colors"><i class="fa-solid fa-glasses inline-block w-5 text-brand-gold/80 text-xs"></i>Opticiens &amp; Lunetterie</a></li>
+                        <li><a href="#realisations" class="hover:text-brand-gold transition-colors"><i class="fa-solid fa-car-side inline-block w-5 text-brand-gold/80 text-xs"></i>Location de Voitures</a></li>
+                        <li><a href="#realisations" class="hover:text-brand-gold transition-colors"><i class="fa-solid fa-user-doctor inline-block w-5 text-brand-gold/80 text-xs"></i>Cabinets Pédiatriques &amp; Santé</a></li>
+                        <li><a href="#realisations" class="hover:text-brand-gold transition-colors"><i class="fa-solid fa-drumstick-bite inline-block w-5 text-brand-gold/80 text-xs"></i>Boucheries, E-commerce &amp; autres</a></li>
                     </ul>
                 </div>
             <!-- Coordonnées directes -->
@@ -2400,7 +2233,7 @@ Créatives publicitaires sur-mesure</textarea>
         const leadForm = document.getElementById('lead-form');
         const formFeedback = document.getElementById('form-feedback');
 
-        leadForm.addEventListener('submit', async (e) => {
+        if (leadForm) leadForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             if (isSpam(leadForm)) return;
             const name = document.getElementById('name').value.trim();
