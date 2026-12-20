@@ -54,6 +54,10 @@
       "destination": "/agence-marketing-digital-casablanca.html"
     },
     {
+      "source": "/marketing-parapharmacie",
+      "destination": "/marketing-parapharmacie.html"
+    },
+    {
       "source": "/a-propos",
       "destination": "/a-propos.html"
     },

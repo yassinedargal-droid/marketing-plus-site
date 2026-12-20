@@ -6,6 +6,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from content import SERVICES, ARTS
 from legal import ABOUT, MENTIONS, PRIVACY
 from casablanca import CASA
+from secteurs import SECTEURS
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/marketing-plus-site'
 SITE = 'https://www.lemarketingplus.com'
@@ -112,7 +113,7 @@ def svc(slug):
 
 
 def nav(current):
-    items = [('/services', 'Nos Services', 'services'), ('/#secteurs', 'Vos Secteurs', ''), ('/#simulateur', 'Estimer un Pack', ''),
+    items = [('/services', 'Nos Services', 'services'), ('/#realisations', 'Réalisations', ''), ('/#simulateur', 'Estimer un Pack', ''),
              ('/actu', 'ACTU+', ''), ('/rendez-vous.html', 'Rendez-vous', ''), ('/#contact', 'Contact', '')]
     def a(h, t, k):
         cur = ' aria-current="page"' if k and k == current else ''
@@ -188,7 +189,7 @@ def page(path, title, desc, body, current='', ld=None, og_type='website'):
       </div>
       <div>
         <h3>Services</h3>
-        <ul>{''.join('<li><a href="/services/%s">%s</a></li>' % (s['slug'], e(s['short'])) for s in SERVICES)}<li><a href="{CASA['path']}">{CASA['short']}</a></li></ul>
+        <ul>{''.join('<li><a href="/services/%s">%s</a></li>' % (s['slug'], e(s['short'])) for s in SERVICES)}<li><a href="{CASA['path']}">{CASA['short']}</a></li>{''.join('<li><a href="%s">%s</a></li>' % (x['path'], e(x['short'])) for x in SECTEURS)}</ul>
       </div>
       <div>
         <h3>Marketing+</h3>
@@ -365,6 +366,59 @@ def casa_page():
     return c['path'], page(c['path'], c['title'], c['desc'], body, '', ld)
 
 
+def sector_page(c):
+    items = [('/', 'Accueil'), (None, c['short'])]
+    wa = wa_link(c['wa'])
+    svcs = ''.join('<a class="card" href="/services/%s"><h3><i>%s</i>%s</h3><p>%s</p><span class="more">Découvrir →</span></a>' % (k, ICONS[i % 6], e(t), e(d)) for i, (k, t, d) in enumerate(c['services']))
+    local = ''.join('<div class="card"><h3><i>%s</i>%s</h3><p>%s</p></div>' % (ICONS[i % 6], e(t), e(d)) for i, (t, d) in enumerate(c['local']))
+    faq = ''.join('<details><summary>%s</summary><p>%s</p></details>' % (e(q), e(a)) for q, a in c['faq'])
+    arts = ''.join('<a href="%s">%s<span>Lire →</span></a>' % (ARTS[k][0], e(ARTS[k][1])) for k in c['arts'])
+    ctas = f'<div class="ctas"><a class="gold-btn" href="/rendez-vous.html">Réserver un échange gratuit →</a><a class="btn2 wa" href="{wa}" target="_blank" rel="noopener">Écrire sur WhatsApp</a></div>'
+    body = f'''<section class="phero"><div class="wrap">
+{crumbs(items)}
+<span class="eyebrow">{e(c['eyebrow'])}</span>
+<h1>{e(c['h1'][0])} <span>{e(c['h1'][1])}</span></h1>
+<p class="lead">{e(c['intro'])}</p>
+{ctas}
+<div class="perks">{PERKS}</div>
+</div></section>
+{realisations(c['clients'], c['clients_t'])}
+<section class="blk"><div class="wrap">
+<h2>{e(c['svc_t'])}</h2>
+<p class="sub">{e(c['svc_sub'])}</p>
+<div class="cards c3">{svcs}</div>
+</div></section>
+<section class="blk"><div class="wrap">
+<h2>{e(c['local_t'])}</h2>
+<p class="sub">{e(c['local_sub'])}</p>
+<div class="cards c3">{local}</div>
+</div></section>
+<section class="blk"><div class="wrap">
+<h2>Comment ça se passe</h2>
+<p class="sub">Quatre étapes simples, sans contrat bloquant.</p>
+{STEPS}
+</div></section>
+<section class="blk"><div class="wrap">
+<h2>Questions fréquentes</h2>
+<p class="sub">{e(c['faq_sub'])}</p>
+<div class="faq">{faq}</div>
+</div></section>
+<section class="blk"><div class="wrap">
+<h2>À lire sur ACTU+</h2>
+<p class="sub">Des conseils à appliquer dès aujourd’hui.</p>
+<div class="arts">{arts}</div>
+<div class="band"><h2>{e(c['band_t'])}</h2><p>{e(c['band_p'])}</p>
+{ctas}</div>
+</div></section>'''
+    ld = [
+        {'@context': 'https://schema.org', '@type': 'Service', 'name': c['service_name'], 'serviceType': 'Marketing digital', 'description': c['desc'], 'url': SITE + c['path'],
+         'provider': ORG, 'areaServed': {'@type': 'Country', 'name': 'Maroc'}},
+        {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in c['faq']]},
+        bc_ld(items),
+    ]
+    return c['path'], page(c['path'], c['title'], c['desc'], body, '', ld)
+
+
 def hub_page():
     path = '/services'
     items = [('/', 'Accueil'), (None, 'Services')]
@@ -418,6 +472,8 @@ def build():
         out.append(service_page(s))
     out.append(hub_page())
     out.append(casa_page())
+    for c in SECTEURS:
+        out.append(sector_page(c))
     out.append(doc_page('/a-propos', 'À propos', 'À propos', 'Une équipe jeune. <span>Une seule obsession : votre image.</span>',
                         e(ABOUT['lead']), ABOUT['html'](SERVICES, wa_link('Bonjour Marketing+, je voudrais parler de mon projet.')),
                         'À propos de Marketing+ – Agence de marketing digital au Maroc', ABOUT['desc'],
