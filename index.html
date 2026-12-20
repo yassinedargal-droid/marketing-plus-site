@@ -452,6 +452,11 @@ document.addEventListener('DOMContentLoaded',function(){
     </aside>
 
 <style>
+.hero-kick{display:block;font-size:clamp(13px,1.2vw,16px);font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#C9901A;margin-bottom:14px;line-height:1.4}
+.hero-sig{display:block}
+.hero-sig .gold-gradient-text{display:block}
+@media(max-width:639px){.hero-left>h1 .hero-sig{font-size:2.15rem;line-height:1.1}}
+@media(max-width:639px){.hero-kick{font-size:12px;letter-spacing:.12em;margin-bottom:10px}}
 /* Mobile : vidéo juste sous le titre, puis les boutons, puis le texte (ordinateur et tablette inchangés) */
 @media(max-width:639px){
 .hero-grid{display:flex;flex-direction:column;gap:0;align-items:stretch}
@@ -492,7 +497,7 @@ section:first-of-type:has(>div>.hero-grid){padding-top:20px}
                         </div>
                     </div>
 
-                    <h1 style="--d:.1s" class="hero-rise font-display font-extrabold text-[2.1rem] sm:text-5xl lg:text-6xl leading-[1.1] sm:leading-[1.12] tracking-tight mb-5 sm:mb-6">Agence marketing digital au Maroc : développez votre <span class="gold-gradient-text">image de marque</span>.</h1>
+                    <h1 style="--d:.1s" class="hero-rise font-display font-extrabold text-[2.1rem] sm:text-5xl lg:text-6xl leading-[1.1] sm:leading-[1.12] tracking-tight mb-5 sm:mb-6"><span class="hero-kick">Agence marketing digital au Maroc</span><span class="hero-sig">Vous avez la marque. <span class="gold-gradient-text">On a le plus.</span></span></h1>
 
                     <div style="--d:.22s" class="hero-rise sm:hidden mb-6">
                         <div class="text-[15px] text-gray-200 leading-relaxed px-1">
@@ -2370,7 +2375,7 @@ Créatives publicitaires sur-mesure</textarea>
   "brandTagline": "Moroccan Digital Agency",
   "heroBadgeTeam": "Équipe Jeune & Créative • Dispo 7j/7",
   "heroBadgeOffer": "Offres 100% Sans Engagement",
-  "heroTitle": "Agence marketing digital au Maroc : développez votre image de marque.",
+  "heroTitle": "Vous avez la marque. On a le plus.",
   "heroSubtitle": "Quel que soit votre secteur, Marketing+ prend en main vos réseaux sociaux, vos vidéos, vos publicités ciblées et votre site web, pour une marque qu’on remarque et qu’on retient.",
   "servicesBanner": "Toutes nos offres sont SANS ENGAGEMENT !",
   "refTitle": "Une équipe qui a déjà travaillé sur de grands projets",
@@ -2463,7 +2468,7 @@ Créatives publicitaires sur-mesure</textarea>
         // Suggestions intelligentes pré-rédigées pour Marketing+
         const smartSuggestions = {
             heroTitle: [
-                "Agence marketing digital au Maroc : développez votre image de marque.",
+                "Vous avez la marque. On a le plus.",
                 "Votre visibilité digitale sur-mesure, portée par une équipe jeune 7j/7.",
                 "Donnez à votre entreprise la présence digitale qu'elle mérite, sans engagement."
             ],
@@ -2566,7 +2571,11 @@ Créatives publicitaires sur-mesure</textarea>
 
             const escHero = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
             const h1 = document.querySelector('h1');
-            if (h1) h1.innerHTML = escHero(cmsState.heroTitle).replace(/ ([:;!?])/g, '\u00a0$1').replace(/(image de marque)/i, '<span class="gold-gradient-text">$1</span>');
+            if (h1) {
+                let ht = String(cmsState.heroTitle || '');
+                if (!ht || /^Agence marketing digital au Maroc/i.test(ht)) ht = 'Vous avez la marque. On a le plus.';
+                h1.innerHTML = '<span class="hero-kick">Agence marketing digital au Maroc</span><span class="hero-sig">' + escHero(ht).replace(/ ([:;!?])/g, '\u00a0$1').replace(/(On a le plus\.?|image de marque)/i, '<span class="gold-gradient-text">$1</span>') + '</span>';
+            }
 
             const heroP = document.querySelector('section:first-of-type p');
             if (heroP) heroP.innerHTML = escHero(cmsState.heroSubtitle).replace(/(Marketing\+)/, '<strong class="text-white">$1</strong>').replace(/(7j\/7)/, '<strong class="text-white">$1</strong>');
