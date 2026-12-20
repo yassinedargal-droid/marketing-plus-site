@@ -4580,31 +4580,10 @@ html.sans-mp footer{padding-bottom:70px!important}
 })();
 </script>
 
-<style id="lenis-style">
-html.lenis,html.lenis body{height:auto}
-html.lenis.lenis-smooth{scroll-behavior:auto!important}
-.lenis.lenis-stopped{overflow:clip}
-.lenis [data-lenis-prevent]{overscroll-behavior:contain}
-.lenis.lenis-smooth iframe{pointer-events:none}
+<style id="reveal-blur-style">
 /* Titres : apparition floue puis nette */
 .reveal h2{filter:blur(10px);transition:filter 1s cubic-bezier(.16,1,.3,1) .1s}
 .reveal.active h2{filter:blur(0)}
 @media (prefers-reduced-motion:reduce){.reveal h2{filter:none;transition:none}}
 </style>
-<script>
-/* Défilement fluide (Lenis), sur ordinateur uniquement */
-(function () {
-  var fine = window.matchMedia('(pointer: fine)').matches && window.matchMedia('(min-width: 1024px)').matches;
-  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!fine || calm) return;
-  var s = document.createElement('script');
-  s.src = '/js/lenis.min.js'; s.defer = true;
-  s.onload = function () {
-    if (!window.Lenis) return;
-    var lenis = new window.Lenis({ lerp: 0.09, wheelMultiplier: 1, smoothWheel: true, allowNestedScroll: true, anchors: { offset: -90 }, autoRaf: true });
-    window.mpLenis = lenis;
-  };
-  document.head.appendChild(s);
-})();
-</script>
 </body></html>
