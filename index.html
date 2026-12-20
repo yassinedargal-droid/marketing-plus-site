@@ -806,6 +806,52 @@ section:first-of-type:has(>div>.hero-grid){padding-top:20px}
 </script>
 
     <!-- ==================== SECTION SERVICES 360° (MISE EN AVANT AVANT LES SECTEURS AVEC "SANS ENGAGEMENT") ==================== -->
+<style id="svx-style">
+/* ===== Cartes services animées ===== */
+#services .svx-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.svx-card{position:relative;display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:linear-gradient(180deg,#141418,#0d0d10);border:1px solid rgba(255,255,255,.08);transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s;opacity:0;transform:translateY(28px)}
+.svx-card.in{opacity:1;transform:none;transition:opacity .7s ease calc(var(--i)*.12s),transform .7s cubic-bezier(.2,.8,.2,1) calc(var(--i)*.12s),border-color .35s,box-shadow .35s}
+.svx-media{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000}
+.svx-media img{width:100%;height:100%;object-fit:cover;object-position:center 18%;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.svx-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(13,13,16,.95))}
+.svx-media--icon{display:flex;align-items:center;justify-content:center;font-size:44px;color:#C9901A;background:radial-gradient(circle at 50% 40%,rgba(201,144,26,.22),#0d0d10 70%)}
+.svx-ref{position:absolute;left:14px;bottom:10px;z-index:1;font-size:11px;font-weight:700;letter-spacing:.04em;color:#E2AE3C;background:rgba(0,0,0,.55);border:1px solid rgba(201,144,26,.35);padding:4px 9px;border-radius:999px}
+.svx-body{display:flex;flex-direction:column;flex:1;padding:20px 24px 24px}
+.svx-label{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#C9901A;margin-bottom:12px}
+.svx-hook{font-family:inherit;font-weight:800;color:#fff;font-size:20px;line-height:1.3;margin:0 0 12px}
+.svx-answer{color:#E2AE3C;font-size:15px;line-height:1.55;margin:0 0 16px;opacity:0;transform:translateY(8px)}
+.svx-answer strong{color:#fff}
+.svx-card.in .svx-answer{opacity:1;transform:none;transition:opacity .6s ease calc(var(--i)*.12s + .55s),transform .6s ease calc(var(--i)*.12s + .55s)}
+.svx-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.svx-pills span{font-size:12px;font-weight:600;color:#E5E7EB;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);padding:6px 11px;border-radius:999px;opacity:0;transform:scale(.6)}
+.svx-card.in .svx-pills span{opacity:1;transform:none;transition:opacity .35s ease calc(var(--i)*.12s + .85s + var(--j)*.12s),transform .45s cubic-bezier(.34,1.56,.64,1) calc(var(--i)*.12s + .85s + var(--j)*.12s)}
+.svx-more{margin-top:auto;display:inline-flex;align-items:center;gap:8px;color:#C9901A;font-weight:700;font-size:14px}
+.svx-more i{transition:transform .3s}
+.svx-card:hover{transform:translateY(-6px);border-color:rgba(201,144,26,.6);box-shadow:0 18px 40px -18px rgba(201,144,26,.45)}
+.svx-card:hover .svx-media img{transform:scale(1.06)}
+.svx-card:hover .svx-more i{transform:translateX(4px)}
+.svx-cta{background:linear-gradient(150deg,rgba(201,144,26,.28),#141418 55%,#000);border-color:rgba(201,144,26,.55)}
+.svx-cta .svx-body{justify-content:center;padding:32px 28px}
+.svx-cta .svx-hook{font-size:24px}
+.svx-badge{align-self:flex-start;background:#C9901A;color:#000;font-size:11px;font-weight:800;text-transform:uppercase;padding:5px 11px;border-radius:999px;margin-bottom:16px}
+.svx-ctabtn{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 18px;border-radius:16px;background:#fff;color:#000;font-weight:800;font-size:14px;transition:background .3s}
+.svx-ctabtn:hover{background:#C9901A}
+.svx-dots{display:none}
+@media (max-width:1023px){#services .svx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:767px){
+  #services .svx-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -16px;padding:4px 16px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  #services .svx-grid::-webkit-scrollbar{display:none}
+  .svx-card{flex:0 0 84%;scroll-snap-align:center}
+  .svx-hook{font-size:19px}
+  .svx-dots{display:flex;justify-content:center;gap:8px;margin-top:16px}
+  .svx-dots button{width:8px;height:8px;border-radius:999px;background:rgba(255,255,255,.25);transition:width .3s,background .3s}
+  .svx-dots button.on{width:22px;background:#C9901A}
+}
+@media (prefers-reduced-motion:reduce){
+  .svx-card,.svx-card.in,.svx-answer,.svx-pills span{opacity:1!important;transform:none!important;transition:none!important}
+  .svx-media img{transition:none}
+}
+</style>
     <section id="services" class="py-24 bg-brand-dark/60 border-b border-white/5 relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
@@ -2831,45 +2877,87 @@ Créatives publicitaires sur-mesure</textarea>
         function renderServicesGrid() {
             const grid = document.querySelector('#services .grid');
             if (!grid) return;
+            grid.classList.add('svx-grid');
 
-            const serviceCardsHTML = cmsState.services.map(srv => `
-                <div class="glass-card rounded-3xl p-7 flex flex-col justify-between group">
-                    <div>
-                        <div class="w-14 h-14 rounded-2xl bg-brand-gold/15 border border-brand-gold/30 text-brand-gold flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
-                            <i class="fa-solid ${srv.icon || 'fa-star'}"></i>
-                        </div>
-                        ${srv.tag ? `<div class="inline-block px-3 py-1 rounded-full bg-brand-gold/10 text-brand-gold text-[11px] font-bold uppercase tracking-wider mb-3">${srv.tag}</div>` : ''}
-                        <h3 class="font-display font-bold text-xl text-white mb-3">${srv.title}</h3>
-                        <p class="text-gray-400 text-sm leading-relaxed mb-6">${srv.desc}</p>
+            // Accroche (problème du client), réponse en une phrase, 3 pastilles et une vraie réalisation, par type de service
+            const SVX = {
+                web: { hook: 'Vos clients vous cherchent sur Google… et tombent sur votre concurrent ?', answer: 'On crée votre site ou votre boutique en ligne, relié à WhatsApp.', pills: ['Site vitrine', 'Boutique en ligne', 'Prise de RDV'], img: 'realisations/rava-mode.webp', ref: 'Rava Mode' },
+                pub: { hook: 'Vous payez de la pub… mais personne ne vous écrit ?', answer: 'On montre votre commerce aux bonnes personnes, autour de chez vous.', pills: ['Facebook & Instagram', 'TikTok', 'Google Ads'], img: 'realisations/para-green-secret.webp', ref: 'Para Green Secret' },
+                video: { hook: 'Votre savoir-faire est top… mais vos vidéos ne le montrent pas ?', answer: 'On se déplace chez vous pour tourner et monter des Reels qui donnent envie.', pills: ['Reels & TikTok', 'Shooting photo', 'Montage'], img: 'realisations/inabelle.webp', ref: 'InaBelle Beauty & Spa' },
+                social: { hook: 'Votre dernière publication date de trois mois ?', answer: 'On anime votre page chaque semaine, avec un vrai plan.', pills: ['Instagram', 'Facebook', 'TikTok'], img: 'realisations/parateams.webp', ref: 'Parateams' },
+                brand: { hook: 'Un bon produit… mais une image qui fait « amateur » ?', answer: 'On crée une identité qui inspire confiance au premier regard.', pills: ['Logo', 'Charte graphique', 'Visuels pub'], img: 'realisations/comptoir-du-frais.webp', ref: 'Le Comptoir du Frais' },
+                seo: { hook: 'Introuvable quand on cherche votre métier dans votre ville ?', answer: 'On travaille votre fiche Google et votre site pour qu’on vous trouve.', pills: ['Fiche Google', 'SEO local', 'Avis clients'], img: '', ref: '' }
+            };
+            const svxKey = (title) => {
+                const t = String(title || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+                if (/site|web|boutique|e-?commerce/.test(t)) return 'web';
+                if (/pub|ads|campagne/.test(t)) return 'pub';
+                if (/reseau|social|community/.test(t)) return 'social';
+                if (/branding|logo|identite|creation visuelle|design/.test(t)) return 'brand';
+                if (/video|shooting|photo/.test(t)) return 'video';
+                if (/google|seo|referencement/.test(t)) return 'seo';
+                return '';
+            };
+
+            const serviceCardsHTML = cmsState.services.map((srv, i) => {
+                const d = SVX[svxKey(srv.title)] || { hook: srv.tag || srv.title, answer: srv.desc || '', pills: (srv.bullets || []).slice(0, 3), img: '', ref: '' };
+                const url = svcPageUrl(srv.title);
+                return `
+                <article class="svx-card" style="--i:${i}">
+                    ${d.img ? `<div class="svx-media"><img src="${d.img}" alt="Réalisation Marketing+ : ${d.ref}" loading="lazy" decoding="async"><span class="svx-ref">Réalisation · ${d.ref}</span></div>` : `<div class="svx-media svx-media--icon"><i class="fa-solid ${srv.icon || 'fa-star'}"></i></div>`}
+                    <div class="svx-body">
+                        <span class="svx-label"><i class="fa-solid ${srv.icon || 'fa-star'}"></i> ${srv.title}</span>
+                        <h3 class="svx-hook">${d.hook}</h3>
+                        <p class="svx-answer">${d.answer}</p>
+                        <div class="svx-pills">${d.pills.map((p, j) => `<span style="--j:${j}">${p}</span>`).join('')}</div>
+                        ${url ? `<a href="${url}" class="svx-more" aria-label="En savoir plus : ${String(srv.title).replace(/"/g, '&quot;')}">En savoir plus <i class="fa-solid fa-arrow-right"></i></a>` : ''}
                     </div>
-                    <ul class="space-y-2 text-xs text-gray-300 border-t border-white/10 pt-4">
-                        ${(srv.bullets || []).map(b => `<li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-gold"></i> ${b}</li>`).join('')}
-                    </ul>
-                    ${svcPageUrl(srv.title) ? `<a href="${svcPageUrl(srv.title)}" class="mt-5 inline-flex items-center gap-2 text-brand-gold text-sm font-bold hover:underline" aria-label="En savoir plus : ${String(srv.title).replace(/"/g, '&quot;')}">En savoir plus <i class="fa-solid fa-arrow-right text-xs"></i></a>` : ''}
-                </div>
-            `).join('');
+                </article>`;
+            }).join('');
 
             const ctaCardHTML = `
-                <div class="rounded-3xl p-7 bg-gradient-to-br from-brand-gold/25 via-brand-card to-black border border-brand-gold/50 flex flex-col justify-between">
-                    <div>
-                        <span class="px-3 py-1 rounded-full bg-brand-gold text-black text-xs font-extrabold uppercase">Disponibilité 7j/7</span>
-                        <h3 class="font-display font-bold text-2xl text-white mt-4 mb-3">
-                            Une équipe jeune à vos côtés, même le week-end !
-                        </h3>
-                        <p class="text-gray-300 text-sm leading-relaxed">
-                            Contrairement aux agences classiques fermées le week-end, <strong>${cmsState.brandName}+</strong> reste disponible <strong>7j/7</strong> pour suivre vos campagnes, vos tournages et vos besoins urgents.
-                        </p>
+                <article class="svx-card svx-cta" style="--i:${cmsState.services.length}">
+                    <div class="svx-body">
+                        <span class="svx-badge">Disponibilité 7j/7</span>
+                        <h3 class="svx-hook">Votre agence ferme le week-end ?</h3>
+                        <p class="svx-answer">Pas nous. <strong>${cmsState.brandName}+</strong> suit vos campagnes, vos tournages et vos urgences 7j/7, de 11h à 23h.</p>
+                        <div class="svx-pills"><span style="--j:0">Sans engagement</span><span style="--j:1">Équipe jeune</span><span style="--j:2">On se déplace</span></div>
+                        <a href="rendez-vous.html" class="svx-ctabtn"><span>Démarrer mon projet</span><i class="fa-solid fa-arrow-right"></i></a>
                     </div>
-                    <div class="mt-6">
-                        <a href="#contact" class="w-full py-3.5 px-5 rounded-2xl bg-white text-black hover:bg-brand-gold font-bold text-sm transition-colors flex items-center justify-center gap-2">
-                            <span>Démarrer mon projet</span>
-                            <i class="fa-solid fa-arrow-right"></i>
-                        </a>
-                    </div>
-                </div>
-            `;
+                </article>`;
 
             grid.innerHTML = serviceCardsHTML + ctaCardHTML;
+
+            // Points de navigation (mobile)
+            let dots = document.getElementById('svx-dots');
+            if (!dots) { dots = document.createElement('div'); dots.id = 'svx-dots'; dots.className = 'svx-dots'; grid.after(dots); }
+            const cards = Array.from(grid.querySelectorAll('.svx-card'));
+            dots.innerHTML = cards.map((_, k) => `<button type="button" aria-label="Carte ${k + 1}"${k === 0 ? ' class="on"' : ''}></button>`).join('');
+            dots.querySelectorAll('button').forEach((b, k) => b.addEventListener('click', () => grid.scrollTo({ left: cards[k].offsetLeft - grid.offsetLeft - 16, behavior: 'smooth' })));
+            if (!grid.dataset.svxScroll) {
+                grid.dataset.svxScroll = '1';
+                grid.addEventListener('scroll', () => {
+                    const cs = grid.querySelectorAll('.svx-card'); let best = 0, bd = Infinity;
+                    cs.forEach((c, k) => { const dd = Math.abs(c.offsetLeft - grid.offsetLeft - grid.scrollLeft); if (dd < bd) { bd = dd; best = k; } });
+                    document.querySelectorAll('#svx-dots button').forEach((b, k) => b.classList.toggle('on', k === best));
+                }, { passive: true });
+            }
+
+            // Apparition animée quand la section arrive à l'écran
+            if (!('IntersectionObserver' in window)) { cards.forEach(c => c.classList.add('in')); return; }
+            const io = new IntersectionObserver((entries) => {
+                entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+            }, { threshold: 0.2 });
+            if (window.matchMedia('(max-width: 767px)').matches) {
+                // Sur mobile, les cartes défilent sur le côté : on les fait apparaître ensemble quand la section arrive
+                cards.forEach(c => c.style.setProperty('--i', 0));
+                const io2 = new IntersectionObserver((entries) => {
+                    entries.forEach(e => { if (e.isIntersecting) { cards.forEach(c => c.classList.add('in')); io2.disconnect(); } });
+                }, { threshold: 0.2 });
+                io2.observe(grid);
+                return;
+            }
+            cards.forEach(c => io.observe(c));
         }
 
         // Rendu des éditeurs de services dans le panneau CMS
