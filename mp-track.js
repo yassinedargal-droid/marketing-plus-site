@@ -73,6 +73,10 @@
   }, true);
 
   function init() {
+    // Visites internes : ?interne=1 coupe le suivi sur ce navigateur (pour toujours), ?interne=0 le réactive.
+    var m = /[?&]interne=([01])/.exec(location.search);
+    if (m) { if (m[1] === '1') ls.set(CONSENT, 'internal'); else { try { localStorage.removeItem(CONSENT); } catch (e) {} } }
+    if (ls.get(CONSENT) === 'internal') return;
     var cached = null; try { cached = JSON.parse(ls.get(CFG) || 'null'); } catch (e) {}
     if (cached && cached.t && Date.now() - cached.t < TTL) { cfg = { ga4: cached.ga4, pixel: cached.pixel }; start(); return; }
     if (cached) cfg = { ga4: cached.ga4 || '', pixel: cached.pixel || '' };
