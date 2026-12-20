@@ -104,6 +104,8 @@ footer a.gold-btn,footer a.gold-btn:hover{color:#000}
 .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px}
 .slot{padding:11px 6px;border-radius:12px;border:1px solid var(--border);background:#0f0f12;color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:border-color .15s}
 .slot:hover:not(:disabled){border-color:var(--gold)}
+.slots-left{display:inline-flex;align-items:center;gap:8px;margin:4px 0 2px;padding:7px 12px;border-radius:999px;background:rgba(212,155,39,.12);border:1px solid rgba(212,155,39,.35);color:var(--gold);font-size:13px;font-weight:700}
+.slots-left::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold)}
 .slot:disabled{color:#5a5a63;text-decoration:line-through;cursor:not-allowed;background:transparent}
 .slot.sel{background:linear-gradient(135deg,#D49B27,#B88014);color:#000;border-color:transparent}
 .note{color:var(--mut);font-size:14px;padding:14px;border:1px dashed var(--border);border-radius:14px;text-align:center}
@@ -402,15 +404,23 @@ $('prev').addEventListener('click', function () { viewM--; if (viewM < 0) { view
 $('next').addEventListener('click', function () { viewM++; if (viewM > 11) { viewM = 0; viewY++; } renderCal(); });
 
 // ---- Créneaux ----
+// Créneaux ouverts chaque jour (heure du Maroc). Les créneaux déjà réservés restent affichés, grisés.
+var OPEN_SLOTS = ['11:00', '12:00', '15:00', '16:30', '18:00', '19:30'];
 function loadSlots() {
   var box = $('slots');
   box.innerHTML = '<div class="note">Chargement des créneaux…</div>';
   var day = selDay;
   rpc('rdv_slots', { p_day: day }).then(function (rows) {
     if (day !== selDay) return;
+    rows = rows.filter(function (r) { return OPEN_SLOTS.indexOf(String(r.label).slice(0, 5)) >= 0; });
     var avail = rows.filter(function (r) { return r.available; });
     if (!avail.length) { fullDays[day] = true; renderCal(); box.innerHTML = '<div class="note">Aucun créneau libre ce jour-là. Choisissez un autre jour.</div>'; return; }
     box.textContent = '';
+    if (avail.length <= 3) {
+      var hint = document.createElement('div'); hint.className = 'slots-left';
+      hint.textContent = avail.length === 1 ? 'Plus qu’un créneau libre ce jour-là' : 'Plus que ' + avail.length + ' créneaux libres ce jour-là';
+      box.appendChild(hint);
+    }
     [['Matin', function (h) { return h < 14; }], ['Après-midi', function (h) { return h >= 14 && h < 18; }], ['Soirée', function (h) { return h >= 18; }]].forEach(function (g) {
       var list = rows.filter(function (r) { return g[1](parseInt(r.label, 10)); });
       if (!list.length) return;
