@@ -315,6 +315,10 @@ html.mp-done #mp-splash{display:none!important}
   </div>
 </footer>
 <script>
+// Suivi : visite de la page rendez-vous (Pixel Meta : ViewContent « Page RDV »)
+document.addEventListener('DOMContentLoaded', function () {
+  try { if (window.mpTrack) window.mpTrack('view', { content_name: 'Page RDV', content_category: 'rendez-vous' }); } catch (e) {}
+});
 (function () {
 'use strict';
 // ---- Configuration ----
