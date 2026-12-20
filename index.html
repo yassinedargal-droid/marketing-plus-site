@@ -811,11 +811,6 @@ section:first-of-type:has(>div>.hero-grid){padding-top:20px}
 #services .svx-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .svx-card{position:relative;display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:linear-gradient(180deg,#141418,#0d0d10);border:1px solid rgba(255,255,255,.08);transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s;opacity:0;transform:translateY(28px)}
 .svx-card.in{opacity:1;transform:none;transition:opacity .7s ease calc(var(--i)*.12s),transform .7s cubic-bezier(.2,.8,.2,1) calc(var(--i)*.12s),border-color .35s,box-shadow .35s}
-.svx-media{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000}
-.svx-media img{width:100%;height:100%;object-fit:cover;object-position:center 18%;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.svx-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(13,13,16,.95))}
-.svx-media--icon{display:flex;align-items:center;justify-content:center;font-size:44px;color:#C9901A;background:radial-gradient(circle at 50% 40%,rgba(201,144,26,.22),#0d0d10 70%)}
-.svx-ref{position:absolute;left:14px;bottom:10px;z-index:1;font-size:11px;font-weight:700;letter-spacing:.04em;color:#E2AE3C;background:rgba(0,0,0,.55);border:1px solid rgba(201,144,26,.35);padding:4px 9px;border-radius:999px}
 .svx-body{display:flex;flex-direction:column;flex:1;padding:20px 24px 24px}
 .svx-label{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#C9901A;margin-bottom:12px}
 .svx-hook{font-family:inherit;font-weight:800;color:#fff;font-size:20px;line-height:1.3;margin:0 0 12px}
@@ -828,8 +823,8 @@ section:first-of-type:has(>div>.hero-grid){padding-top:20px}
 .svx-more{margin-top:auto;display:inline-flex;align-items:center;gap:8px;color:#C9901A;font-weight:700;font-size:14px}
 .svx-more i{transition:transform .3s}
 .svx-card:hover{transform:translateY(-6px);border-color:rgba(201,144,26,.6);box-shadow:0 18px 40px -18px rgba(201,144,26,.45)}
-.svx-card:hover .svx-media img{transform:scale(1.06)}
 .svx-card:hover .svx-more i{transform:translateX(4px)}
+.svx-card:hover .svx-scene{background:radial-gradient(ellipse at 50% 55%,rgba(201,144,26,.32),rgba(13,13,16,0) 70%),linear-gradient(180deg,#121216,#0d0d10)}
 .svx-cta{background:linear-gradient(150deg,rgba(201,144,26,.28),#141418 55%,#000);border-color:rgba(201,144,26,.55)}
 .svx-cta .svx-body{justify-content:center;padding:32px 28px}
 .svx-cta .svx-hook{font-size:24px}
@@ -849,8 +844,65 @@ section:first-of-type:has(>div>.hero-grid){padding-top:20px}
 }
 @media (prefers-reduced-motion:reduce){
   .svx-card,.svx-card.in,.svx-answer,.svx-pills span{opacity:1!important;transform:none!important;transition:none!important}
-  .svx-media img{transition:none}
 }
+
+/* ===== Mini-scènes animées des cartes services ===== */
+.svx-scene{position:relative;aspect-ratio:16/9;overflow:hidden;background:radial-gradient(ellipse at 50% 55%,rgba(201,144,26,.20),rgba(13,13,16,0) 65%),linear-gradient(180deg,#121216,#0d0d10);border-bottom:1px solid rgba(255,255,255,.06)}
+.svx-scene *{box-sizing:border-box}
+.sc-c{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+/* Web */
+.sc-br{width:62%;height:64%;border-radius:10px;background:#0b0b0d;border:1px solid rgba(201,144,26,.45);box-shadow:0 10px 30px -10px rgba(0,0,0,.8)}
+.sc-br .bar{height:14%;border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:4px;padding-left:8px}
+.sc-br .bar i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.25)}
+.sc-br .blk{margin:7% 8% 0;height:12%;border-radius:4px;background:rgba(201,144,26,.55);transform-origin:left;animation:scGrow 4.5s infinite}
+.sc-br .blk.b2{width:70%;background:rgba(255,255,255,.18);animation-delay:.35s}
+.sc-br .blk.b3{width:50%;background:rgba(255,255,255,.12);animation-delay:.7s}
+.sc-wa{position:absolute;right:8%;bottom:9%;padding:4px 10px;border-radius:999px;background:#25D366;color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;gap:5px;animation:scPop 4.5s infinite}
+@keyframes scGrow{0%,8%{transform:scaleX(0);opacity:0}22%,85%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+@keyframes scPop{0%,38%{transform:scale(0);opacity:0}48%{transform:scale(1.15);opacity:1}55%,85%{transform:scale(1);opacity:1}100%{opacity:0}}
+/* Pub */
+.sc-map{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:22px 22px;mask-image:radial-gradient(circle at 50% 55%,#000 30%,transparent 72%);-webkit-mask-image:radial-gradient(circle at 50% 55%,#000 30%,transparent 72%)}
+.sc-ring{position:absolute;left:50%;top:55%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:2px solid rgba(242,193,78,.7);animation:scRing 3s infinite}
+.sc-ring.r2{animation-delay:1s}.sc-ring.r3{animation-delay:2s}
+@keyframes scRing{0%{transform:scale(.3);opacity:1}100%{transform:scale(4.2);opacity:0}}
+.sc-pin{position:absolute;left:50%;top:55%;transform:translate(-50%,-100%);color:#F2C14E;font-size:30px;filter:drop-shadow(0 4px 10px rgba(201,144,26,.6))}
+.sc-dot{position:absolute;width:7px;height:7px;border-radius:50%;background:#fff;opacity:0;animation:scDot 3s infinite}
+@keyframes scDot{0%,30%{opacity:0;transform:scale(0)}45%,80%{opacity:.85;transform:scale(1)}100%{opacity:0}}
+/* Vidéo */
+.sc-frame{width:66%;height:66%}
+.sc-frame b{position:absolute;width:18px;height:18px;border-color:rgba(255,255,255,.75);border-style:solid}
+.sc-frame b:nth-child(1){left:0;top:0;border-width:2px 0 0 2px}.sc-frame b:nth-child(2){right:0;top:0;border-width:2px 2px 0 0}
+.sc-frame b:nth-child(3){left:0;bottom:0;border-width:0 0 2px 2px}.sc-frame b:nth-child(4){right:0;bottom:0;border-width:0 2px 2px 0}
+.sc-rec{position:absolute;left:10px;top:8px;display:flex;align-items:center;gap:5px;color:#fff;font-size:10px;font-weight:800;letter-spacing:.1em}
+.sc-rec i{width:8px;height:8px;border-radius:50%;background:#ef4444;animation:scBlink 1s steps(2,start) infinite}
+@keyframes scBlink{to{visibility:hidden}}
+.sc-play{color:#F2C14E;font-size:30px}
+.sc-tl{position:absolute;left:12%;right:12%;bottom:11%;height:6px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}
+.sc-tl i{position:absolute;inset:0;background:linear-gradient(90deg,#C9901A,#F2C14E);transform-origin:left;animation:scTl 4s linear infinite}
+@keyframes scTl{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+/* Réseaux sociaux */
+.sc-ph{width:30%;height:84%;top:58%;border-radius:16px 16px 0 0;border:2px solid rgba(255,255,255,.18);border-bottom:0;background:#0b0b0d}
+.sc-nt{position:absolute;left:50%;bottom:14%;white-space:nowrap;padding:5px 11px;border-radius:999px;font-size:11px;font-weight:700;color:#fff;background:rgba(20,20,24,.95);border:1px solid rgba(201,144,26,.5);opacity:0;animation:scUp 4.5s infinite}
+.sc-nt.n2{animation-delay:1.5s}.sc-nt.n3{animation-delay:3s}
+@keyframes scUp{0%{opacity:0;transform:translate(-50%,20px) scale(.8)}12%{opacity:1;transform:translate(-50%,0) scale(1)}55%{opacity:1;transform:translate(-50%,-48px)}75%,100%{opacity:0;transform:translate(-50%,-70px)}}
+/* Branding */
+.sc-logo{width:84px;height:84px}
+.sc-logo circle{fill:none;stroke:#F2C14E;stroke-width:3;stroke-dasharray:240;stroke-dashoffset:240;animation:scDraw 4.5s infinite}
+.sc-logo text{fill:#fff;font-weight:800;font-size:30px;opacity:0;animation:scFade 4.5s infinite}
+@keyframes scDraw{0%{stroke-dashoffset:240}35%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes scFade{0%,30%{opacity:0}45%,85%{opacity:1}100%{opacity:0}}
+.sc-sw{position:absolute;bottom:12%;display:flex;gap:8px;left:50%;transform:translateX(-50%)}
+.sc-sw i{width:18px;height:18px;border-radius:5px;opacity:0;animation:scDrop 4.5s infinite}
+.sc-sw i:nth-child(1){background:#000;border:1px solid rgba(255,255,255,.3);animation-delay:.9s}.sc-sw i:nth-child(2){background:#C9901A;animation-delay:1.1s}
+.sc-sw i:nth-child(3){background:#F2C14E;animation-delay:1.3s}.sc-sw i:nth-child(4){background:#fff;animation-delay:1.5s}
+@keyframes scDrop{0%{opacity:0;transform:translateY(-26px)}12%,70%{opacity:1;transform:none}85%,100%{opacity:0}}
+/* SEO */
+.sc-search{width:72%;top:38%;padding:8px 12px;border-radius:999px;background:#fff;color:#111;font-size:12px;display:flex;align-items:center;gap:7px}
+.sc-search span{overflow:hidden;white-space:nowrap;border-right:2px solid #111;width:0;animation:scType 4.5s steps(22) infinite}
+@keyframes scType{0%,5%{width:0}45%,90%{width:15.5ch}100%{width:0}}
+.sc-res{position:absolute;left:14%;right:14%;top:62%;padding:7px 10px;border-radius:9px;border:1px solid rgba(201,144,26,.6);background:rgba(201,144,26,.12);color:#F2C14E;font-size:11px;font-weight:800;opacity:0;animation:scFade 4.5s infinite}
+/* Accessibilité */
+@media (prefers-reduced-motion:reduce){.svx-scene *{animation:none!important}.sc-br .blk,.sc-wa,.sc-nt,.sc-res,.sc-logo text,.sc-sw i{opacity:1!important;transform:none!important}.sc-logo circle{stroke-dashoffset:0}.sc-search span{width:15.5ch}.sc-nt.n2,.sc-nt.n3,.sc-ring,.sc-dot{display:none}}
 </style>
     <section id="services" class="py-24 bg-brand-dark/60 border-b border-white/5 relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -2881,12 +2933,20 @@ Créatives publicitaires sur-mesure</textarea>
 
             // Accroche (problème du client), réponse en une phrase, 3 pastilles et une vraie réalisation, par type de service
             const SVX = {
-                web: { hook: 'Vos clients vous cherchent sur Google… et tombent sur votre concurrent ?', answer: 'On crée votre site ou votre boutique en ligne, relié à WhatsApp.', pills: ['Site vitrine', 'Boutique en ligne', 'Prise de RDV'], img: 'realisations/rava-mode.webp', ref: 'Rava Mode' },
-                pub: { hook: 'Vous payez de la pub… mais personne ne vous écrit ?', answer: 'On montre votre commerce aux bonnes personnes, autour de chez vous.', pills: ['Facebook & Instagram', 'TikTok', 'Google Ads'], img: 'realisations/para-green-secret.webp', ref: 'Para Green Secret' },
-                video: { hook: 'Votre savoir-faire est top… mais vos vidéos ne le montrent pas ?', answer: 'On se déplace chez vous pour tourner et monter des Reels qui donnent envie.', pills: ['Reels & TikTok', 'Shooting photo', 'Montage'], img: 'realisations/inabelle.webp', ref: 'InaBelle Beauty & Spa' },
-                social: { hook: 'Votre dernière publication date de trois mois ?', answer: 'On anime votre page chaque semaine, avec un vrai plan.', pills: ['Instagram', 'Facebook', 'TikTok'], img: 'realisations/parateams.webp', ref: 'Parateams' },
-                brand: { hook: 'Un bon produit… mais une image qui fait « amateur » ?', answer: 'On crée une identité qui inspire confiance au premier regard.', pills: ['Logo', 'Charte graphique', 'Visuels pub'], img: 'realisations/comptoir-du-frais.webp', ref: 'Le Comptoir du Frais' },
-                seo: { hook: 'Introuvable quand on cherche votre métier dans votre ville ?', answer: 'On travaille votre fiche Google et votre site pour qu’on vous trouve.', pills: ['Fiche Google', 'SEO local', 'Avis clients'], img: '', ref: '' }
+                web: { hook: 'Vos clients vous cherchent sur Google… et tombent sur votre concurrent ?', answer: 'On crée votre site ou votre boutique en ligne, relié à WhatsApp.', pills: ['Site vitrine', 'Boutique en ligne', 'Prise de RDV'] },
+                pub: { hook: 'Vous payez de la pub… mais personne ne vous écrit ?', answer: 'On montre votre commerce aux bonnes personnes, autour de chez vous.', pills: ['Facebook & Instagram', 'TikTok', 'Google Ads'] },
+                video: { hook: 'Votre savoir-faire est top… mais vos vidéos ne le montrent pas ?', answer: 'On se déplace chez vous pour tourner et monter des Reels qui donnent envie.', pills: ['Reels & TikTok', 'Shooting photo', 'Montage'] },
+                social: { hook: 'Votre dernière publication date de trois mois ?', answer: 'On anime votre page chaque semaine, avec un vrai plan.', pills: ['Instagram', 'Facebook', 'TikTok'] },
+                brand: { hook: 'Un bon produit… mais une image qui fait « amateur » ?', answer: 'On crée une identité qui inspire confiance au premier regard.', pills: ['Logo', 'Charte graphique', 'Visuels pub'] },
+                seo: { hook: 'Introuvable quand on cherche votre métier dans votre ville ?', answer: 'On travaille votre fiche Google et votre site pour qu’on vous trouve.', pills: ['Fiche Google', 'SEO local', 'Avis clients'] }
+            };
+            const SCENES = {
+                web: '<div class="sc-c sc-br"><div class="bar"><i></i><i></i><i></i></div><div class="blk"></div><div class="blk b2"></div><div class="blk b3"></div></div><span class="sc-wa"><i class="fa-brands fa-whatsapp"></i> Commander</span>',
+                pub: '<div class="sc-map"></div><span class="sc-ring"></span><span class="sc-ring r2"></span><span class="sc-ring r3"></span><span class="sc-dot" style="left:30%;top:40%"></span><span class="sc-dot" style="left:68%;top:35%;animation-delay:.6s"></span><span class="sc-dot" style="left:62%;top:72%;animation-delay:1.2s"></span><span class="sc-dot" style="left:36%;top:70%;animation-delay:1.8s"></span><i class="fa-solid fa-location-dot sc-pin"></i>',
+                video: '<div class="sc-c sc-frame"><b></b><b></b><b></b><b></b><span class="sc-rec"><i></i>REC</span><i class="fa-solid fa-play sc-c sc-play"></i></div><div class="sc-tl"><i></i></div>',
+                social: '<div class="sc-c sc-ph"></div><span class="sc-nt">❤️ +128 j’aime</span><span class="sc-nt n2">💬 Nouveau message</span><span class="sc-nt n3">👤 +1 abonné</span>',
+                brand: '<svg class="sc-c sc-logo" viewBox="0 0 84 84"><circle cx="42" cy="42" r="38"/><text x="42" y="53" text-anchor="middle">M+</text></svg><div class="sc-sw"><i></i><i></i><i></i><i></i></div>',
+                seo: '<div class="sc-c sc-search"><i class="fa-solid fa-magnifying-glass"></i><span>coiffeur casablanca</span></div><div class="sc-res">★ 1er résultat : votre commerce</div>'
             };
             const svxKey = (title) => {
                 const t = String(title || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -2900,11 +2960,11 @@ Créatives publicitaires sur-mesure</textarea>
             };
 
             const serviceCardsHTML = cmsState.services.map((srv, i) => {
-                const d = SVX[svxKey(srv.title)] || { hook: srv.tag || srv.title, answer: srv.desc || '', pills: (srv.bullets || []).slice(0, 3), img: '', ref: '' };
+                const d = SVX[svxKey(srv.title)] || { hook: srv.tag || srv.title, answer: srv.desc || '', pills: (srv.bullets || []).slice(0, 3) };
                 const url = svcPageUrl(srv.title);
                 return `
                 <article class="svx-card" style="--i:${i}">
-                    ${d.img ? `<div class="svx-media"><img src="${d.img}" alt="Réalisation Marketing+ : ${d.ref}" loading="lazy" decoding="async"><span class="svx-ref">Réalisation · ${d.ref}</span></div>` : `<div class="svx-media svx-media--icon"><i class="fa-solid ${srv.icon || 'fa-star'}"></i></div>`}
+                    <div class="svx-scene" aria-hidden="true">${SCENES[svxKey(srv.title)] || `<i class="fa-solid ${srv.icon || 'fa-star'} sc-c sc-play"></i>`}</div>
                     <div class="svx-body">
                         <span class="svx-label"><i class="fa-solid ${srv.icon || 'fa-star'}"></i> ${srv.title}</span>
                         <h3 class="svx-hook">${d.hook}</h3>
