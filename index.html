@@ -498,7 +498,7 @@ section:first-of-type:has(>div>.hero-grid){padding-top:20px}
                         </div>
                     </div>
 
-                    <h1 style="--d:.1s" class="hero-rise font-display font-extrabold text-[2.1rem] sm:text-5xl lg:text-6xl leading-[1.1] sm:leading-[1.12] tracking-tight mb-5 sm:mb-6"><span class="hero-kick">Agence marketing digital au Maroc</span><span class="hero-sig">Vous avez la marque. <span class="gold-gradient-text">On a le plus.</span></span></h1>
+                    <h1 style="--d:.1s" class="hero-rise font-display font-extrabold text-[2.1rem] sm:text-5xl lg:text-6xl leading-[1.1] sm:leading-[1.12] tracking-tight mb-5 sm:mb-6"><span class="hero-kick">Agence marketing digital au Maroc</span> <span class="hero-sig">Vous avez la marque. <span class="gold-gradient-text">On a le plus.</span></span></h1>
 
                     <div style="--d:.22s" class="hero-rise sm:hidden mb-6">
                         <div class="text-[15px] text-gray-200 leading-relaxed px-1">
@@ -2557,7 +2557,7 @@ Créatives publicitaires sur-mesure</textarea>
             if (h1) {
                 let ht = String(cmsState.heroTitle || '');
                 if (!ht || /^Agence marketing digital au Maroc/i.test(ht)) ht = 'Vous avez la marque. On a le plus.';
-                h1.innerHTML = '<span class="hero-kick">Agence marketing digital au Maroc</span><span class="hero-sig">' + escHero(ht).replace(/ ([:;!?])/g, '\u00a0$1').replace(/(On a le plus\.?|image de marque)/i, '<span class="gold-gradient-text">$1</span>') + '</span>';
+                h1.innerHTML = '<span class="hero-kick">Agence marketing digital au Maroc</span> <span class="hero-sig">' + escHero(ht).replace(/ ([:;!?])/g, '\u00a0$1').replace(/(On a le plus\.?|image de marque)/i, '<span class="gold-gradient-text">$1</span>') + '</span>';
             }
 
             const heroP = document.querySelector('section:first-of-type p');
