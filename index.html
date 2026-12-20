@@ -2509,13 +2509,14 @@ Créatives publicitaires sur-mesure</textarea>
                 meta('name', 'twitter:description', desc);
                 meta('name', 'twitter:image', imgAbs);
                 const real = (u) => u && u !== '#' && /^https?:\/\//i.test(u);
-                const ld = { '@context': 'https://schema.org', '@type': 'ProfessionalService', name: (s.brandName || 'Marketing') + '+', slogan: 'Vous avez la marque. On a le plus.', description: desc, areaServed: { '@type': 'Country', name: 'Maroc' }, logo: 'https://www.lemarketingplus.com/favicon-192.png' };
+                const MAPS = 'https://www.google.com/maps?cid=1655647802576904948';
+                const ld = { '@context': 'https://schema.org', '@type': 'ProfessionalService', '@id': 'https://www.lemarketingplus.com/#agence', name: (s.brandName || 'Marketing') + '+', alternateName: ['Le Marketing Plus', 'Marketing Plus', 'Marketing+ Maroc'], hasMap: MAPS, slogan: 'Vous avez la marque. On a le plus.', description: desc, areaServed: [{ '@type': 'Country', name: 'Maroc' }].concat(['Casablanca', 'Rabat', 'Mohammédia', 'Marrakech', 'Tanger', 'El Jadida'].map(c => ({ '@type': 'City', name: c }))), logo: 'https://www.lemarketingplus.com/favicon-192.png' };
                 if (okUrl) ld.url = okUrl + '/';
                 if (imgAbs) ld.image = imgAbs;
                 if (s.phoneDisplay) ld.telephone = s.phoneDisplay;
                 if (s.emailDisplay) ld.email = s.emailDisplay;
                 const same = [s.instagramUrl, s.facebookUrl, s.tiktokUrl, s.linkedinUrl].filter(real).map(u => u.split('?')[0]);
-                if (same.length) ld.sameAs = same;
+                same.push(MAPS); ld.sameAs = same;
                 let sc = document.getElementById('mp-jsonld');
                 if (!sc) { sc = document.createElement('script'); sc.id = 'mp-jsonld'; sc.type = 'application/ld+json'; head.appendChild(sc); }
                 sc.textContent = JSON.stringify(ld).replace(/</g, '\\u003c');
