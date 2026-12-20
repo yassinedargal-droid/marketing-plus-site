@@ -58,6 +58,18 @@
       "destination": "/marketing-parapharmacie.html"
     },
     {
+      "source": "/marketing-boucherie",
+      "destination": "/marketing-boucherie.html"
+    },
+    {
+      "source": "/marketing-location-voiture",
+      "destination": "/marketing-location-voiture.html"
+    },
+    {
+      "source": "/marketing-opticien",
+      "destination": "/marketing-opticien.html"
+    },
+    {
       "source": "/a-propos",
       "destination": "/a-propos.html"
     },
