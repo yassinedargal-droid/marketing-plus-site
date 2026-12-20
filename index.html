@@ -882,9 +882,9 @@ section:first-of-type:has(>div>.hero-grid){padding-top:20px}
 @keyframes scTl{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 /* Réseaux sociaux */
 .sc-ph{width:30%;height:84%;top:58%;border-radius:16px 16px 0 0;border:2px solid rgba(255,255,255,.18);border-bottom:0;background:#0b0b0d}
-.sc-nt{position:absolute;left:50%;bottom:14%;white-space:nowrap;padding:5px 11px;border-radius:999px;font-size:11px;font-weight:700;color:#fff;background:rgba(20,20,24,.95);border:1px solid rgba(201,144,26,.5);opacity:0;animation:scUp 4.5s infinite}
-.sc-nt.n2{animation-delay:1.5s}.sc-nt.n3{animation-delay:3s}
-@keyframes scUp{0%{opacity:0;transform:translate(-50%,20px) scale(.8)}12%{opacity:1;transform:translate(-50%,0) scale(1)}55%{opacity:1;transform:translate(-50%,-48px)}75%,100%{opacity:0;transform:translate(-50%,-70px)}}
+.sc-nt{position:absolute;left:50%;bottom:14%;white-space:nowrap;padding:5px 11px;border-radius:999px;font-size:11px;font-weight:700;color:#fff;background:rgba(20,20,24,.95);border:1px solid rgba(201,144,26,.5);opacity:0;animation:scUp 6s infinite}
+.sc-nt.n2{animation-delay:1s}.sc-nt.n3{animation-delay:2s}.sc-nt.n4{animation-delay:3s}.sc-nt.n5{animation-delay:4s}.sc-nt.n6{animation-delay:5s}
+@keyframes scUp{0%{opacity:0;transform:translate(-50%,20px) scale(.8)}8%{opacity:1;transform:translate(-50%,0) scale(1)}40%{opacity:1;transform:translate(-50%,-56px)}55%,100%{opacity:0;transform:translate(-50%,-80px)}}
 /* Branding */
 .sc-logo{width:84px;height:84px}
 .sc-logo circle{fill:none;stroke:#F2C14E;stroke-width:3;stroke-dasharray:240;stroke-dashoffset:240;animation:scDraw 4.5s infinite}
@@ -902,7 +902,7 @@ section:first-of-type:has(>div>.hero-grid){padding-top:20px}
 @keyframes scType{0%,5%{width:0}45%,90%{width:15.5ch}100%{width:0}}
 .sc-res{position:absolute;left:14%;right:14%;top:62%;padding:7px 10px;border-radius:9px;border:1px solid rgba(201,144,26,.6);background:rgba(201,144,26,.12);color:#F2C14E;font-size:11px;font-weight:800;opacity:0;animation:scFade 4.5s infinite}
 /* Accessibilité */
-@media (prefers-reduced-motion:reduce){.svx-scene *{animation:none!important}.sc-br .blk,.sc-wa,.sc-nt,.sc-res,.sc-logo text,.sc-sw i{opacity:1!important;transform:none!important}.sc-logo circle{stroke-dashoffset:0}.sc-search span{width:15.5ch}.sc-nt.n2,.sc-nt.n3,.sc-ring,.sc-dot{display:none}}
+@media (prefers-reduced-motion:reduce){.svx-scene *{animation:none!important}.sc-br .blk,.sc-wa,.sc-nt,.sc-res,.sc-logo text,.sc-sw i{opacity:1!important;transform:none!important}.sc-logo circle{stroke-dashoffset:0}.sc-search span{width:15.5ch}.sc-nt.n2,.sc-nt.n3,.sc-nt.n4,.sc-nt.n5,.sc-nt.n6,.sc-ring,.sc-dot{display:none}}
 </style>
     <section id="services" class="py-24 bg-brand-dark/60 border-b border-white/5 relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -2944,7 +2944,7 @@ Créatives publicitaires sur-mesure</textarea>
                 web: '<div class="sc-c sc-br"><div class="bar"><i></i><i></i><i></i></div><div class="blk"></div><div class="blk b2"></div><div class="blk b3"></div></div><span class="sc-wa"><i class="fa-brands fa-whatsapp"></i> Commander</span>',
                 pub: '<div class="sc-map"></div><span class="sc-ring"></span><span class="sc-ring r2"></span><span class="sc-ring r3"></span><span class="sc-dot" style="left:30%;top:40%"></span><span class="sc-dot" style="left:68%;top:35%;animation-delay:.6s"></span><span class="sc-dot" style="left:62%;top:72%;animation-delay:1.2s"></span><span class="sc-dot" style="left:36%;top:70%;animation-delay:1.8s"></span><i class="fa-solid fa-location-dot sc-pin"></i>',
                 video: '<div class="sc-c sc-frame"><b></b><b></b><b></b><b></b><span class="sc-rec"><i></i>REC</span><i class="fa-solid fa-play sc-c sc-play"></i></div><div class="sc-tl"><i></i></div>',
-                social: '<div class="sc-c sc-ph"></div><span class="sc-nt">❤️ +12,4k j’aime</span><span class="sc-nt n2">💬 +1,2k messages</span><span class="sc-nt n3">👤 +3,5k abonnés</span>',
+                social: '<div class="sc-c sc-ph"></div><span class="sc-nt">❤️ +12,4k j’aime</span><span class="sc-nt n2">💬 +1,2k messages</span><span class="sc-nt n3">👤 +3,5k abonnés</span><span class="sc-nt n4">👀 +48k vues</span><span class="sc-nt n5">🔁 +860 partages</span><span class="sc-nt n6">📍 +2,1k visites du profil</span>',
                 brand: '<svg class="sc-c sc-logo" viewBox="0 0 84 84"><circle cx="42" cy="42" r="38"/><text x="42" y="53" text-anchor="middle">M+</text></svg><div class="sc-sw"><i></i><i></i><i></i><i></i></div>',
                 seo: '<div class="sc-c sc-search"><i class="fa-solid fa-magnifying-glass"></i><span>coiffeur casablanca</span></div><div class="sc-res">★ 1er résultat : votre commerce</div>'
             };
