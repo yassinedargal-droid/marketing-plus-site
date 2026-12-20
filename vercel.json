@@ -70,6 +70,38 @@
       "destination": "/marketing-opticien.html"
     },
     {
+      "source": "/marketing-restaurant",
+      "destination": "/marketing-restaurant.html"
+    },
+    {
+      "source": "/marketing-salon-beaute",
+      "destination": "/marketing-salon-beaute.html"
+    },
+    {
+      "source": "/marketing-dentiste",
+      "destination": "/marketing-dentiste.html"
+    },
+    {
+      "source": "/marketing-immobilier",
+      "destination": "/marketing-immobilier.html"
+    },
+    {
+      "source": "/marketing-boutique-mode",
+      "destination": "/marketing-boutique-mode.html"
+    },
+    {
+      "source": "/marketing-salle-de-sport",
+      "destination": "/marketing-salle-de-sport.html"
+    },
+    {
+      "source": "/marketing-ecole-formation",
+      "destination": "/marketing-ecole-formation.html"
+    },
+    {
+      "source": "/marketing-patisserie",
+      "destination": "/marketing-patisserie.html"
+    },
+    {
       "source": "/a-propos",
       "destination": "/a-propos.html"
     },

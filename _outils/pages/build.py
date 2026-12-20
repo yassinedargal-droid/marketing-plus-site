@@ -22,6 +22,7 @@ e = html.escape
 
 PAGE_CSS = r"""
 /* ===== Pages de contenu ===== */
+@media(min-width:760px){.fg{grid-template-columns:1.5fr 1fr 1fr 1fr}}
 .phero{padding:128px 0 30px}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:rgba(201,144,26,.12);border:1px solid rgba(201,144,26,.4);color:var(--gl);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
 .crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--mut);margin-bottom:18px}
@@ -189,7 +190,11 @@ def page(path, title, desc, body, current='', ld=None, og_type='website'):
       </div>
       <div>
         <h3>Services</h3>
-        <ul>{''.join('<li><a href="/services/%s">%s</a></li>' % (s['slug'], e(s['short'])) for s in SERVICES)}<li><a href="{CASA['path']}">{CASA['short']}</a></li>{''.join('<li><a href="%s">%s</a></li>' % (x['path'], e(x['short'])) for x in SECTEURS)}</ul>
+        <ul>{''.join('<li><a href="/services/%s">%s</a></li>' % (s['slug'], e(s['short'])) for s in SERVICES)}<li><a href="{CASA['path']}">{CASA['short']}</a></li></ul>
+      </div>
+      <div>
+        <h3>Votre métier</h3>
+        <ul>{''.join('<li><a href="%s">%s</a></li>' % (x['path'], e(x['short'])) for x in SECTEURS)}</ul>
       </div>
       <div>
         <h3>Marketing+</h3>
