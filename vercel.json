@@ -5,6 +5,17 @@
       "includeFiles": "actu.html"
     }
   },
+  "headers": [
+    {
+      "source": "/apercu/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive, noimageindex"
+        }
+      ]
+    }
+  ],
   "redirects": [
     {
       "source": "/actu.html",
