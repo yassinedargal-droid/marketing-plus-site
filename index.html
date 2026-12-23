@@ -1782,7 +1782,7 @@ Créatives publicitaires sur-mesure</textarea>
 
     <!-- Accès CMS : mot de passe -->
     <div id="cms-gate" role="dialog" aria-modal="true" aria-labelledby="cms-gate-title" class="">
-        <form id="cms-gate-form" autocomplete="off" style="width:100%;max-width:380px;background:#101013;border:1px solid rgba(201,144,26,.5);border-radius:20px;padding:26px;box-shadow:0 25px 60px rgba(0,0,0,.7);color:#fff;font-family:inherit" data-gtm-form-interact-id="0">
+        <form id="cms-gate-form" style="position:relative;width:100%;max-width:380px;background:#101013;border:1px solid rgba(201,144,26,.5);border-radius:20px;padding:26px;box-shadow:0 25px 60px rgba(0,0,0,.7);color:#fff;font-family:inherit" data-gtm-form-interact-id="0"><input type="text" name="username" autocomplete="username" value="yassinedargal@gmail.com" readonly tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none">
             <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
                 <div style="width:40px;height:40px;border-radius:12px;background:rgba(201,144,26,.18);border:1px solid rgba(201,144,26,.4);display:flex;align-items:center;justify-content:center;color:#D49B27"><i class="fa-solid fa-lock"></i></div>
                 <div>
@@ -1790,7 +1790,7 @@ Créatives publicitaires sur-mesure</textarea>
                     <div style="font-size:12.5px;color:#BDBDC7">Saisissez le mot de passe pour ouvrir le CMS</div>
                 </div>
             </div>
-            <input type="password" id="cms-gate-input" placeholder="Mot de passe" autocomplete="new-password" style="width:100%;padding:13px 14px;border-radius:12px;background:#000;border:1px solid rgba(255,255,255,.18);color:#fff;font-size:15px;outline:none;font-family:inherit" aria-autocomplete="list" data-gtm-form-interact-field-id="0">
+            <input type="password" id="cms-gate-input" name="password" placeholder="Mot de passe" autocomplete="current-password" style="width:100%;padding:13px 14px;border-radius:12px;background:#000;border:1px solid rgba(255,255,255,.18);color:#fff;font-size:15px;outline:none;font-family:inherit" aria-autocomplete="list" data-gtm-form-interact-field-id="0">
             <div id="cms-gate-error" style="min-height:20px;margin-top:8px;font-size:12.5px;color:#fca5a5"></div>
             <button type="button" id="cms-gate-forgot" style="background:none;border:0;padding:0;margin:0 0 10px;color:#D49B27;font-size:12.5px;font-weight:600;font-family:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px">Mot de passe oublié ?</button>
             <div style="display:flex;gap:10px;margin-top:6px">
@@ -1802,7 +1802,7 @@ Créatives publicitaires sur-mesure</textarea>
 
     <!-- Notification Toast CMS -->
     <div id="cms-pw" role="dialog" aria-modal="true" aria-labelledby="cms-pw-title">
-        <form id="cms-pw-form" autocomplete="off" style="width:100%;max-width:400px;background:#101013;border:1px solid rgba(201,144,26,.5);border-radius:20px;padding:26px;box-shadow:0 25px 60px rgba(0,0,0,.7);color:#fff;font-family:inherit">
+        <form id="cms-pw-form" style="position:relative;width:100%;max-width:400px;background:#101013;border:1px solid rgba(201,144,26,.5);border-radius:20px;padding:26px;box-shadow:0 25px 60px rgba(0,0,0,.7);color:#fff;font-family:inherit"><input type="text" name="username" autocomplete="username" value="yassinedargal@gmail.com" readonly tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none">
             <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
                 <div style="width:40px;height:40px;border-radius:12px;background:rgba(201,144,26,.18);border:1px solid rgba(201,144,26,.4);display:flex;align-items:center;justify-content:center;color:#D49B27"><i class="fa-solid fa-key"></i></div>
                 <div>
@@ -3129,6 +3129,12 @@ Créatives publicitaires sur-mesure</textarea>
 
             function loadSession() {
                 try { const r = sessionStorage.getItem(SESSION_KEY); session = r ? JSON.parse(r) : null; } catch (e) { session = null; }
+                if (session && !isCmsAccount(session.access_token)) storeSession(null);   // session d'un autre compte
+            }
+            // Vrai seulement si la session appartient au compte de CE CMS (évite de changer le mot de passe d'un autre site)
+            function isCmsAccount(token) {
+                try { return String(JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).email || '').toLowerCase() === CMS_ADMIN_EMAIL.toLowerCase(); }
+                catch (e) { return false; }
             }
             function storeSession(s) {
                 session = s;
@@ -3383,6 +3389,7 @@ Créatives publicitaires sur-mesure</textarea>
                 },
                 changePassword: async (newPassword) => {
                     const token = await ensureToken();
+                    if (!isCmsAccount(token)) throw new Error('Ce lien appartient à un autre site. Refermez, puis utilisez « Mot de passe oublié ? » ici.');
                     let res;
                     try {
                         res = await fetch(base() + '/auth/v1/user', {
